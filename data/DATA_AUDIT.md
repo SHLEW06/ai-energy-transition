@@ -101,7 +101,7 @@ Current data files sit in `data/<source>/` (Phase 1 organization). PART B will n
 |---|---|---|
 | `data/data_download_all_pt1.zip` | RMI Utility Transition Hub (10 CSVs) | Browser download; not in script. Contents: customers_sales, operations_emissions, operations_emissions_by_tech, reliability, emissions_targets, assets_earnings_investments, housing_units_income, debt_equity_returns, net_plant_balance, expenditure_bills_burden. Assign to `data/raw/rmi/` in PART B. |
 | `literature/Lazard_LCOE_Plus.pdf` | Lazard LCOE+ 2026 | Should be `data/raw/costs/Lazard_LCOEplus_2026.pdf` per script. Currently in wrong location. |
-| `outputs/ECON499R_csv_for_R/` | Pre-built panel and W matrices | From prior session (Oct 30 / Nov 1 rebuild). Use only as a reference check — not a substitute for a clean rebuild. |
+| `history/outputs/ECON499R_csv_for_R/` | Pre-built panel and W matrices | From prior session (Oct 30 / Nov 1 rebuild). Use only as a reference check — not a substitute for a clean rebuild. |
 | `econ499r_starter/reference/` | Check values, prelim results, memo, Zhang paper | Use as ground truth for rebuild validation. |
 
 ---
@@ -232,7 +232,7 @@ Items 1–4 can all be fetched with a single `python econ499r_starter/download_a
 
 ## 5. Pre-built outputs (prior session)
 
-`outputs/ECON499R_csv_for_R/` contains a complete set of processed files from the Oct 30 / Nov 1 build. Do not treat these as raw data. Use them only to validate the rebuild:
+`history/outputs/ECON499R_csv_for_R/` contains a complete set of processed files from the Oct 30 / Nov 1 build. Do not treat these as raw data. Use them only to validate the rebuild:
 
 | File | Rows | Columns | Note |
 |---|---|---|---|

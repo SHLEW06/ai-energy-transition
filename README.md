@@ -7,6 +7,8 @@ Shunji Lewandowski (modeling) and Alexander Hendricks (data and finance) · Advi
 
 **Status: final (release [`v1.1-final`](https://github.com/SHLEW06/econ499r-ai-renewables/releases/tag/v1.1-final), 2026-12-03).** `v1.0-final` (2026-12-02) answers an external replication review (prompt 12; [`12_summary.md`](results/2026-12-02/finalize/12_summary.md)). `v1.1-final` adds the post hoc tests that answer the Dec 2 audit (prompt 13; [`13_summary.md`](results/2026-12-02/final_tests/13_summary.md)). Those tests change no conclusion. Every number below is copied from a committed result file. Most are indexed in [`paper_numbers.md`](results/2026-12-02/finalize/paper_numbers.md) (584 rows, each with its source file and row), and the README cites them as "row *n*".
 
+> **Start here:** the final reports, workbook and figures are in [`final/`](final/) (index: [`final/README.md`](final/README.md)). Older drafts are in [`history/`](history/). Model output by run date is in [`results/`](results/), with an index that marks which folders are current: [`results/README.md`](results/README.md).
+
 ---
 
 ## Contents
@@ -44,9 +46,9 @@ Shunji Lewandowski (modeling) and Alexander Hendricks (data and finance) · Advi
 - **The post hoc tests.** Prompt 13 ran 299 tests across new outcomes and designs. They leave 6 family-level findings, and none of them is a shift toward renewables specific to the AI period.
 - **How to read it.** This is a null for 2015–2024 with weak AI proxies and a short window after the boom. It is not proof that AI has no effect. In the paper's words, we "cannot detect a state-level association through 2024".
 
-![Fang et al.'s positive result fades with current data or a longer window](final_report/figures/04_fang_replication_ladder.png)
+![Fang et al.'s positive result fades with current data or a longer window](final/figures/04_fang_replication_ladder.png)
 
-![No AI measure passes both checks](final_report/figures/06_results_scorecard.png)
+![No AI measure passes both checks](final/figures/06_results_scorecard.png)
 
 ---
 
@@ -98,7 +100,7 @@ flowchart LR
     L --> M["R drivers: 04b-04h, 09, 11, 12, 13"]
     M --> RES["results/DATE/ (append-only CSVs, method tag + status)"]
     RES --> PN["paper_numbers.py -> paper_numbers.md (584 rows)"]
-    RES --> FIG["final_report/make_figures.py and reports in outputs/"]
+    RES --> FIG["final/ (reports, workbook, figures from final/make_figures.py)"]
 ```
 
 **Validation** ([`data/DATA_VALIDATION.md`](data/DATA_VALIDATION.md)): 0 red, 3 yellow (`co2_per_mwh_t`, `seds_mmbtu_pc` and `hma`, all for 2025 gaps only), 17 green. In prompt 13, all 91 of 91 panel cells checked against the raw QCEW and EIA files match (`verify.csv`).
@@ -134,7 +136,7 @@ flowchart LR
 | A6 | Tool index: PC1 of z(A1), z(postings per 1,000 workers) | derived | AI use (0.69 with Anthropic usage) |
 | **A7** | "Power index": PC1 of z(DC jobs per 1,000), z(commercial sales per person), z(A4) | derived | **Commercial load, not data centers.** It loads −0.079 on DC jobs and +0.707 and +0.703 on the commercial terms, and correlates 0.16 with EPRI MWh (X7). We call it a commercial-load index |
 
-![The AI-measure problem: nothing both tracks data-center power and changes every year](final_report/figures/13_ai_measure_problem.png)
+![The AI-measure problem: nothing both tracks data-center power and changes every year](final/figures/13_ai_measure_problem.png)
 
 ### 3.4 Controls
 
@@ -153,7 +155,7 @@ flowchart LR
 
 - **The SEDS accounting change (Oct 2023).** EIA moved wind, solar, hydro and geothermal from fossil-fuel-equivalent heat rates (8,767–9,314 Btu/kWh over 2015–2021) to captured energy (3,412 Btu/kWh). Those components shrank 61–63%, while biomass and biofuels did not change. States differ in fuel mix, so each state's series shrank by a different amount (3% to 58% in 2021). That is why the change moves a slope in a log model; a uniform rescaling would drop out. Notice: https://www.eia.gov/state/seds/seds-change/index.php.
 
-  ![Why Fang et al.'s number moved: EIA changed how it counts wind, solar and hydro](final_report/figures/05_seds_accounting_change.png)
+  ![Why Fang et al.'s number moved: EIA changed how it counts wind, solar and hydro](final/figures/05_seds_accounting_change.png)
 
 - **NAICS 518210 counts all data processing and hosting**, not AI compute. Georgia ranks 2nd, above Virginia, which likely reflects colocation and cloud hosting.
 - **Government jobs are excluded.** The AI measure counts private jobs only (team decision, `EXPERIMENTS.md` §0 item 24). Including government jobs changes no result.
@@ -254,7 +256,7 @@ The control set is "all controls" (CF + DRV + D3 + D4 + D6 + D7), and SEs are cl
 1. **Benjamini–Hochberg q < 0.10 within its family.** With ordered p-values $p_{(1)}\le\dots\le p_{(m)}$, $q_{(k)} = \min_{j\ge k}\min\{1,\; m\,p_{(j)}/j\}$.
 2. **The lead rule.** Re-estimate with $A_{i,t+1}$ in place of $A_{i,t-1}$ on the same sample. The row passes only if $|\hat\beta_{lead}| < 0.5\,|\hat\beta_{lag}|$ **and** $p_{lead} \ge 0.10$. Future AI cannot cause past renewables, so a lead as strong as the lag points to selection or shared trends.
 
-![The timing test: the future can't cause the past](final_report/figures/07_timing_test_explained.png)
+![The timing test: the future can't cause the past](final/figures/07_timing_test_explained.png)
 
 **Double machine learning** (G3; `code/python/11_dml.py`, `DoubleML` 0.11.4). This is a partially linear model on first differences (Clarke and Polselli):
 
@@ -446,7 +448,7 @@ No EPU choice closes the gap, and on current SEDS every version stays negative (
 
 With seven years, Fang et al.'s own specification gives a *negative* postings coefficient. For A7 the lead is larger than the lag.
 
-![AI and renewables both boomed after 2018](final_report/figures/01_two_booms.png)
+![AI and renewables both boomed after 2018](final/figures/01_two_booms.png)
 
 | National totals | 2018 | Latest | Change |
 |---|---:|---:|---:|
@@ -474,9 +476,9 @@ Nationally, AI and renewables rose together after 2018. That shared rise is what
 | A6 tool index | 0.31 | 0.44 | 0.69 | −0.05 |
 | A7 "power" index | 0.16 | 0.17 | 0.04 | 0.04 |
 
-![Data-center power is concentrated in a few states; wind and solar grew most in windy, sunny ones](final_report/figures/02_maps_dc_power_vs_wind_solar.png)
+![Data-center power is concentrated in a few states; wind and solar grew most in windy, sunny ones](final/figures/02_maps_dc_power_vs_wind_solar.png)
 
-![The biggest data-center state added little wind and solar](final_report/figures/03_scatter_dc_power_vs_wind_solar_gain.png)
+![The biggest data-center state added little wind and solar](final/figures/03_scatter_dc_power_vs_wind_solar_gain.png)
 
 ### 7.2 Primary tests P1–P3 (pre-registered family of 3; 2018–2024, AI(t−1), year FE, clustered)
 
@@ -631,16 +633,16 @@ In the global view (X13-7, display only), one BH runs over all 194 eligible rows
 
 At the most AI-favorable end of the interval that is about a quarter of solar's rise, and the point estimate has the opposite sign. **We cannot attribute Georgia's solar build-out to AI in either direction.**
 
-![Georgia's data-center demand is real and mostly still ahead](final_report/figures/10_georgia_demand.png)
+![Georgia's data-center demand is real and mostly still ahead](final/figures/10_georgia_demand.png)
 
-![In Georgia, AI explains at most about a quarter of solar's rise](final_report/figures/11_georgia_attribution.png)
+![In Georgia, AI explains at most about a quarter of solar's rise](final/figures/11_georgia_attribution.png)
 
 **Georgia solar cost, 2035** (arithmetic from LBNL project costs and IEA WEO 2025 capacity paths; not a forecast of ours):
 - The base is USD 63.81/MWh (Georgia projects with commercial operation dates 2023–2025).
 - A 24% learning rate on IEA's Stated Policies path gives **USD 37.06/MWh** in 2035.
 - Across all 12 combinations (4 learning rates × 3 paths) the range is USD 14.51–50.40/MWh.
 
-![Solar keeps getting cheaper: about USD 37/MWh by 2035 in our central case](final_report/figures/12_solar_cost_2035.png)
+![Solar keeps getting cheaper: about USD 37/MWh by 2035 in our central case](final/figures/12_solar_cost_2035.png)
 
 **Stretch analyses** (Nov 4):
 - **Shift-share IV:** uninformative. The instrument is leave-one-out and in levels; the Kleibergen–Paap cluster-robust F is 2.81.
@@ -666,7 +668,7 @@ None produces a finding under BH plus the lead rule.
 2. **Measurement.** No AI measure both tracks data-center power and varies within states over time. Postings keep 13% of their within-state variation, A7 measures commercial load, and A5 is one snapshot identified mostly by Virginia. Clean-power contracts also cross state lines, which in-state outcomes miss.
 3. **A national effect absorbed by year effects.** If AI demand raised renewables everywhere at once, year FE remove it by design.
 
-![Timing: renewables triggered by the AI boom would mostly arrive after our data end](final_report/figures/08_timeline_too_early.png)
+![Timing: renewables triggered by the AI boom would mostly arrive after our data end](final/figures/08_timeline_too_early.png)
 
 **What the nulls can rule out** (minimum detectable effects, 80% power):
 
@@ -698,25 +700,34 @@ Moderate effects on wind and solar are not ruled out.
 
 ## 12. Repository layout
 
-| Path | Contents |
+```
+README.md            this file: question, data, methods, all results, sources
+final/               ← FINAL RESULTS: reports, workbook, presentation figures (see final/README.md)
+results/             model output by run date, append-only (see results/README.md for which folders are current)
+EXPERIMENTS.md       pre-registered specifications and every deviation
+SOURCES.md           URL, date, size and SHA-256 of every raw download (prompt 11 on)
+code/                R model drivers (code/R/) and Python tables, reports, DML, checks (code/python/)
+econ499r_starter/    download and panel-build scripts
+data/                variable registry, dictionary, validation, receipts, manifest (raw data come separately)
+notebooks/           one notebook per phase, plus ECON499R_explained.ipynb
+history/             ← superseded drafts: older reports, workbooks, meeting notes (see history/README.md)
+docs/<date>/         dated handoffs and run logs
+logs/<date>/         build, validation and move logs
+prompts/             the task prompts each phase ran from
+outputs/             build folder that report and workbook scripts write to
+```
+
+| Where | What to open |
 |---|---|
-| [`outputs/ECON499R_Explained_2026-12-02.pdf`](outputs/ECON499R_Explained_2026-12-02.pdf) | Plain-English walkthrough of every model; 969 numbers traced to result files, 0 failed |
-| [`outputs/ECON499R_FangFocus_Report_2026-12-02.pdf`](outputs/ECON499R_FangFocus_Report_2026-12-02.pdf) | The Fang-focused retest (prompts 11 and 11b) |
-| [`outputs/ECON499R_Master_Data_2026-12-02.xlsx`](outputs/ECON499R_Master_Data_2026-12-02.xlsx) | Master workbook with Variable Finder and Receipts tab |
+| [`final/reports/ECON499R_Explained_2026-12-02.pdf`](final/reports/ECON499R_Explained_2026-12-02.pdf) | Plain-English walkthrough of every model; 969 numbers traced to result files, 0 failed |
+| [`final/reports/ECON499R_FangFocus_Report_2026-12-02.pdf`](final/reports/ECON499R_FangFocus_Report_2026-12-02.pdf) | The Fang-focused retest (prompts 11 and 11b) |
+| [`final/reports/ECON499R_Master_Data_2026-12-02.xlsx`](final/reports/ECON499R_Master_Data_2026-12-02.xlsx) | Master workbook with Variable Finder and Receipts tab |
+| [`final/figures/`](final/figures/) | The 14 presentation figures; `final/make_figures.py` draws them from `paper_numbers.md` only |
 | [`results/2026-12-02/finalize/paper_numbers.md`](results/2026-12-02/finalize/paper_numbers.md) | Every estimate the paper cites, with source file and row (584 rows) |
 | [`results/2026-11-25/fang_focus/11_summary.md`](results/2026-11-25/fang_focus/11_summary.md) | Summary of the Fang-focused retest, with corrections |
 | [`results/2026-12-02/finalize/12_summary.md`](results/2026-12-02/finalize/12_summary.md) | Response to the replication review |
 | [`results/2026-12-02/final_tests/13_summary.md`](results/2026-12-02/final_tests/13_summary.md) | Post hoc tests answering the Dec 2 audit (every row, with CI, q, lead, MDE) |
-| `final_report/` | Presentation figures; `make_figures.py` draws them from `paper_numbers.md` only |
-| [`EXPERIMENTS.md`](EXPERIMENTS.md) | Pre-registered specifications and every deviation (post hoc rows labeled) |
 | `code/R/` | Model drivers; each takes `--date YYYY-MM-DD` and writes to `results/<date>/`. `load_panel.R` is the single loader |
-| `code/python/` | Tables, reports, notebook builders, DML, data checks |
-| `econ499r_starter/scripts/` | Download and panel-build scripts |
-| `data/` | Variable registry, dictionary, validation, receipts, manifest; raw data come separately |
-| `results/<date>/` | Model output, append-only; every row has a method tag and status (`ok` / `FAILED`) |
-| `notebooks/` | One notebook per phase (`04b`–`04h`, `09_extend`, `11_fang_focus`), plus `ECON499R_explained.ipynb` |
-| `docs/<date>/` | Handoffs and run logs |
-| `prompts/` | The task prompts each phase ran from |
 | `data/audit_2026-12-02/` | Files from the Dec 2 audit that prompt 13 answers |
 
 **Method tags** follow the grammar in `EXPERIMENTS.md` §12, for example `h1_twfe_ai518210_lag1_ctrl4_w9901_cl-state_renew_share_50s2015_2025` (hypothesis, estimator, AI measure, lag, controls, winsorizing, SE type, outcome, sample).
@@ -775,7 +786,7 @@ Rscript code/R/13b_final_tests.R --date $D --part C-timing
 for P in base F1 F2 F3 F4 F56 F7 F8 F9 F10 collect; do Rscript code/R/13c_advanced.R --date $D --part $P; done
 python3 code/python/13b_global_bh.py $D && python3 code/python/13_report.py $D
 python3 code/python/paper_numbers.py results/$D/finalize/paper_numbers.md
-python3 final_report/make_figures.py . final_report/figures
+python3 final/make_figures.py . final/figures
 # 7. Notebooks and reports
 python3 code/python/build_explained_notebook.py $D
 python3 code/python/11_build_notebook.py <date_11> <date_11b>

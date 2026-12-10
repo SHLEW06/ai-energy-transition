@@ -1,6 +1,6 @@
 # Receipt: master data workbook
 
-**File:** `outputs/ECON499R_Master_Data_2026-11-04.xlsx`, about 29 MB, 64 tabs, 949 registry rows. Stays out of git.
+**File:** `history/outputs/ECON499R_Master_Data_2026-11-04.xlsx` (current: `final/reports/ECON499R_Master_Data_2026-12-02.xlsx`), about 29 MB, 64 tabs, 949 registry rows. Stays out of git.
 
 **Rebuild, from the project root:**
 ```
@@ -43,7 +43,7 @@ All green. BEA population matches Census in all 561 state-years, gap 0. EIA reta
 - **Validation carries old results with their corrections.** Rows where the Nov 4 audit overturned a Nov 2 note keep the original result and add the correction.
 - **P10 result reads "FAIL" in the Nov 2 log.** It's a count of big year-over-year jumps. All 200 were reviewed in C.5, and the Part C verdict has no reds. Rated yellow here.
 - **The one red row** is `nsf27300-tab010.xlsx`, the team's wrong NSF table: rated red on Nov 4, not used. It doesn't block anything.
-- **Prelim Results removed.** It stays in the copies in `outputs/old/`. README points to `results/`.
+- **Prelim Results removed.** It stays in the copies in `history/outputs/old_workbooks/`. README points to `results/`.
 - **NOAA.** NCEI timed out when tried on Nov 4. Its link answered the read-only check later the same day. Nothing was downloaded: the team's decision stands.
 - **Not rated.** 611 registry rows are raw columns or finance and all-ownership tables with no Part C or Nov 4 rating. They say "not rated" rather than inheriting one.
 - **Georgia tables.** `code/python/build_georgia_tables.py` parses Table 2 from the Q2 2026 PDF and stops if a cited figure isn't on its cited page. Attachment totals reconcile with the reports: committed 31 and 32 projects, 12,357 and 15,567 MW, vs the reports' 12,400 and 15,600. The Q2 large-load row prints +6,900 where its rounded levels differ by 7,000. Q1-Q4 2024 reports are Pending.

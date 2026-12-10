@@ -27,7 +27,14 @@ data/receipts/              One .md per source documenting provenance
 econ499r_starter/scripts/   Download and build scripts:
                               build_panel.py, ferc_fin.py, sec_fin.py,
                               build_xlsx.py, prelim.py, download_all.py
-outputs/                    ECON499R_Master_Data_<date>.xlsx (older workbooks in outputs/old/)
+final/                      FINAL deliverables (index final/README.md):
+                              reports/ (Explained, FangFocus report, Master_Data workbook, 2026-12-02)
+                              figures/ + make_figures.py + figure_data/ (presentation figures)
+history/                    Superseded drafts (index history/README.md): older reports,
+                              workbooks (outputs/old_workbooks/), meeting notes, csv_for_R
+outputs/                    Build folder: report/workbook scripts write new dated files here;
+                              move finished ones to final/reports/, superseded ones to history/outputs/
+results/README.md           Index of results/<date>/ folders (which are current)
 notes/                      Context handoffs, Grijalva transcript, methods memo
 literature/                 PDFs
 code/R/                     R analysis scripts:
@@ -77,7 +84,7 @@ Dependencies: pandas, numpy, openpyxl, pyarrow.
 **The project is final as of 2026-12-02 (tag `v1.0-final`).** New models after this date need a new prompt and a new `EXPERIMENTS.md` section, labeled post hoc. What changed in prompt 12 (answer to the external replication review, `docs/reviews/Empirical_Replication_Review.pdf`, local only; `EXPERIMENTS.md` §16; summary `results/2026-12-02/finalize/12_summary.md`):
 - **Wording (Part 1):** the SEDS change is described as the move of wind, solar, hydro and geothermal from fossil-fuel-equivalent heat rates (8,767-9,314 Btu/kWh, 2015-2021) to captured energy (3,412 Btu/kWh), shrinking them 61-63% with biomass and biofuels unchanged; the exchange-rate analogy is gone. H3: "The inverse-distance SDM spillover (-0.161, p 0.035) is not robust across weight matrices and windows, and a clean timing test for it is not available; we do not interpret it." Fang verdict: AI series matches Table A1; EPU mean 5.38 vs 6.09 and GDP base year differ; June 2023 SEDS gives 0.0348, about two-thirds of 0.0531. H2: the coupling index is collinear with AI by construction and density is absorbed by identity; H2 is an appendix line.
 - **Post hoc checks (Part 2; `code/R/12_finalize.R`):** EPU variants close none of the 0.0183 gap (-24% to +12%); 2012-dollar GDP not run (file not provided). Lagged controls, or dropping GDP and energy price, change no reading (P1-P3 x A5/A1, Fang bridge, H1). Placebo N: pet care 202 (2 suppressed cells), distillery 135 (63 suppressed cells, 6 singleton states dropped by fixest).
-- **Reporting (Parts 3-5):** `code/python/12_part3_tables.py` (CIs, BH family sizes, subgroup Ns, SDM beta/theta/rho, IV and Lind-Mehlum details, Georgia arithmetic); explainer rebuilt as `outputs/ECON499R_Explained_2026-12-02.pdf` (969 traced numbers, 0 failed); Fang-focus report as `outputs/ECON499R_FangFocus_Report_2026-12-02.pdf`; Iqbal et al. (2026) and Zhang et al. (2026) cited; Epoch coverage paragraph; Queued Up under limitations.
+- **Reporting (Parts 3-5):** `code/python/12_part3_tables.py` (CIs, BH family sizes, subgroup Ns, SDM beta/theta/rho, IV and Lind-Mehlum details, Georgia arithmetic); explainer rebuilt as `final/reports/ECON499R_Explained_2026-12-02.pdf` (969 traced numbers, 0 failed); Fang-focus report as `final/reports/ECON499R_FangFocus_Report_2026-12-02.pdf`; Iqbal et al. (2026) and Zhang et al. (2026) cited; Epoch coverage paragraph; Queued Up under limitations.
 - **Packaging (Part 6):** `code/python/paper_numbers.py` -> `results/2026-12-02/finalize/paper_numbers.md` (210 rows; rows 1-144 identical to the 11-26 file); README rewritten; data bundle `release/data_bundle_2026-12-02.zip` (goes on Drive).
 - **Repo hygiene (Shunji's decision, 2026-12-02: push without rewriting history):** `notes/Grijalva_interview_transcript_2026-10-28.txt` (commits 07673d4 to 0ad12d0) and `econ499r_starter/reference/Methods_Memo.pdf` and `Zhang_et_al_2026.pdf` remain in past commits of the public repo (not in the `v1.0-final` tree). `v1.0-final` pushed and the GitHub release published 2026-12-02. Removing the files later needs a history rewrite and force-push.
 
@@ -94,14 +101,14 @@ Dependencies: pandas, numpy, openpyxl, pyarrow.
 
 **Framing (from prompt 11 on): a Fang-focused retest.** The paper's headline is that Fang's positive AI -> renewable energy association does not hold up, and that no AI measure shows a robust association with renewables in U.S. states once year effects and timing are handled. Fang's +0.0348 (col. 6, our reproduction) needs **both** no year effects **and** the 2018-2021 window on June 2023 SEDS. On current SEDS the same spec gives -0.019 (p 0.317), and extended to 2018-2024 it gives -0.025 (p 0.048). The Zhang H1-H3 tests (below) are the earlier stage and support the same reading. Present the null and the failed replication as the finding. Don't search for significance. Everything is "associated with".
 
-**Prompt 11 (2026-11-25), pre-registered in `EXPERIMENTS.md` §15.0-15.8; deviations X6-X9 and X17 in §15.9.** Drivers `code/R/11a_step0.R`, `code/R/11b_fang_focus.R`, `code/python/11_dml.py`, `code/python/11_fang_focus_tables.py`; data `econ499r_starter/scripts/build_fang_focus_tables.py` -> `data/ff_panel.csv` (gitignored); results `results/2026-11-25/fang_focus/` (summary `11_summary.md`); notebook `notebooks/11_fang_focus.ipynb`; run log `docs/2026-11-25/fang-focus-run-log.md`; report `outputs/ECON499R_FangFocus_Report_2026-11-25.pdf`.
+**Prompt 11 (2026-11-25), pre-registered in `EXPERIMENTS.md` §15.0-15.8; deviations X6-X9 and X17 in §15.9.** Drivers `code/R/11a_step0.R`, `code/R/11b_fang_focus.R`, `code/python/11_dml.py`, `code/python/11_fang_focus_tables.py`; data `econ499r_starter/scripts/build_fang_focus_tables.py` -> `data/ff_panel.csv` (gitignored); results `results/2026-11-25/fang_focus/` (summary `11_summary.md`); notebook `notebooks/11_fang_focus.ipynb`; run log `docs/2026-11-25/fang-focus-run-log.md`; report `history/outputs/ECON499R_FangFocus_Report_2026-11-25.pdf`.
 - Step 0 reproduces all four starting numbers exactly.
 - Primary P1-P3 (power index A7 -> wind + solar, ET, gas; all controls, 2018-2024): all null, q = 0.92. Postings give the same result.
 - A7 failed validation: it loads on commercial load, not data-center jobs (X7), and correlates 0.16 with EPRI MWh. Describe it as a commercial-load index.
 - Why-no-effect families (F1-F7): nothing survives BH plus the lead rule. Pet-care and distillery placebos are significant in the same spec, so shared trends are the main threat. DML (4 learners) and Oster agree with OLS.
 - MDE (X17, post hoc, from CIs): P2 0.085, P3 0.14, P1 0.35 per A7 unit. A5 P1 0.036 per pp of EPRI share (about 0.91 log points for VA).
 
-**Prompt 11b (2026-11-26), post hoc, `EXPERIMENTS.md` §15.10 (X10-X16).** Driver `code/R/11c_followup.R`; results `results/2026-11-26/fang_focus/`; log `docs/2026-11-26/fang-focus-11b-run-log.md`; report `outputs/ECON499R_FangFocus_Report_2026-11-26.pdf`.
+**Prompt 11b (2026-11-26), post hoc, `EXPERIMENTS.md` §15.10 (X10-X16).** Driver `code/R/11c_followup.R`; results `results/2026-11-26/fang_focus/`; log `docs/2026-11-26/fang-focus-11b-run-log.md`; report `history/outputs/ECON499R_FangFocus_Report_2026-11-26.pdf`.
 - A5 (EPRI 2023 data-center share, the only measure that tracks DC power) is null for P1-P3 and only Virginia moves it. It is identified from a single post-period comparison.
 - Postings fail the lead rule again: P2 lag -0.090, lead -0.111.
 - RPS positive control on 2005-2025: our TWFE specification does not recover the known delayed wind effect (lags 3-5 negative).
@@ -170,13 +177,15 @@ Dependencies: pandas, numpy, openpyxl, pyarrow.
 
 **Data corrections (2026-11-04):** `dc_wages_usd` is blank where suppressed (only change in the panel; SDM and other results stand). D23, receipts and C.6 corrected. See `data/receipts/README.md`.
 
-**Finish run complete (2026-11-04; `docs/2026-11-04/finish-run-log.md`):** results pack, master workbook (`outputs/ECON499R_Master_Data_2026-11-04.xlsx`, Variable Finder from `data/variable_registry.csv`), project summary, results report (`outputs/ECON499R_Results_2026-11-04.pdf`), clean GitHub copy (`release/github/`; not pushed; see `CHECKLIST.md`) and team package (`release/results_and_data_2026-11-04.zip`). The Hansen threshold is dropped (`EXPERIMENTS.md` §0 item 30). Full-sample t-3 lags are dropped (`EXPERIMENTS.md` §0 item 14).
+**Finish run complete (2026-11-04; `docs/2026-11-04/finish-run-log.md`):** results pack, master workbook (`history/outputs/ECON499R_Master_Data_2026-11-04.xlsx`, Variable Finder from `data/variable_registry.csv`), project summary, results report (`history/outputs/ECON499R_Results_2026-11-04.pdf`), clean GitHub copy (`release/github/`; not pushed; see `CHECKLIST.md`) and team package (`release/results_and_data_2026-11-04.zip`). The Hansen threshold is dropped (`EXPERIMENTS.md` §0 item 30). Full-sample t-3 lags are dropped (`EXPERIMENTS.md` §0 item 14).
 
 **Fixes before push (2026-11-04; `docs/2026-11-04/fixes-before-push.md`):** exploratory SLX note in findings; new `fig_h1_coefficients.png`; citations for Georgia commitments (Q2 2026 report, PDF p. 8), EIA's SEDS notice and IEA WEO tables; net-producer definitions (`code/R/04h2_fang_net_producer.R`); NOAA weather check on ln_ec (AI -0.0021, p = 0.711).
 
 **Workbook links fix (2026-11-04; `docs/2026-11-04/workbook-links-fix.md`):** internal links are now true internal links, receipt links go to the private GitHub repo, and a Receipts tab covers offline use. No data changed. The repo's only collaborator is SHLEW06, so others need access for GitHub links.
 
 **Repo polish (2026-12-03):** README gains prompt 13, a corrected run order (`04b_step1_twfe.R` must run before `04b_step1_twfe_ctrl4.R`) and an Auditing table; rerun checks: `verify_data.py` PASS 341/341, `11a_step0.R` STEP0 OK, `paper_numbers.py` rebuild identical (584 rows), H1 rerun identical, link check 0 bad. Fang-ladder figure caption now cites rows 145/150 (the CI rows). Duplicate `Claude outputs/` removed.
+
+**Full README and repo cleanup (2026-12-09; `docs/2026-12-09/repo-cleanup.md`):** README rewritten as the full write-up (data, equations, all results, sources, 17 figures). Final deliverables moved to `final/` (`final/reports/`, `final/figures/`, `final/make_figures.py`; `final_report/` is gone); superseded reports, workbooks and notes moved to `history/outputs/`; new indexes `final/README.md`, `history/README.md`, `results/README.md`. 50 moves logged in `logs/2026-12-09/phase2_moves.csv`. `results/` not touched (append-only; paper_numbers paths unchanged). `final/make_figures.py` reruns cleanly; its output matches the committed figures in content (anti-aliasing differs slightly, so the committed PNGs were kept).
 
 **Next step (as of 2026-12-02):** write the final paper in our own words from `results/2026-12-02/finalize/paper_numbers.md`, `11_summary.md` and `12_summary.md`; Georgia case box (Q1-Q2 2026 large-load reports are in `data/raw/georgia/`; Q1-Q4 2024 still need a browser download); confirm Grijalva consent before quoting; fill in the hours tracker and lab notebook for weeks 9-13. The RPS wording fix is now carried into the 11 notebook and both report builders (2026-12-02).
 

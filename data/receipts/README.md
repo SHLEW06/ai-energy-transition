@@ -6,7 +6,7 @@ Each receipt records a source's link, files, SHA-256 hashes, what was kept, step
 
 | Looking for | Where it actually is |
 |---|---|
-| **Codebook** | `data/variable_registry.csv`, with `data/DATA_DICTIONARY.md` and the Variable Finder tab of `outputs/ECON499R_Master_Data_2026-11-04.xlsx` generated from it. Rebuild steps: `master_workbook.md`. There's no `data/codebook.csv` |
+| **Codebook** | `data/variable_registry.csv`, with `data/DATA_DICTIONARY.md` and the Variable Finder tab of the master workbook (current: `final/reports/ECON499R_Master_Data_2026-12-02.xlsx`) generated from it. Rebuild steps: `master_workbook.md`. There's no `data/codebook.csv` |
 | **Cleaning code** | `econ499r_starter/scripts/build_panel.py` builds the panel. `build_side_tables_nov4.py` and `build_ai_allown.py` build the side tables. There's no `code/python/clean/` |
 | **Methods Memo** | `notes/Methods_Memo_AI_Renewable_Energy_US_Test_Zhang_2026.pdf`. A byte-identical copy is `econ499r_starter/reference/Methods_Memo.pdf`. There's no `admin/` folder |
 | **Download script** | `econ499r_starter/download_all.py`, not under `scripts/` |

@@ -202,9 +202,9 @@ LIMITS = [
 ]
 
 CHANGELOG = [
- ("2026-10-30", "ECON499R_Data_Workbook_Lewandowski_Hendricks.xlsx", "First starter workbook: README, Core Panel, Full Panel, Codebook, Prelim Results, FERC1, SEC, W, Sources. Now in outputs/old/."),
- ("2026-11-01", "ECON499R_Data_Workbook_2026-11-01.xlsx", "Rebuilt after Phase 2B panel build. Now in outputs/old/."),
- ("2026-11-04", "ECON499R_Data_Workbook_2026-11-04.xlsx", "dc_wages_usd blank where suppressed. Added RPS Targets, ACS Broadband, EPU Annual, NSF State RD, OWID Solar, LBNL Solar Projects, Epoch by State, AI All Ownerships. Now in outputs/old/."),
+ ("2026-10-30", "ECON499R_Data_Workbook_Lewandowski_Hendricks.xlsx", "First starter workbook: README, Core Panel, Full Panel, Codebook, Prelim Results, FERC1, SEC, W, Sources. Now in history/outputs/old_workbooks/."),
+ ("2026-11-01", "ECON499R_Data_Workbook_2026-11-01.xlsx", "Rebuilt after Phase 2B panel build. Now in history/outputs/old_workbooks/."),
+ ("2026-11-04", "ECON499R_Data_Workbook_2026-11-04.xlsx", "dc_wages_usd blank where suppressed. Added RPS Targets, ACS Broadband, EPU Annual, NSF State RD, OWID Solar, LBNL Solar Projects, Epoch by State, AI All Ownerships. Now in history/outputs/old_workbooks/."),
  ("2026-11-04", "ECON499R_Master_Data_2026-11-04.xlsx", "First master workbook, from code/python/build_master_workbook.py. README rewritten. Added Variable Finder, Fang Panel, Georgia, Validation, Limitations, Missing Data, Raw Files, Raw Table Summary, Changelog, Fang side tabs and raw table tabs. Core Panel gets 8 more live formulas and 2 sample flags. Sources rebuilt with citations, licenses and hashes. Prelim Results removed (kept in outputs/old/; see results/). All tabs get filters and frozen headers."),
  ("2026-11-04", "ECON499R_Master_Data_2026-11-04.xlsx (fixes before push)", "Added NOAA Degree Days and Net Producer Defs tabs, the SEDS change notice, SEDS production and NOAA sources, and three cross-source checks. Georgia commitments now cite the Q2 2026 report, PDF p. 8. Updated limitations for NOAA, net producer and the SEDS basis."),
  ("2026-11-04", "ECON499R_Master_Data_2026-11-04.xlsx (links fixed)", "Internal links are now internal: a location and no target. Receipt links go to the team's private GitHub repo. Added the Receipts tab and Variable Finder's receipt_in_workbook column. LibreOffice no longer saves the final file; it recalculates a copy, and the build adds that copy's cached values. The build fails on a bad link. No data changed."),

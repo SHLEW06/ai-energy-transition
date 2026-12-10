@@ -44,4 +44,4 @@ Last updated: 2026-11-04.
 
 ---
 
-**Note on reference outputs:** `outputs/ECON499R_csv_for_R/` contains a prior session build (Oct 30 / Nov 1). Use only to cross-check the rebuild — do not treat these as inputs to any script.
+**Note on reference outputs:** `history/outputs/ECON499R_csv_for_R/` contains a prior session build (Oct 30 / Nov 1). Use only to cross-check the rebuild — do not treat these as inputs to any script.

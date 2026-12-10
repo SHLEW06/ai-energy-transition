@@ -1,7 +1,7 @@
 """Presentation figures for the ECON 499R final report.
 
 Reads only files already in the repo (results/, data/) and the small
-Georgia generation extract in final_report/figure_data/. Every estimate drawn
+Georgia generation extract in final/figure_data/. Every estimate drawn
 here is copied from results/2026-12-02/finalize/paper_numbers.md (row numbers
 noted next to each value). No new models are estimated.
 
@@ -362,7 +362,7 @@ save(fig, "08_timeline_too_early.png")
 # =====================================================================
 # 09 Georgia generation mix 2015 vs 2025
 # =====================================================================
-ga = pd.read_csv(ROOT / "final_report/figure_data/georgia_generation_by_source_2015_2025.csv").set_index("year")
+ga = pd.read_csv(ROOT / "final/figure_data/georgia_generation_by_source_2015_2025.csv").set_index("year")
 groups = {"Natural gas": ["Natural Gas"], "Nuclear": ["Nuclear"], "Coal": ["Coal"],
           "Solar": ["Solar Thermal and Photovoltaic"], "Biomass": ["Wood and Wood Derived Fuels", "Other Biomass"],
           "Hydro": ["Hydroelectric Conventional"]}
