@@ -19,8 +19,8 @@ This report changes nothing. Nothing was fixed, and nothing in `data/` or `resul
 | Named path | What I used instead |
 |---|---|
 | `data/codebook.csv` | The `Codebook` sheet of `outputs/ECON499R_Data_Workbook_2026-11-01.xlsx` |
-| `data/receipts/README.md` | The ten individual receipts in `data/receipts/` |
-| `code/python/clean/` | `econ499r_starter/scripts/build_panel.py`, the only panel build code |
+| `data/receipts/replication/research_companion.md` | The ten individual receipts in `data/receipts/` |
+| `code/python/clean/` | `code/data_preparation/build_panel.py`, the only panel build code |
 | `admin/` (Methods Memo) | `notes/Methods_Memo_AI_Renewable_Energy_US_Test_Zhang_2026.pdf`, byte-identical to the copy in `econ499r_starter/reference/` |
 
 The workbook's `Full Panel` sheet matches `data/out/state_panel_2015_2025.csv` on all 78 non-key columns (largest difference 4.8e-07).
@@ -226,7 +226,7 @@ Citations are in MLA, the format the memo uses, with an access date of Nov. 1, 2
 
 ## 5. SHA-256 of `data/raw/`
 
-**No raw file with a baseline changed.** I recomputed all 1,664 files (868.9 MB). The per-file list is in `logs/2026-11-04/raw_sha256_manifest.csv`, added by this audit. Its digest is `8e7cfbe1e1b4a7890885e7638c84aab5456bd4d2b53d37c0d8db1c61133bb087`.
+**No raw file with a baseline changed.** I recomputed all 1,664 files (868.9 MB). The per-file list is in `archive/development_logs/logs/2026-11-04/raw_sha256_manifest.csv`, added by this audit. Its digest is `8e7cfbe1e1b4a7890885e7638c84aab5456bd4d2b53d37c0d8db1c61133bb087`.
 
 **The receipts contain no hashes.** Only the move logs do, so the receipts couldn't be compared. Baselines came from these sources:
 
@@ -238,7 +238,7 @@ Citations are in MLA, the format the memo uses, with an access date of Nov. 1, 2
 | **Total** | **1,664** | **1,664** | **0** | |
 
 **Other points:**
-- **Added since Phase 2:** three files in `data/raw/georgia/`, moved from `data/georgia_psc/` on 2026-11-03 at the team's request. Their hashes match `logs/2026-11-03/phase4_moves.csv`. The move edited raw folder contents, despite the read-only rule, but no existing file changed:
+- **Added since Phase 2:** three files in `data/raw/georgia/`, moved from `data/georgia_psc/` on 2026-11-03 at the team's request. Their hashes match `archive/development_logs/logs/2026-11-03/phase4_moves.csv`. The move edited raw folder contents, despite the read-only rule, but no existing file changed:
   - `dkt55378_large_load_report_q1_2026_attachment.xlsx`
   - `dkt55378_large_load_report_q2_2026.zip`
   - `irp_2025_public_disclosure.zip`

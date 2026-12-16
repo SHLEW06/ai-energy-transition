@@ -1,0 +1,13 @@
+# Data access, provenance and construction
+
+Start with the [master workbook](processed/master_data.xlsx), [variable registry](variable_registry.csv), [dictionary](DATA_DICTIONARY.md), [data index](DATA_INDEX.md) and [validation assessment](DATA_VALIDATION.md). These document units, transformations, geography, coverage, suppression and missingness. The registry and source receipts remain at their original paths to preserve program and workbook references.
+
+Obtain `data_bundle_2026-12-02.zip` from the team. No public Google Drive URL is recorded, so contact the authors for access. Extract at the repository root and run `python3 -I code/tables_and_figures/verify_data.py`. The [manifest](MANIFEST.csv) records exact sizes and SHA-256 hashes for 341 inputs. Do not replace archived vintages with current downloads when attempting exact replication.
+
+[Source receipts](receipts/README.md) give original URLs, download dates/vintages and variable construction. [Later download receipts](sources/download_receipts.md) add byte counts and hashes. [Detailed access restrictions](documentation/data_access_details.md) cover licensed files, manual inputs, unused downloads and omissions. The [experiment catalog](../experiments/experiment_catalog.csv) identifies the analysis families using each dataset.
+
+`raw/` is local, read-only source input; `out/` is the established panel and spatial-matrix build location (retained for scientific compatibility); derived `fang_*`, `ff_*` and `f13_*` tables remain at established local paths. `processed/master_data.xlsx` is the canonical released workbook, not a replacement for the raw inputs. The baseline panel has 561 area-year rows and 80 columns; some analyses exclude DC and most final energy outcomes end in 2024.
+
+Build order: source files → [panel builder](../code/data_preparation/build_panel.py) and source-specific side-table builders → panel/weights and Fang/final-test tables → [shared loader](../code/utilities/load_panel.R) → econometric drivers → immutable results. Complete source-specific commands are in [receipts](receipts/README.md) and the [workbook receipt](receipts/master_workbook.md). Do not edit raw values or fill suppressed cells without a documented original construction rule.
+
+Known gaps: archived 2012-dollar GDP was not supplied; LBNL Queued Up was not obtained; AI postings have edition breaks; 518210 covers hosting beyond AI and changes classification in 2022; EPRI is a single snapshot. Bloomberg inputs and publisher materials remain excluded. Market index inputs carry Nasdaq restrictions and must be obtained separately under applicable access terms.

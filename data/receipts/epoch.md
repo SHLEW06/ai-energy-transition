@@ -11,7 +11,7 @@
 | `data/raw/epoch/data_center_cooling_towers.csv` | 85,832 | `c9ce622e1eaf15cc70bf2445a66f17c9c2be19a3638a96c421dc7e31c3a2db66` |
 | `data/raw/epoch/data_center_chillers.csv` | 34,665 | `9711dcfdac0b0de82a1808717e106ea28e213c2a845b42a691ad3cd63caeb704` |
 | `data/raw/epoch/chip_types.csv` | 7,311 | `56040986a0d4b9ebb39845ee39385bfcb67c06a75c19f438241019a35a3cea00` |
-| `data/raw/epoch/README.md` | 573 | `56894747f3e4e2733a52345eee5f5d81301f7c2682c1d6967f3c96dfcf4c9f61` |
+| `data/raw/epoch/replication/research_companion.md` | 573 | `56894747f3e4e2733a52345eee5f5d81301f7c2682c1d6967f3c96dfcf4c9f61` |
 
 ## Use: context and the Georgia box only. Not a model variable.
 Epoch covers the largest AI sites only, mostly operational from 2024, and estimates its coverage at 45% of global AI compute (90% CI 30-78%). It says an IT power estimate is within a factor of 1.4 about 80% of the time.

@@ -1,6 +1,6 @@
 # Wooldridge Ch 9–18 checks (audit, 2026-12-02)
 
-These are exploratory audit runs, post hoc and **not** registered in `EXPERIMENTS.md`. They change nothing in `results/`. Prompt 13 family F13-H registers the methods kept here so that they can be re-run in R.
+These are exploratory audit runs, post hoc and **not** registered in `replication/specifications/original_experiment_register.md`. They change nothing in `results/`. Prompt 13 family F13-H registers the methods kept here so that they can be re-run in R.
 
 - Data: `data/ff_panel.csv` (51 areas, 2018–2024 for estimation), Fang's controls (ln EPU composite, ln energy price, ln real GDP, ln population, ln bachelor's per 1,000), state and year effects, AI lagged one year, errors clustered by state.
 - Software: Python with pyfixest 0.70 and statsmodels 0.15. Quantile bootstraps use 499 state-cluster draws with seed 499.

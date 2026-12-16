@@ -1,6 +1,6 @@
 # Receipt: prompt 13 Part 2 derived data (items 2.2-2.6)
 
-Built 2026-12-02 by `econ499r_starter/scripts/build_final_tests_data.py data/raw data` (positional arguments). Build log: `data/f13_build_log.csv`. All outputs are derived tables (gitignored as `data/f13_*.csv`, rebuilt by the script). Nothing under `data/raw/` is written. Missing stays NA.
+Built 2026-12-02 by `code/data_preparation/build_final_tests_data.py data/raw data` (positional arguments). Build log: `data/f13_build_log.csv`. All outputs are derived tables (gitignored as `data/f13_*.csv`, rebuilt by the script). Nothing under `data/raw/` is written. Missing stays NA.
 
 ## 2.2 Postings consistency (`data/f13_postings_editions.csv`)
 - **Check:** which editions in `data/raw/aiindex/` report several years by state.

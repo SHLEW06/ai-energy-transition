@@ -17,7 +17,7 @@ The three indexes differ only in their policy terms:
 - **`epu_state`:** from state and local policy.
 - **`epu_composite`:** either set of terms.
 
-The stretch plan (`prompts/04e_robustness_stretch.md`) calls for `epu_state`.
+The stretch plan (`archive/development_logs/prompts/04e_robustness_stretch.md`) calls for `epu_state`.
 
 ## Steps
 1. Reshape to long; state is the last two letters of each column name.

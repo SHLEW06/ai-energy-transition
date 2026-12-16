@@ -1,7 +1,7 @@
 # DATA_VALIDATION.md — Part C proof of correctness
-**Date:** 2026-11-02  
-**Panel:** `data/out/state_panel_2015_2025.csv` — 561 rows × 80 columns (51 states incl. DC, 2015–2025)  
-**Script:** `econ499r_starter/scripts/validate_panel.py`  
+**Date:** 2026-11-02
+**Panel:** `data/out/state_panel_2015_2025.csv` — 561 rows × 80 columns (51 states incl. DC, 2015–2025)
+**Script:** `code/data_preparation/validate_panel.py`
 **Detailed outputs:** `logs/2026-11-02/build/validation/`
 
 ---
@@ -67,16 +67,16 @@ Every derived variable was independently recomputed from the panel's raw columns
 
 ### Explicit decisions required by the prompt
 
-**D22 — GDP in ln_ee: real or nominal?**  
+**D22 — GDP in ln_ee: real or nominal?**
 The memo says "State GDP in $" without specifying. We use real chained-2017 GDP (BEA SAGDP9 line 1). Under two-way FE the choice should matter little: corr(ln_ee_real, ln_ee_nominal) = 0.976. Real GDP is preferred because it removes inflation from the efficiency ratio.
 
-**D23 — AI numerator (private only) and denominator (all covered):**  
-NAICS 518210 private rows (own_code=5, agglvl=58) are the numerator. **Corrected 2026-11-04:** an earlier version said government 518210 rows do not exist at state level. That was false. Government rows (own_code 1, 2, 3; agglvl 58) appear in all 12 raw files. Over 2015-2025 they add 0.83% to private jobs overall, but 24.6% of the state total in NM, 10.3% in MN, 9.4% in PA and 6.0% in OH (`logs/2026-11-04/gov_518210_shares.csv`). The main measure stays private only by team decision, named "private data-center jobs per 1,000 workers" (`EXPERIMENTS.md` §0 item 24), and 4e has a labeled all-ownership row. The denominator is industry 10 (own_code=0, agglvl=50), which is all covered employment as the memo specifies. A private-only denominator would change ai_dc_per1000 by at most 0.2% in any state-year.
+**D23 — AI numerator (private only) and denominator (all covered):**
+NAICS 518210 private rows (own_code=5, agglvl=58) are the numerator. **Corrected 2026-11-04:** an earlier version said government 518210 rows do not exist at state level. That was false. Government rows (own_code 1, 2, 3; agglvl 58) appear in all 12 raw files. Over 2015-2025 they add 0.83% to private jobs overall, but 24.6% of the state total in NM, 10.3% in MN, 9.4% in PA and 6.0% in OH (`archive/development_logs/logs/2026-11-04/gov_518210_shares.csv`). The main measure stays private only by team decision, named "private data-center jobs per 1,000 workers" (`replication/specifications/original_experiment_register.md` §0 item 24), and 4e has a labeled all-ownership row. The denominator is industry 10 (own_code=0, agglvl=50), which is all covered employment as the memo specifies. A private-only denominator would change ai_dc_per1000 by at most 0.2% in any state-year.
 
-**D24 — Fossil includes Other Gases:**  
+**D24 — Fossil includes Other Gases:**
 gen_othergas_mwh averages 234,467 MWh/state-year vs. total fossil of 50,424,088 MWh — Other Gases are 0.34% of fossil. Including them changes fossil_to_renew negligibly. The memo says "coal, gas, and oil"; we include Other Gases to match EIA's source structure. Logged as a known minor deviation.
 
-**D25 — Renewable: utility-scale only:**  
+**D25 — Renewable: utility-scale only:**
 The EIA state generation file covers utility-scale generation. Rooftop solar (residential and commercial) does not appear. This is a known limitation noted in CLAUDE.md. It causes us to understate renewable share (especially in CA and MA) and means ln_ec (retail sales / population) includes consumption from both grid and rooftop, while renew_share reflects only grid supply.
 
 ---
@@ -92,7 +92,7 @@ The EIA state generation file covers utility-scale generation. Rooftop solar (re
 
 **Result: ZERO differences.** Every numeric value in every shared column matched exactly (tolerance 1e-6) or was NaN in both panels simultaneously. The rebuild produces a bit-for-bit identical panel from the same raw files.
 
-**Prelim means by year (`econ499r_starter/reference/prelim_means_by_year.csv`):**
+**Prelim means by year (`replication/verification/early_reference/prelim_means_by_year.csv`):**
 
 | Variable | Max abs diff (all 11 years) | Note |
 |---|---|---|
@@ -105,13 +105,13 @@ The EIA state generation file covers utility-scale generation. Rooftop solar (re
 
 All 6 variables across all 11 years match within 0.001 — consistent with the reference file rounding to 3 decimal places. **PASS.**
 
-**`data/out/prelim_step1_slx.csv` vs `econ499r_starter/reference/prelim_step1_slx.csv`:** Files are identical (confirmed by diff). **PASS.**
+**`data/out/prelim_step1_slx.csv` vs `replication/verification/early_reference/prelim_step1_slx.csv`:** Files are identical (confirmed by diff). **PASS.**
 
 ---
 
 ### C.1b rerun, 2026-11-04: `dc_wages_usd` fix
 
-The four suppressed 2025 cells (AK, ND, SD, WY) showed `dc_wages_usd` = 0. They are now blank, with `dc_suppressed` = 1, matching `dc_jobs`. Comparing the builds before and after, with no tolerance, across 43,758 cells: **those 4 cells are the only differences.** Blank cells went from 216 to 220. All W and centroid files are byte-identical. Log: `logs/2026-11-04/c1b_dc_wages.log`. `dc_wages_usd` isn't used in any model.
+The four suppressed 2025 cells (AK, ND, SD, WY) showed `dc_wages_usd` = 0. They are now blank, with `dc_suppressed` = 1, matching `dc_jobs`. Comparing the builds before and after, with no tolerance, across 43,758 cells: **those 4 cells are the only differences.** Blank cells went from 216 to 220. All W and centroid files are byte-identical. Log: `archive/development_logs/logs/2026-11-04/c1b_dc_wages.log`. `dc_wages_usd` isn't used in any model.
 
 ### Blank-fuel capacity rows, 2026-11-04
 
@@ -147,16 +147,16 @@ The NE (190.8 MW) and NM (7.2 MW) blank-fuel rows in 2017 are natural gas per EI
 | CA | 27.04 | 27.040 | 0.000 |
 | NY | 19.66 | 19.659 | 0.001 |
 
-All differences are rounding (EIA State Profile rounds to 2 decimal places). **PASS.**  
+All differences are rounding (EIA State Profile rounds to 2 decimal places). **PASS.**
 Source: EIA State Electricity Profiles for GA, VA, TX, CA, NY (2024 edition); accessed 2026-11-02.
 
-**N06b — Average retail electricity price, 2015:**  
+**N06b — Average retail electricity price, 2015:**
 EIA 2015 state prices are not available in the interactive state profiles (they show current year only). However: (a) the 2024 comparison confirms our processing pipeline is correct; (b) the 2015 values in our panel come from the same EIA-861 file with the same formula, which lowers the risk of a processing error but doesn't rule one out, and no 2015 comparison was made. A separate audit matched 2016, 2020 and 2022 prices against EIA State Profile tables, within EIA's 2-decimal rounding (`data/INDEPENDENT_AUDIT_2026-11-04.md`). (Corrected 2026-11-04.) Values for reference: GA=9.62 c/kWh, VA=9.31, TX=8.70, CA=15.42, NY=15.28.
 
-**N07 — Population (Census estimates):**  
+**N07 — Population (Census estimates):**
 Our population variable is BEA SAINC1 line 2, which is the official Census Population Estimates Program series published through the BEA regional accounts. BEA's footnote gives "U.S. Census Bureau midyear population estimates," so it can differ from older Census vintages: by up to 95,554 people in the audit's sampled cells (MA 2017, Vintage 2020). All 3 sampled cells match the newest Census series exactly. (Corrected 2026-11-04: an earlier version said no gap was possible.)
 
-**N08 — Georgia 2024 renewable share vs. EIA Georgia State Electricity Profile:**  
+**N08 — Georgia 2024 renewable share vs. EIA Georgia State Electricity Profile:**
 EIA State Profile (2024): total net generation = 139.8 billion kWh. Our panel: gen_total_mwh = 139,805,428 = **139.8 TWh** — exact match. Matching the total confirms the denominator of the 12.51% renew_share. It can't confirm the share itself, and this check didn't compare renewable generation with a published figure. A separate audit matched `renew_share` for other states against EIA generation by fuel, and those cells didn't include Georgia 2024. (Corrected 2026-11-04.) The profile labels natural gas as Georgia's primary source (consistent with our panel: gas = 38.6% of generation in 2024).
 
 ---
@@ -231,7 +231,7 @@ All 12 match to 4 decimal places. **Zero differences.**
 | 24 | MT | 2018 | land_sqmi | 145,550.35 | Census | 2020_Gaz_counties_national.txt | USPS='MT', sum(ALAND_SQMI) across counties |
 | 25 | ND | 2025 | dc_suppressed | 1 | BLS QCEW | qcew_2025_518210.csv | area_fips='38000' → disclosure_code='N' |
 
-All 25 cells traced successfully from raw source to panel value. Full table also at `logs/2026-11-02/build/validation/c4_trace_cells.csv`.
+All 25 cells traced successfully from raw source to panel value. Full table also at `archive/development_logs/logs/2026-11-02/build/validation/c4_trace_cells.csv`.
 
 ---
 
@@ -299,7 +299,7 @@ All gaps have documented reasons. No unexplained NAs.
 | dc_jobs, ai_dc_per1000, hma | 2025 | 4 | BLS suppressed AK, ND, SD, WY (disclosure_code='N') |
 | ai_dc_per1000_lag1 | 2015 | 4 | 2014 is not in the panel; 2014 QCEW used only for 2015 lag construction |
 
-Full table at `logs/2026-11-02/build/validation/p12_missingness.csv`.
+Full table at `archive/development_logs/logs/2026-11-02/build/validation/p12_missingness.csv`.
 
 ---
 
@@ -320,7 +320,7 @@ Full table at `logs/2026-11-02/build/validation/p12_missingness.csv`.
 | Census county adjacency | county_adj.txt | 2023 version | n/a (fixed) | None |
 | FERC Form 1 (PUDL) | ferc1_*.parquet | PUDL stable release, Oct 14, 2026; v2026.10.0 per its release notes. Confirm the version in the raw files before citing | 2025 included | Low |
 
-**Papers-due risk:** EIA labels its 2025 data final, so the main revision risk before the Dec 1, 2026 deadline is low. If any source is revised, rebuild takes ~30 seconds (`python3 econ499r_starter/scripts/build_panel.py data/raw data/out`) and all downstream outputs regenerate. BEA's next annual revision would change the 2025 estimates; check its calendar before the final run.
+**Papers-due risk:** EIA labels its 2025 data final, so the main revision risk before the Dec 1, 2026 deadline is low. If any source is revised, rebuild takes ~30 seconds (`python3 code/data_preparation/build_panel.py data/raw data/out`) and all downstream outputs regenerate. BEA's next annual revision would change the 2025 estimates; check its calendar before the final run.
 
 ---
 
@@ -355,7 +355,7 @@ Full table at `logs/2026-11-02/build/validation/p12_missingness.csv`.
 
 ## New data, Nov 4
 
-**Date:** 2026-11-04. **Scope:** files added since Phase 2. The master panel wasn't changed. Each file's contents were read, not just its name. Receipts are in `data/receipts/`, and the build output is in `logs/2026-11-04/side_tables_build.log`.
+**Date:** 2026-11-04. **Scope:** files added since Phase 2. The master panel wasn't changed. Each file's contents were read, not just its name. Receipts are in `data/receipts/`, and the build output is in `archive/development_logs/logs/2026-11-04/side_tables_build.log`.
 
 | File | Rating | Product and years (from contents) | Units and coverage | Vintage | Spot checks | Main caveat |
 |---|---|---|---|---|---|---|
@@ -383,13 +383,13 @@ Full table at `logs/2026-11-02/build/validation/p12_missingness.csv`.
 | Conflict: target above 0, but LBNL reports no obligation (MT 2020; NY 2015, 2016) | 3 |
 | Differs from a value in an older edition (13 states; some overlap with the rows above) | 60 |
 
-Largest revisions against older editions: MD 2020 (30.5 then 18.1), NJ 2020 (28.4 then 20.6), NH 2022 (22.5 then 15.0). Reasons aren't given. Full list: `logs/2026-11-04/rps_vintage_check.csv`.
+Largest revisions against older editions: MD 2020 (30.5 then 18.1), NJ 2020 (28.4 then 20.6), NH 2022 (22.5 then 15.0). Reasons aren't given. Full list: `archive/development_logs/logs/2026-11-04/rps_vintage_check.csv`.
 
 ---
 
 ## Fang test data, Nov 4
 
-Each file's contents were read, not just its name. Build output: `logs/2026-11-04/fang_tables_build.log`.
+Each file's contents were read, not just its name. Build output: `archive/development_logs/logs/2026-11-04/fang_tables_build.log`.
 
 | File | Rating | Product and years | Units and coverage | Vintage | Spot checks | Main caveat |
 |---|---|---|---|---|---|---|

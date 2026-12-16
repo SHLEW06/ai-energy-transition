@@ -14,4 +14,4 @@ Made in the investor-style audit (Claude Doc "Investor Audit of the ECON 499R AI
 | `ai_factor_loadings.csv` | Daily loading on (semiconductors - market), 2018-Nov 2022 vs Dec 2022-2026 | same |
 | `physical_vs_market.csv` | Physical change (capacity, prices, output, jobs) next to a related index change; pairings illustrative | EIA-860M, QCEW, FRED |
 
-Descriptive only. Prompt 13 (`prompts/13_final_tests.md`) re-runs the formal versions with pre-registration in `EXPERIMENTS.md` §17.
+Descriptive only. Prompt 13 (`archive/development_logs/prompts/13_final_tests.md`) re-runs the formal versions with pre-registration in `replication/specifications/original_experiment_register.md` §17.

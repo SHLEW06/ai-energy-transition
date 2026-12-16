@@ -10,6 +10,6 @@
 
 **Observations, read from the file:** in Table B1, columns (1) "ET, proportion of AI positions" and (2) "TRP, renewable production" have identical coefficients, t statistics and constants in every row. That looks like a duplicated column. In B2, Fang's extreme-weather controls are HDD and CDD, not event counts.
 
-**Used for:** the section 1.1 comparison with Table A1, and the negative-indicator comparison with Supplement B1 (`EXPERIMENTS.md` section 14.6, B2).
+**Used for:** the section 1.1 comparison with Table A1, and the negative-indicator comparison with Supplement B1 (`replication/specifications/original_experiment_register.md` section 14.6, B2).
 
 An earlier file named `Fang Supplement.pdf` was the article itself (same SHA-256 as `literature/Assessing_AI_Impact_on_Renewable_Energy_Transition.pdf`) and is in `data/raw/_to_delete/`.

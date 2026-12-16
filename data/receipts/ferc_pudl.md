@@ -97,7 +97,7 @@ PUDL produces both `reported_value` and `calculated_value` columns for some fiel
 
 ## Raw file hashes
 
-From `logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 5 files.
+From `archive/development_logs/logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 5 files.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|

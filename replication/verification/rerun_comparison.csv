@@ -1,0 +1,5 @@
+output,rerun_rows,baseline_rows,numeric_comparisons,differences
+fang_focus/tables/step0_checks.csv,4,4,16,0
+fang/fang_results.csv,560,560,2232,0
+h1/h1_core.csv,6,6,24,0
+final_tests/verify.csv,91,91,full CSV equality,0

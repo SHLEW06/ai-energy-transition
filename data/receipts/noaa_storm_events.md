@@ -1,6 +1,6 @@
 # Receipt: NOAA Storm Events, extreme heat and cold counts
 
-**Status: done, 2026-11-07. Used for Fang's extreme-weather split (prompt 08, section 1.3; `EXPERIMENTS.md` section 9b, F22).** Output: `data/storm_events_state.csv` (51 states including DC, 2015-2024, 510 rows, zeros where no events). Script: `econ499r_starter/scripts/build_finalize_tables.py`. Downloads: `download_finalize_sources.py`, retrieved 2026-11-07.
+**Status: done, 2026-11-07. Used for Fang's extreme-weather split (prompt 08, section 1.3; `replication/specifications/original_experiment_register.md` section 9b, F22).** Output: `data/storm_events_state.csv` (51 states including DC, 2015-2024, 510 rows, zeros where no events). Script: `code/data_preparation/build_finalize_tables.py`. Downloads: `download_finalize_sources.py`, retrieved 2026-11-07.
 
 **Source:** NOAA National Centers for Environmental Information, Storm Events Database, bulk CSV "details" files. https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/
 

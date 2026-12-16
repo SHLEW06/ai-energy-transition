@@ -26,7 +26,7 @@ seds_total_energy_bbtu, seds_mmbtu_pc in data/out/state_panel_2015_2025.csv
 
 ## Raw file hashes
 
-From `logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 1 file.
+From `archive/development_logs/logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 1 file.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|

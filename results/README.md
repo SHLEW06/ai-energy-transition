@@ -1,6 +1,20 @@
-# Results index
+# Results and numerical evidence
 
-`results/<date>/` is **append-only**. Every row carries a method tag and a status (`ok` / `FAILED`). Folders are never moved or edited, because `paper_numbers.md` and later scripts read them by path. This page says which folders hold current results and which are earlier stages. The final deliverables are in [`../final/`](../final/).
+Reader-facing navigation is by [experiment](../experiments/README.md). Numerical output directories retain their original run dates and identifiers because they are cited inside immutable result rows, reports and the master workbook. No numerical records were renamed or overwritten.
+
+| Material | Canonical location |
+|---|---|
+| Research reports | [Existing final products](main_results/README.md) |
+| Main regression estimates | [Fang retest](2026-11-25/fang_focus/tables/t_primary.csv), [baseline state estimates](2026-11-02/h1/h1_core.csv), [Fang bridge](2026-11-04/fang/fang_results.csv) |
+| Main figures | [Presentation figures](../presentation/README.md) |
+| Complete numerical source index | [584 indexed rows](2026-12-02/finalize/paper_numbers.md) |
+| Final post hoc results | [Summary](2026-12-02/final_tests/13_summary.md), [scorecard](2026-12-02/final_tests/exports/final_tests_scorecard.csv), [global BH counts](2026-12-02/final_tests/f13_global_bh_counts.csv) |
+| Review response | [Summary](2026-12-02/finalize/12_summary.md) |
+| Failed and sensitivity models | Retained alongside successful models in each run; consult status and note fields |
+
+# Historical run index
+
+`results/<date>/` is **append-only**. Every row carries a method tag and a status (`ok` / `FAILED`). Folders are never moved or edited, because `paper_numbers.md` and later scripts read them by path. This page says which folders hold current results and which are earlier stages. The final deliverables are in [existing final products](main_results/README.md).
 
 | Folder | Stage | Contents | Status |
 |---|---|---|---|

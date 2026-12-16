@@ -6,11 +6,11 @@ Each receipt records a source's link, files, SHA-256 hashes, what was kept, step
 
 | Looking for | Where it actually is |
 |---|---|
-| **Codebook** | `data/variable_registry.csv`, with `data/DATA_DICTIONARY.md` and the Variable Finder tab of the master workbook (current: `final/reports/ECON499R_Master_Data_2026-12-02.xlsx`) generated from it. Rebuild steps: `master_workbook.md`. There's no `data/codebook.csv` |
-| **Cleaning code** | `econ499r_starter/scripts/build_panel.py` builds the panel. `build_side_tables_nov4.py` and `build_ai_allown.py` build the side tables. There's no `code/python/clean/` |
+| **Codebook** | `data/variable_registry.csv`, with `data/DATA_DICTIONARY.md` and the Variable Finder tab of the master workbook (current: `data/processed/master_data.xlsx`) generated from it. Rebuild steps: `master_workbook.md`. There's no `data/codebook.csv` |
+| **Cleaning code** | `code/data_preparation/build_panel.py` builds the panel. `build_side_tables_nov4.py` and `build_ai_allown.py` build the side tables. There's no `code/python/clean/` |
 | **Methods Memo** | `notes/Methods_Memo_AI_Renewable_Energy_US_Test_Zhang_2026.pdf`. A byte-identical copy is `econ499r_starter/reference/Methods_Memo.pdf`. There's no `admin/` folder |
-| **Download script** | `econ499r_starter/download_all.py`, not under `scripts/` |
-| **Registered deviations from the memo** | `EXPERIMENTS.md` §0; proposed wording in `docs/2026-11-02/memo-corrections.md` |
+| **Download script** | `archive/historical_experiments/starter/download_all.py`, not under `scripts/` |
+| **Registered deviations from the memo** | `replication/specifications/original_experiment_register.md` §0; proposed wording in `archive/development_logs/docs/2026-11-02/memo-corrections.md` |
 
 ## Index
 
@@ -65,7 +65,7 @@ Each receipt records a source's link, files, SHA-256 hashes, what was kept, step
 
 **Moved, not deleted (team decision, 2026-11-07):** `data/raw/eia/mer/_to_delete/` holds `MER_TA6.xlsx` (actually MER Table 1.1), `mer_a.pdf` (Appendix A tables, renumbered) and `full_data_MER.zip` (EV-charging microdata). They were downloaded by mistake on 2026-11-07 and aren't used. Hashes are in `seds_old_basis.md`.
 
-**Filed 2026-11-07 (hand downloads; moves in `logs/2026-11-07/filing_moves.csv`):** the three receipts above. `data/raw/_to_delete/` holds three exact duplicates: `R46865 (1).pdf`, `State_Policy_Uncertainty.xlsx` (same SHA-256 as `data/raw/epu/State_Policy_Uncertainty.xlsx`) and `Fang Supplement.pdf`. The latter has the same SHA-256 as `literature/Assessing_AI_Impact_on_Renewable_Energy_Transition.pdf`, the article itself, **not the supplement**. The real supplement arrived later the same day as `fang supplement.docx` and is filed as `literature/Fang_Lee_Li_2025_supplement.docx` (`fang_supplement.md`).
+**Filed 2026-11-07 (hand downloads; moves in `archive/development_logs/logs/2026-11-07/filing_moves.csv`):** the three receipts above. `data/raw/_to_delete/` holds three exact duplicates: `R46865 (1).pdf`, `State_Policy_Uncertainty.xlsx` (same SHA-256 as `data/raw/epu/State_Policy_Uncertainty.xlsx`) and `Fang Supplement.pdf`. The latter has the same SHA-256 as `literature/Assessing_AI_Impact_on_Renewable_Energy_Transition.pdf`, the article itself, **not the supplement**. The real supplement arrived later the same day as `fang supplement.docx` and is filed as `literature/Fang_Lee_Li_2025_supplement.docx` (`fang_supplement.md`).
 
 ## Rebuild steps (from the project root)
 
@@ -84,28 +84,28 @@ python3 -I $S/prelim.py data/out
 
 # 3. Side tables
 python3 $S/download_nsf_tab10.py data/raw/nsf                # download
-python3 $S/download_acs_broadband.py .env data/raw/acs data/acs_broadband.csv logs/2026-11-04/acs_spot_check.csv   # download; key from .env only
-python3 $S/check_rps_vintages.py "data/raw/lbnl/RPS & CES Targets and Demand_June 2026.xlsx" <scratch_dir> logs/2026-11-04/rps_vintage_check.csv
-python3 $S/build_side_tables_nov4.py data/raw data logs/2026-11-04/rps_vintage_check.csv data/out/state_panel_2015_2025.csv
-python3 $S/build_ai_allown.py data/raw data/out/state_panel_2015_2025.csv data/ai_allown_518210.csv logs/2026-11-04/gov_518210_shares.csv
+python3 $S/download_acs_broadband.py .env data/raw/acs data/acs_broadband.csv archive/development_logs/logs/2026-11-04/acs_spot_check.csv   # download; key from .env only
+python3 $S/check_rps_vintages.py "data/raw/lbnl/RPS & CES Targets and Demand_June 2026.xlsx" <scratch_dir> archive/development_logs/logs/2026-11-04/rps_vintage_check.csv
+python3 $S/build_side_tables_nov4.py data/raw data archive/development_logs/logs/2026-11-04/rps_vintage_check.csv data/out/state_panel_2015_2025.csv
+python3 $S/build_ai_allown.py data/raw data/out/state_panel_2015_2025.csv data/ai_allown_518210.csv archive/development_logs/logs/2026-11-04/gov_518210_shares.csv
 
 # 4. Inventory and workbook
-python3 $S/build_file_inventory.py data/raw logs/2026-11-04/raw_sha256_manifest.csv data/FILE_INVENTORY.csv
+python3 $S/build_file_inventory.py data/raw archive/development_logs/logs/2026-11-04/raw_sha256_manifest.csv data/FILE_INVENTORY.csv
 python3 -I $S/build_xlsx.py data/out <scratch_dir>/wb_base.xlsx
 python3 $S/add_side_tabs_nov4.py <scratch_dir>/wb_base.xlsx data outputs/ECON499R_Data_Workbook_2026-11-04.xlsx
 
 # Fang test (Phase 4h)
-python3 -I $S/download_fang_sources.py data/raw logs/2026-11-04/fang_downloads.csv   # download
+python3 -I $S/download_fang_sources.py data/raw archive/development_logs/logs/2026-11-04/fang_downloads.csv   # download
 python3 -I $S/build_fang_tables.py data/raw data logs/2026-11-04
 
 # Finalize and extend (prompts 08 and 09, Nov 7)
-python3 -I $S/download_finalize_sources.py data/raw logs/2026-11-07/finalize_downloads.csv   # download
+python3 -I $S/download_finalize_sources.py data/raw archive/development_logs/logs/2026-11-07/finalize_downloads.csv   # download
 python3 -I $S/build_finalize_tables.py data/raw data logs/2026-11-07
 python3 -I $S/build_extend_tables.py data/raw data logs/2026-11-07
-python3 -I $S/download_extend_sources.py data/raw logs/2026-11-07/extend_downloads.csv drivers   # download
+python3 -I $S/download_extend_sources.py data/raw archive/development_logs/logs/2026-11-07/extend_downloads.csv drivers   # download
 python3 -I $S/build_drivers_tables.py data/raw data logs/2026-11-07
-python3 -I $S/download_extend_sources.py data/raw logs/2026-11-07/extend_downloads.csv index   # download
-python3 -I $S/download_extend_sources.py data/raw logs/2026-11-07/extend_downloads.csv addon   # download
+python3 -I $S/download_extend_sources.py data/raw archive/development_logs/logs/2026-11-07/extend_downloads.csv index   # download
+python3 -I $S/download_extend_sources.py data/raw archive/development_logs/logs/2026-11-07/extend_downloads.csv addon   # download
 python3 -I $S/build_ai_index.py data/raw data logs/2026-11-07
 
 # 5. Compare two builds, cell by cell (C.1b)
@@ -114,4 +114,4 @@ python3 $S/compare_panel_builds.py <before_dir> data/out <out_csv>
 
 ## Checking raw files
 
-`logs/2026-11-04/raw_sha256_manifest.csv` is the audit's baseline of 1,664 files. `build_file_inventory.py` stops if any of them has changed or is missing. Files added later carry their hashes in their own receipts and in `data/FILE_INVENTORY.csv`.
+`archive/development_logs/logs/2026-11-04/raw_sha256_manifest.csv` is the audit's baseline of 1,664 files. `build_file_inventory.py` stops if any of them has changed or is missing. Files added later carry their hashes in their own receipts and in `data/FILE_INVENTORY.csv`.

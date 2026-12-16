@@ -1,10 +1,10 @@
 # Receipt: QCEW placebo industries (prompt 09, section 1)
 
-**Status: done, 2026-11-07. Used for the trend placebo only (`EXPERIMENTS.md` section 14.1, E4).** Not in the panel; read directly by `code/R/09a_fang_crosscheck.R`.
+**Status: done, 2026-11-07. Used for the trend placebo only (`replication/specifications/original_experiment_register.md` section 14.1, E4).** Not in the panel; read directly by `code/fang_replication/09a_fang_crosscheck.R`.
 
-**Source:** BLS Quarterly Census of Employment and Wages, annual averages by industry, open data API: `https://data.bls.gov/cew/data/api/<year>/a/industry/<naics>.csv`. Retrieved 2026-11-07 by `python3 -I econ499r_starter/scripts/download_extend_sources.py data/raw logs/2026-11-07/extend_downloads.csv placebo-select`, then `... placebo 312140 812910`.
+**Source:** BLS Quarterly Census of Employment and Wages, annual averages by industry, open data API: `https://data.bls.gov/cew/data/api/<year>/a/industry/<naics>.csv`. Retrieved 2026-11-07 by `python3 -I code/data_preparation/download_extend_sources.py data/raw archive/development_logs/logs/2026-11-07/extend_downloads.csv placebo-select`, then `... placebo 312140 812910`.
 
-**What was kept:** state rows (agglvl_code 58, area_fips ending in 000, not US000), private ownership (own_code 5), `annual_avg_emplvl`. Zero means suppressed, so it's set to NA. The national row (US000, own_code 5) for 2018 and 2021 was used to choose the two industries (`logs/2026-11-07/placebo_industry_selection.csv`).
+**What was kept:** state rows (agglvl_code 58, area_fips ending in 000, not US000), private ownership (own_code 5), `annual_avg_emplvl`. Zero means suppressed, so it's set to NA. The national row (US000, own_code 5) for 2018 and 2021 was used to choose the two industries (`archive/development_logs/logs/2026-11-07/placebo_industry_selection.csv`).
 
 **Selection:** 12 candidates were pre-registered before any download. The two whose national log growth 2018-2021 was closest to AI postings' 0.760 were kept: 312140 distilleries (0.315) and 812910 pet care, except veterinary (0.139). No candidate came close to 0.760.
 

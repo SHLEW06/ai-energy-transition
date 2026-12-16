@@ -76,8 +76,9 @@ data/georgia_psc/
 # Holding folder for files awaiting deletion
 _to_delete/
 
-# Saved Claude chats (private)
-archive/
+# Saved Claude chats (private); research archive documents are public
+archive/Energy_Data_Collection_Methods_Claude_Chat.html
+archive/Energy_Data_Collection_Methods_Claude_Chat_files/
 
 # Master workbook and packages: rebuilt by script, never committed
 release/
@@ -101,3 +102,10 @@ data/f13_*.csv
 
 # Local-only files (prompt 13b): Nasdaq index levels (copyright) and interview content (no consent yet). Never commit.
 data/local_only/
+
+# Replication rebuilds and local manuscript drafts
+replication/work/
+outputs/ECON499R_Paper*
+outputs/ECON499R_Supplement*
+outputs/ECON499R_Reference_Check*
+!results/main_results/*.pdf

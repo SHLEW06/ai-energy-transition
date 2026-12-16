@@ -81,7 +81,7 @@ future plant-level analysis.
 
 ## Raw file hashes
 
-From `logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 4 files.
+From `archive/development_logs/logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 4 files.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|

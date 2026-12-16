@@ -1,6 +1,6 @@
 # Receipt: outcomes for prompt 09 sections 2-3 (`data/extend_outcomes.csv`, `data/extend_restructured.csv`)
 
-**Status: done, 2026-11-07.** Built only from files already in `data/raw/`; nothing was downloaded. Script: `python3 -I econ499r_starter/scripts/build_extend_tables.py data/raw data logs/2026-11-07` (log: `logs/2026-11-07/extend_tables_build.log`). Registered in `EXPERIMENTS.md` sections 14.2-14.3.
+**Status: done, 2026-11-07.** Built only from files already in `data/raw/`; nothing was downloaded. Script: `python3 -I code/data_preparation/build_extend_tables.py data/raw data logs/2026-11-07` (log: `archive/development_logs/logs/2026-11-07/extend_tables_build.log`). Registered in `replication/specifications/original_experiment_register.md` sections 14.2-14.3.
 
 **Inputs:** `data/out/state_panel_2015_2025.csv` (generation, sales, CO2, population); `data/raw/eia/existcapacity_annual.xlsx` (nameplate capacity, Total Electric Power Industry, 2014-2025, the same filter as `build_panel.py`); `data/raw/eia/HS861_2010-.xlsx` (EIA-861 prices by sector; Energy Only Providers); `data/raw/eia_forms/f8612025.zip` (`Sales_Ult_Cust_2025.xlsx`, ownership, for the restructuring check); `data/seds_old_basis.csv` (SEDS by type).
 

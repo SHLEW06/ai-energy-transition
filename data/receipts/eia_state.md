@@ -92,7 +92,7 @@ So `new_renew_mw` carries false changes of 132.3 MW: NE down and SD up in 2016, 
 
 ## Raw file hashes
 
-From `logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 5 files.
+From `archive/development_logs/logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 5 files.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|

@@ -4,7 +4,7 @@
 
 **Source:** Galen Barbose, Lawrence Berkeley National Laboratory, *U.S. State Electricity Resource Standards: 2026 Data Update*, June 2026.
 **Link:** https://eta-publications.lbl.gov/publications/us-state-electricity-resource-0 (emp.lbl.gov returns 403 to scripts; this LBNL host works)
-**How:** Team browser download; moved from the project root on 2026-11-04 (`logs/2026-11-04/moves.csv`).
+**How:** Team browser download; moved from the project root on 2026-11-04 (`archive/development_logs/logs/2026-11-04/moves.csv`).
 
 | File | Bytes | SHA-256 |
 |---|---|---|
@@ -16,7 +16,7 @@ Both files are byte-identical to the copies LBNL serves today.
 ## Main limit: LBNL's current schedule, which LBNL revises
 - **Target Achievement has no target levels.** LBNL defines it as "the percentage of the annual RPS or CES target achieved." It can show that an obligation existed in a year, but not its size.
 - **Every nonzero `target_pct` therefore comes from the June 2026 schedule.** The table can't show what any earlier year's law required at the time.
-- **LBNL revises past years.** Against the June 2023, Aug 2024 and Aug 2025 editions, 60 of the 327 nonzero state-years (13 states) differ by more than 0.05 points from a value printed in an edition of that year or later. Largest: MD 2020, 30.5 then 18.1. 19 program-years moved by more than 2 points (MD, NH, NJ, NY). The files don't say why. See `logs/2026-11-04/rps_vintage_check.csv`.
+- **LBNL revises past years.** Against the June 2023, Aug 2024 and Aug 2025 editions, 60 of the 327 nonzero state-years (13 states) differ by more than 0.05 points from a value printed in an edition of that year or later. Largest: MD 2020, 30.5 then 18.1. 19 program-years moved by more than 2 points (MD, NH, NJ, NY). The files don't say why. See `archive/development_logs/logs/2026-11-04/rps_vintage_check.csv`.
 - **No test before 2023.** I found no editions older than June 2023 on the LBNL host.
 
 ## What was kept

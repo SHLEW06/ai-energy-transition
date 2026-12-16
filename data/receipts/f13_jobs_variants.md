@@ -5,7 +5,7 @@
 ## Source
 BLS QCEW annual averages, NAICS 518210, private ownership (`own_code` 5): `data/raw/bls/qcew_<year>_518210.csv`, 2014-2025 (see `data/receipts/bls_qcew.md`). State rows: `agglvl_code` 58. County rows: `agglvl_code` 78. National row: `area_fips` US000, `agglvl_code` 18. QCEW uses NAICS 2022 from 2022 data on; U.S. private 518210 jobs rose 20.1% in 2022 (BLS over-the-year change), against 1.5-7.5% in 2015-2021.
 
-## Variables (built by `econ499r_starter/scripts/build_final_tests_data.py` into `data/f13_jobs_variants.csv`)
+## Variables (built by `code/data_preparation/build_final_tests_data.py` into `data/f13_jobs_variants.csv`)
 - `ln_jobs` = ln(state private 518210 jobs). Suppressed cells (disclosure code N) stay NA.
 - `dc_break22` = [ln jobs(s, 2022) − ln jobs(s, 2021)] − [ln jobs(US, 2022) − ln jobs(US, 2021)]: each state's 2021→2022 log change minus the national one. NA if either state year is suppressed.
 - **Variant (a), `A2a`:** `ln_jobs` with 2022 set to NA (the year of the code change). As a lagged regressor, AI(t−1) is then missing for t = 2023, so models with variant (a) drop outcome year 2023 (AI 2022) as well; the 2023→2024 lag uses 2023 jobs, already on NAICS 2022.

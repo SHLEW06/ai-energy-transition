@@ -1,6 +1,6 @@
 # Audit checks from Wooldridge Ch 9-18: pre-specification
 Written 2026-12-02 17:48 UTC, before any of these models ran. Post hoc, exploratory, audit only: these runs are not part of the
-project's registered families and change nothing in results/. If kept, they must be registered in EXPERIMENTS.md section 17 and re-run in R.
+project's registered families and change nothing in results/. If kept, they must be registered in replication/specifications/original_experiment_register.md section 17 and re-run in R.
 
 Data: data/ff_panel.csv (51 areas incl. DC, 2015-2025). AI measures: A1 = ln AI postings (Stanford AI Index), A2 = ln data-center jobs.
 Outcomes: Y1 = ln total renewable energy (SEDS), Y3 = ln wind+solar generation. Controls (Fang's, "CF"): ln EPU composite, ln energy price,

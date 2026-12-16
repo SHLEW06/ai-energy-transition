@@ -40,7 +40,7 @@ Zero cells 2015-2024: wind 97, hydro 30. Fang drops these in by-type models beca
 | `Codes_and_Descriptions.xlsx` | 68,741 | `c34324b0ae9c793b45261a1377a2d4fb1ad002d27b54195329bed6514897169f` | https://www.eia.gov/state/seds/CDF/Codes_and_Descriptions.xlsx |
 
 ## Net-producer definitions (added Nov 4)
-`data/fang_net_producer_definitions.csv`, built by `econ499r_starter/scripts/build_net_producer_defs.py`, 204 rows. Fang's rule is electricity production above consumption from EIA, series not stated (PDF p. 4), with 76 net-producer state-years (Table 3). Each rule below uses the state's 2018-2021 average.
+`data/fang_net_producer_definitions.csv`, built by `code/data_preparation/build_net_producer_defs.py`, 204 rows. Fang's rule is electricity production above consumption from EIA, series not stated (PDF p. 4), with 76 net-producer state-years (Table 3). Each rule below uses the state's 2018-2021 average.
 
 | Rule | Series | Net-producer state-years |
 |---|---|---:|

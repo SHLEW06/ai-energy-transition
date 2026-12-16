@@ -1,6 +1,6 @@
 # Receipt: Fang test panel and split variables
 
-**Built by:** `econ499r_starter/scripts/build_fang_tables.py data/raw data logs/2026-11-04`. Doesn't change the master panel.
+**Built by:** `code/data_preparation/build_fang_tables.py data/raw data logs/2026-11-04`. Doesn't change the master panel.
 
 ## Outputs
 | File | Rows | Contents |
@@ -32,4 +32,4 @@
 ## Checks
 - 561 rows, no duplicate keys.
 - Fang's sample is complete: 204 of 204 state-years in 2018-2021 have all of the paper's variables.
-- Coverage by variable and year: `logs/2026-11-04/fang_coverage.csv`.
+- Coverage by variable and year: `archive/development_logs/logs/2026-11-04/fang_coverage.csv`.

@@ -1,0 +1,14 @@
+output,rerun_rows,baseline_rows,compared_cells,differences
+h1/h1_core.csv,6,6,90,0
+fang/fang_results.csv,560,560,11200,0
+fang_focus/tables/step0_checks.csv,4,4,44,0
+final_tests/verify.csv,91,91,819,0
+final_tests/f13g_chow.csv,40,40,600,0
+final_tests/f13g_event_study.csv,252,252,3780,0
+final_tests/f13g_leadlag.csv,150,150,1800,0
+final_tests/f13g_reproduce_audit.csv,166,166,996,0
+final_tests/f13g_rolling_loadings.csv,2284,2284,9136,0
+final_tests/f13h_attenuation.csv,7,7,105,0
+final_tests/f13h_gate.csv,10,10,60,0
+final_tests/f13h_quantile.csv,18,18,432,0
+final_tests/f13c_timing_wind.csv,3,3,45,0

@@ -35,7 +35,7 @@ Each raw file contains county, MSA, state, and national rows. Keep only:
 
 ## Government 518210 rows (corrected 2026-11-04)
 
-State-level government rows exist in every file: own_code 1 (federal), 2 (state), 3 (local), agglvl 58. They are left out of the main AI measure by team decision. `build_ai_allown.py` writes `data/ai_allown_518210.csv` for the labeled check and `logs/2026-11-04/gov_518210_shares.csv`. Suppressed government rows show 0 jobs and can't be recovered, so all-ownership counts are lower bounds.
+State-level government rows exist in every file: own_code 1 (federal), 2 (state), 3 (local), agglvl 58. They are left out of the main AI measure by team decision. `build_ai_allown.py` writes `data/ai_allown_518210.csv` for the labeled check and `archive/development_logs/logs/2026-11-04/gov_518210_shares.csv`. Suppressed government rows show 0 jobs and can't be recovered, so all-ownership counts are lower bounds.
 
 ## Key Column
 
@@ -82,7 +82,7 @@ the variable metadata.
 
 ## Raw file hashes
 
-From `logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 36 files.
+From `archive/development_logs/logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 36 files.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|

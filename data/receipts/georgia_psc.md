@@ -23,7 +23,7 @@ Georgia Public Service Commission (PSC) docket filings and Georgia Power Company
 **Note:** The Q2 2026 Large Load report and technical appendices to the 2025 IRP were
 downloaded by hand from the Georgia PSC docket; they are not fetched automatically by
 `download_all.py`. The three files added 2026-11-03 came from the former `data/georgia_psc/`
-folder, and their SHA-256 hashes are in `logs/2026-11-03/phase4_moves.csv`. That folder's other
+folder, and their SHA-256 hashes are in `archive/development_logs/logs/2026-11-03/phase4_moves.csv`. That folder's other
 five PDFs matched files already listed here by hash, so those copies went to `_to_delete/`.
 
 ## What We Kept
@@ -71,7 +71,7 @@ Q2 2026 report and appendices.
 
 ## Raw file hashes
 
-From `logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 8 files.
+From `archive/development_logs/logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 8 files.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|

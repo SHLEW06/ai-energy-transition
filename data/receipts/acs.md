@@ -2,7 +2,7 @@
 
 **Source:** U.S. Census Bureau, American Community Survey 1-year estimates, table S2801.
 **Link:** https://api.census.gov/data/2024/acs/acs1/subject (same pattern by year)
-**How:** `download_acs_broadband.py .env data/raw/acs data/acs_broadband.csv logs/2026-11-04/acs_spot_check.csv`, 2026-11-04.
+**How:** `download_acs_broadband.py .env data/raw/acs data/acs_broadband.csv archive/development_logs/logs/2026-11-04/acs_spot_check.csv`, 2026-11-04.
 **Key handling:** read only from `.env`, sent as a request parameter, scrubbed from error text. A search of the outputs, logs and scripts found no copy of it. API responses in `data/raw/acs/` don't contain it.
 
 | File | Bytes | SHA-256 |
@@ -39,7 +39,7 @@
 **Rows:** 510 = 51 x 10 (459 with values, 51 NA for 2020).
 
 ## Checks
-- **Against table B28002:** 9 of 9 cells match to 0.1 (GA, VA, WY in 2015, 2019, 2024), using (with a subscription - dial-up only) / total. See `logs/2026-11-04/acs_spot_check.csv`.
+- **Against table B28002:** 9 of 9 cells match to 0.1 (GA, VA, WY in 2015, 2019, 2024), using (with a subscription - dial-up only) / total. See `archive/development_logs/logs/2026-11-04/acs_spot_check.csv`.
 - **Mean by year:** 76.2, 80.8, 82.8, 84.4, 85.8, NA, 89.6, 90.5, 91.6, 92.7.
 
 ## Caveats

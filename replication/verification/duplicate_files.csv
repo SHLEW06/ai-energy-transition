@@ -1,0 +1,100 @@
+sha256,paths
+72daf167b3b66c4e5bbe9af62ff8d2aa3474b6b964e602dc219a784d6504866f,docs/2026-12-02/audit/explorer_data/national_trends.csv | results/2026-11-26/fang_focus/national_trends.csv
+214e24364337b5eb35ba779c6d33d7914ac0066b057690650cdd4bb6c39179be,docs/2026-12-02/audit/explorer_data/projection_long.csv | results/2026-11-04/georgia_solar/projection_long.csv
+b56e962d6c413562b22bb79f186a7e4e5c3f205a93408f0f98b50bef79ed6f71,econ499r_starter/R/econ499r_step1_to_3.R | history/outputs/ECON499R_csv_for_R/econ499r_step1_to_3.R
+6410ff2569951ee0069ab2d465885fc5f7f3c2139ca7fc2b9c89afc825378b37,logs/2026-11-07/ai_index_coverage.csv | results/2026-11-07/extend/tables/s5_coverage.csv
+cb7b690b80cfb5833574b37f78e2a1d1091003912d52edb00cbdbbbe9a7c99ff,logs/2026-11-07/ai_index_oews_mapping.csv | results/2026-11-07/extend/tables/s5_oews_mapping.csv
+4a9e58d8fb5be447412365881fbf839f7e5fa8ed9f0af07e245001f9b4cb20bc,logs/2026-11-07/master_workbook_30cells.csv | logs/2026-12-02/master_workbook_30cells.csv
+892341674dc47fba9567a028dd6157b8a2512bed677f94f19bb7927445c4e859,logs/2026-11-07/master_workbook_tabs.csv | logs/2026-12-02/master_workbook_tabs.csv
+ede9a946221a34efb52818d7d729d689221e1afa2711212cd8350342fd829522,logs/2026-12-02/13b_B.log | logs/2026-12-02/13b_B_13b.log
+e7a8811d5d266eacda14bf80bfe0fe43fd293668f9729dbef95fe746a82aa270,logs/2026-12-02/13b_D.log | logs/2026-12-02/13b_D_13b.log
+56ed5fdb6a7d3fd0e7f42c472ab162f46bd3dfc430a4980a0b13a6f7a275cc99,results/2026-11-02/figures/georgia_ai_renew_paths.png | results/2026-11-04/paper/figures/fig_georgia_trends.png | results/2026-11-07/paper/figures/fig_georgia_trends.png
+95a0afd9db0e727f2764909e7350f6b4608c41b75913d061c228c680c78e953c,results/2026-11-03/figures/h3_map_ai_dc_per1000_lag1_2025.png | results/2026-11-04/paper/figures/fig_map_ai_2025.png | results/2026-11-07/paper/figures/fig_map_ai_2025.png
+21d7b0caa6ecd506202180f9360a8695b70dd124bdb9feeb76d9c6848b225dd8,results/2026-11-03/figures/h3_map_renew_share_2025.png | results/2026-11-04/paper/figures/fig_map_renew_share_2025.png | results/2026-11-07/paper/figures/fig_map_renew_share_2025.png
+7af0027e971e934d183cade1f6c8880195a11ed9b74fbb3f48e86b309f2274aa,results/2026-11-03/robustness/conley_check.csv | results/2026-11-04/robustness/conley_check.csv
+cc2536657418e090e2194d7fa9f9853a718ede5e18dbd59da7566b9d5caf838a,results/2026-11-03/robustness/conley_neighbors.csv | results/2026-11-04/robustness/conley_neighbors.csv
+2dd6498bfe62ed0248bcc5ee2e51981cc404e9d5ec89444ae85427c1d0fb61ba,results/2026-11-03/robustness/conley_vcov_check.csv | results/2026-11-04/robustness/conley_vcov_check.csv
+13a13dffc0356a02b9d46c7af62415da45c7aa28d71f78326fe11fcbe303df73,results/2026-11-03/robustness/gate.csv | results/2026-11-04/robustness/gate.csv
+0424dd64b01911f43bd02706fd2c383b8ee855612e3493216cc32b459c77c90d,results/2026-11-04/fang/tables/bridge.csv | results/2026-11-04/paper/tables/table8_fang_bridge.csv | results/2026-11-07/paper/tables/table8_fang_bridge.csv
+5a8f1136b4bbfe32e7827a70f6165d5155cbd136e831b65872b1123db40f6b13,results/2026-11-04/fang/tables/by_type.csv | results/2026-11-04/paper/tables/table10_fang_by_type.csv | results/2026-11-07/paper/tables/table10_fang_by_type.csv
+96c1d33e39c003fa3bd68f7ad18603952d862042244b1449fda840e531325140,results/2026-11-04/fang/tables/heterogeneity.csv | results/2026-11-04/paper/tables/table11_fang_heterogeneity.csv | results/2026-11-07/paper/tables/table11_fang_heterogeneity.csv
+484564a24ee1498df8da39327832d4a86ca537e2a60d36041d2c0e5a145561ac,results/2026-11-04/fang/tables/moderation.csv | results/2026-11-04/paper/tables/table9_fang_moderation.csv | results/2026-11-07/paper/tables/table9_fang_moderation.csv
+295634f4b4b27a01bde1c835c05890efe89206e3f8a103b605dd821705289a5f,results/2026-11-04/fang/tables/placebo.csv | results/2026-11-04/paper/tables/table13_fang_placebo.csv | results/2026-11-07/paper/tables/table13_fang_placebo.csv
+03e59385356ca99db3ab5160c36e60513b4a5f0b740c464c2a7d6ee25cc6512c,results/2026-11-04/fang/tables/regions.csv | results/2026-11-04/paper/tables/table12_fang_regions.csv | results/2026-11-07/paper/tables/table12_fang_regions.csv
+0ec5163ef11a94fde96279e0860a01913edd597a2d2b208afbba605bc58962ba,results/2026-11-04/fang/tables/replication.csv | results/2026-11-04/paper/tables/table7_fang_replication.csv | results/2026-11-07/paper/tables/table7_fang_replication.csv
+ec3bc0d28aee5b307542fa87a6f2f99a93f8274911f407be3c4e22e86b632496,results/2026-11-04/fang/tables/robustness.csv | results/2026-11-04/paper/tables/table14_fang_robustness.csv | results/2026-11-07/paper/tables/table14_fang_robustness.csv
+2dc186cfd2ac53107f5f0e591d8befb8a89f6e4b2b64e1957fe43f865327bf17,results/2026-11-04/figures/04e_spec_curve.png | results/2026-11-04/paper/figures/fig_spec_curve.png | results/2026-11-07/paper/figures/fig_spec_curve.png
+9c6714881337a1bfd6c2970afc9068543335e19fddc1d98b1e77b52d054adc17,results/2026-11-04/figures/04e_stretch_moderation.png | results/2026-11-04/paper/figures/fig_moderation.png | results/2026-11-07/paper/figures/fig_moderation.png
+cdf6773ab0285924c7fbcceedf8d263b6f2ea2f53a8a55d7629eb4c8a2c784d3,results/2026-11-04/figures/04f_georgia_fan.png | results/2026-11-04/paper/figures/fig_georgia_fan.png | results/2026-11-07/paper/figures/fig_georgia_fan.png
+f4440284ba4b7a9a49f2b5aa78d514d802391c367b150e8be782ef8c37055d6f,results/2026-11-04/figures/04h_bridge.png | results/2026-11-04/paper/figures/fig_fang_bridge.png | results/2026-11-07/paper/figures/fig_fang_bridge.png
+5e22fb8de5314e5a1f0ed03b1e5f4d161a8e3978078ee2e3f11205f26e1d6d7c,results/2026-11-04/georgia_solar/projection_table.csv | results/2026-11-04/paper/tables/table18_georgia.csv | results/2026-11-07/paper/tables/table18_georgia.csv
+3512182df4411ed8c546923cc4973187911b382b58632482184137b3829af623,results/2026-11-04/paper/figures/fig_h1_coefficients.png | results/2026-11-07/paper/figures/fig_h1_coefficients.png
+7d978d6161410d7b8f2b4322ccb4d34d22fd9a6080e2389bdda8d8219cf6fda4,results/2026-11-04/paper/figures/fig_spillover_placebo.png | results/2026-11-07/paper/figures/fig_spillover_placebo.png
+3d5fe3b9b00afc2ba1f3f3b94ebccff19ad51b9524b3698effec1d8b219dda74,results/2026-11-04/paper/rule_out.csv | results/2026-11-07/paper/rule_out.csv
+1acfac0589d2d4f090077d6e84943b819a46761dc676393aaad5a51fdd610f6e,results/2026-11-04/paper/tables/lind_mehlum_summary.csv | results/2026-11-07/paper/tables/lind_mehlum_summary.csv
+fce4f68800cbce53e570746284966df83b14d735b6cda04831ee6ba587ad6ca5,results/2026-11-04/paper/tables/mediation_summary.csv | results/2026-11-07/paper/tables/mediation_summary.csv
+49c3f689c5bbf1567420bb82f2fd17898c011997a58502758d8d89d3d3b6dc6d,results/2026-11-04/paper/tables/table10_fang_by_type.tex | results/2026-11-07/paper/tables/table10_fang_by_type.tex
+c6fa2e224cef01458bea17858e966911b439633141a31cdd3e910d6a161bc2ee,results/2026-11-04/paper/tables/table11_fang_heterogeneity.tex | results/2026-11-07/paper/tables/table11_fang_heterogeneity.tex
+3c0aaa2942eda58d0ac41b090a10eb7820fd592b613d8237ac8c127322ce22a9,results/2026-11-04/paper/tables/table12_fang_regions.tex | results/2026-11-07/paper/tables/table12_fang_regions.tex
+9f0937394186d00d29e2d30e8e7113e4897abbe537dc7348f6abf2613d7bd04d,results/2026-11-04/paper/tables/table13_fang_placebo.tex | results/2026-11-07/paper/tables/table13_fang_placebo.tex
+42f7389abe04fd9260672bfebb0568d79889ae08f73150722fc4e3b48b848d78,results/2026-11-04/paper/tables/table14_fang_robustness.tex | results/2026-11-07/paper/tables/table14_fang_robustness.tex
+133b01957b0fe237dfd34128b828fce7b248e91c3262e9244ae66229e563f5a4,results/2026-11-04/paper/tables/table15_iv_first_stage.csv | results/2026-11-07/paper/tables/table15_iv_first_stage.csv
+2a3e55bc761c049b7ebe4ca4db9513df8c0a312108dce3b4af4be6e940adca02,results/2026-11-04/paper/tables/table15_iv_first_stage.tex | results/2026-11-07/paper/tables/table15_iv_first_stage.tex
+b6ffe924895306ea677ab174c41e01d9e612e314a977a1996edc4a530c773f36,results/2026-11-04/paper/tables/table16_iv.csv | results/2026-11-04/stretch/iv_table.csv | results/2026-11-07/paper/tables/table16_iv.csv
+e17d79050180f7a7bc42763b7ac7a0ca2599dfa083eb0d988db212086e80ddeb,results/2026-11-04/paper/tables/table16_iv.tex | results/2026-11-07/paper/tables/table16_iv.tex
+881ebf1fa679a019d55e4603dc7f29ac9c184a85eae6215858f2d32bafd4f5d6,results/2026-11-04/paper/tables/table17_moderation.csv | results/2026-11-04/stretch/moderation_table.csv | results/2026-11-07/paper/tables/table17_moderation.csv
+abef16608dc5a4e7dbe4daf001bac26b9c0e5e114ef5ad598df7ecf680afeb56,results/2026-11-04/paper/tables/table17_moderation.tex | results/2026-11-07/paper/tables/table17_moderation.tex
+21929b94304018bde55f92ceddc8d6c17cef68b4a5ab7d0f82b65723f171aacb,results/2026-11-04/paper/tables/table18_georgia.tex | results/2026-11-07/paper/tables/table18_georgia.tex
+d210e65b29e44c789ebe7753fd75f3d8c8880d27531d5d1941824b2a1b1b4f5f,results/2026-11-04/paper/tables/table19_rule_out.csv | results/2026-11-07/paper/tables/table19_rule_out.csv
+26bd5293b8f82da6c42f0b2dfe4befe7e0769c49dedc20cba2a319544b4b91fa,results/2026-11-04/paper/tables/table19_rule_out.tex | results/2026-11-07/paper/tables/table19_rule_out.tex
+bd1c82d6b80106ac4b24c481ae985f6aff2cf1e2ac3798c6db52d4acf7da610b,results/2026-11-04/paper/tables/table1_descriptives.csv | results/2026-11-07/paper/tables/table1_descriptives.csv
+3c1d90e8199ad197f12762b8aa972b6ac0ad27dd2fbfae77feedb4082d718b10,results/2026-11-04/paper/tables/table1_descriptives.tex | results/2026-11-07/paper/tables/table1_descriptives.tex
+4d018df9496a4586d2ba9b5ac8297a788d4d175a4ed5a9e8abcd5cdadba48bcd,results/2026-11-04/paper/tables/table20_weather_check.csv | results/2026-11-07/paper/tables/table20_weather_check.csv
+c0ee9f52d89327b46f274063a26a46122c7d50c274e20be6707640c68815e364,results/2026-11-04/paper/tables/table20_weather_check.tex | results/2026-11-07/paper/tables/table20_weather_check.tex
+a023b379f0853c0b46159a11802de19e984129ce9f6b19edda2784dd0bb9dceb,results/2026-11-04/paper/tables/table21_net_producer.csv | results/2026-11-07/paper/tables/table21_net_producer.csv
+8c7622fbefcaa2b5a688da6456ba5b4dce1d87198f8430b3aa1406fc90e7de12,results/2026-11-04/paper/tables/table21_net_producer.tex | results/2026-11-07/paper/tables/table21_net_producer.tex
+674fc77f20f9136f7dbcf47a7cfe48109b37dfebfa1df2cfe38dff0cd3571c68,results/2026-11-04/paper/tables/table2_h1.csv | results/2026-11-07/paper/tables/table2_h1.csv
+a854f3242753df8b1bcb95e9eed9e26afe145edfb4dc726367c1c3e2ec61a272,results/2026-11-04/paper/tables/table2_h1.tex | results/2026-11-07/paper/tables/table2_h1.tex
+3bdcbf356de9ea347b343de5a745ade959c3a99007fe4913f510f59442b6ae70,results/2026-11-04/paper/tables/table3a_nonlinearity.csv | results/2026-11-07/paper/tables/table3a_nonlinearity.csv
+21b336b0839edfcf26bda0793b0a6175744847695321f7dc588ce7b16bde3608,results/2026-11-04/paper/tables/table3a_nonlinearity.tex | results/2026-11-07/paper/tables/table3a_nonlinearity.tex
+90149f9a4dfc53fd02d5fb84f59bea801dcd0fb20f9c16606846bfc71b6ac3c4,results/2026-11-04/paper/tables/table3b_heterogeneity.csv | results/2026-11-07/paper/tables/table3b_heterogeneity.csv
+a8542b6a7b9e7df9ef61df8ccfe75aaae3373c726dc1b7940e2d37adccf02a0c,results/2026-11-04/paper/tables/table3b_heterogeneity.tex | results/2026-11-07/paper/tables/table3b_heterogeneity.tex
+23a5d345c02bc867810f96be72b53a31bbc3f5db24bc177b718b05619a7678c1,results/2026-11-04/paper/tables/table4_mediation.csv | results/2026-11-07/paper/tables/table4_mediation.csv
+9b52de433f0a052227288f997f31a4b8841d704dd4ce588086fb03f81e3f0a3f,results/2026-11-04/paper/tables/table4_mediation.tex | results/2026-11-07/paper/tables/table4_mediation.tex
+b55461312cf544da08823908b94296515a3be7b95accc3ad368a1e8b6ebb51b4,results/2026-11-04/paper/tables/table5a_moran.csv | results/2026-11-07/paper/tables/table5a_moran.csv
+0b24b1ff263d56ee04328f84822ccea6d60138d4dc51d3a7b6a851fa862c8eea,results/2026-11-04/paper/tables/table5a_moran.tex | results/2026-11-07/paper/tables/table5a_moran.tex
+f2e8d7916349486524fb7839d9687f09d0fa0fba5971223c53048f152ce3a36b,results/2026-11-04/paper/tables/table5b_sdm.csv | results/2026-11-07/paper/tables/table5b_sdm.csv
+1362eef45d0c3d9f1fa12a373941a3ac3db25298f4a8e466d2fba4e64d00465c,results/2026-11-04/paper/tables/table5b_sdm.tex | results/2026-11-07/paper/tables/table5b_sdm.tex
+374939aac74f5a701691d92c150d0f3767122e880dc88c2b04b74563ff1dbbc9,results/2026-11-04/paper/tables/table5c_spillover_placebo.csv | results/2026-11-07/paper/tables/table5c_spillover_placebo.csv
+aba0cc92431384a17939f0696a8daeb98fd611045025a9cef808cc2a5bccc910,results/2026-11-04/paper/tables/table5c_spillover_placebo.tex | results/2026-11-07/paper/tables/table5c_spillover_placebo.tex
+7779240ae414ab884c9c962bde4806f5fb99e7fbdb6e6999534600a3bbb5c3de,results/2026-11-04/paper/tables/table6_robustness.csv | results/2026-11-07/paper/tables/table6_robustness.csv
+dd679678ec17412c62bc386fe972d737277ecf4e41339b38b69637d8950fc97c,results/2026-11-04/paper/tables/table6_robustness.tex | results/2026-11-07/paper/tables/table6_robustness.tex
+97d117b41deda8c84f42e776598f1dace7915f5dd303f8e808c27798a21be40f,results/2026-11-04/paper/tables/table7_fang_replication.tex | results/2026-11-07/paper/tables/table7_fang_replication.tex
+1adbd4c3a8dbfdeff0af51f51d07e0a4bca65c4b4fd5fc58cbf748579f33d1db,results/2026-11-04/paper/tables/table8_fang_bridge.tex | results/2026-11-07/paper/tables/table8_fang_bridge.tex
+bc25163d68dbc0e06141463e081ed0b83dfb256ca53fa8ea948f406b50f94e43,results/2026-11-04/paper/tables/table9_fang_moderation.tex | results/2026-11-07/paper/tables/table9_fang_moderation.tex
+f1969e1be94ebd852c1d4a76798c3a5a42ade7f49c2407f556c3043ef56d7535,results/2026-11-07/extend/figures/fig_s1_trend_placebo.png | results/2026-11-07/paper/figures/fig_ext_trend_placebo.png
+8164478e08667f113091fdaac6affec9045d87c3844a8a2b7dff09e2118108e0,results/2026-11-07/extend/figures/fig_s2_cross_state_georgia.png | results/2026-11-07/paper/figures/fig_ext_georgia_cross_state.png
+588f8899ff4ddd237ed209bf046274f557e4510a83515540b23e505729237b80,results/2026-11-07/extend/figures/fig_s4_year_effects_drivers.png | results/2026-11-07/paper/figures/fig_ext_drivers.png
+aee7f53741162a91a0577930c3fc922dd31267910ad8ffddc20967a85852f54a,results/2026-11-07/extend/figures/fig_s5_state_slopes.png | results/2026-11-07/paper/figures/fig_ext_state_slopes.png
+937415aef1be4af7726d1fa5ae77f5cbed7e42fe1222945ebed8b370c04f5ae4,results/2026-11-07/extend/s3_impact_restructured.csv | results/2026-11-07/extend/tables/s3_impact_restructured.csv
+231fe16e997938eea33686177e8591e77ce01c8e392f62d7cccec6d2e07e71fb,results/2026-11-07/extend/s4_path_fit.csv | results/2026-11-07/extend/tables/s4_path_fit.csv
+bdb56a2bc11c99ae81f2b734e4be98a0f118ac162ef52a4340273b5263ebcbb7,results/2026-11-07/extend/tables/p2_gap_decomposition.csv | results/2026-11-07/paper/tables/table23_gap_decomposition.csv
+e30edf6b332d37de28738a44cd61fc6fee1c717b1d38d3d032e22544065b1683,results/2026-11-07/extend/tables/p2_state_trends_side_by_side.csv | results/2026-11-07/paper/tables/table29_ext_state_trends.csv
+2377d2665d197c875dd702acbd5cab8b03c906f6c638b3dd1ec4fa1cc38559b8,results/2026-11-07/extend/tables/s1_descriptives_vs_tableA1.csv | results/2026-11-07/paper/tables/table27_ext_descriptives.csv
+f4ea845dd794193c98a76161720de7478971276f218eb9bee8c637d082dba1d4,results/2026-11-07/extend/tables/s1_june2023_trend_placebo_final.csv | results/2026-11-07/paper/tables/table28_ext_trend_placebo_june2023.csv
+070d6d87b9ff18a8601169c350b9cec089aa3f1f3ce5ab8b77743a823448302f,results/2026-11-07/extend/tables/s1_negative_vs_B1.csv | results/2026-11-07/paper/tables/table27b_ext_negative_vs_B1.csv
+742444e99111e082a6b6dee32252eab0c546e892d83244efc6786a0ccad684ab,results/2026-11-07/extend/tables/s2_bytype_table.csv | results/2026-11-07/paper/tables/table30_ext_bytype.csv
+51a14b993c8ece86d454d9b7ced5ac9fdb66bce3c494b75353f2a5e521837d4c,results/2026-11-07/extend/tables/s3_impact_table.csv | results/2026-11-07/paper/tables/table31_ext_impact.csv
+794ed29b2da97166b6c8ba0d633fb0b721b91be96a5b1a3faac565afeb4989ca,results/2026-11-07/extend/tables/s4_ai_three_models.csv | results/2026-11-07/paper/tables/table33_ext_drivers_ai.csv
+c2814595398de61efb6c19ecb4c6f2626150562b4940c2d0aca09044b9b32ce1,results/2026-11-07/extend/tables/s4_national_drivers.csv | results/2026-11-07/paper/tables/table34_ext_national_drivers.csv
+da519edfdc69f6eeea7274b2bcc6cec1efa8151598cc867a102aac2db50a70f2,results/2026-11-07/extend/tables/s5_2sls.csv | results/2026-11-07/paper/tables/table38_ext_2sls.csv
+e70b131e3f7f644a8220cd3fbd42a22cffa37b56c7f6e7d87c4c171481289670,results/2026-11-07/extend/tables/s5_diagnostics.csv | results/2026-11-07/paper/tables/table37_ext_index_diagnostics.csv
+0610ca9c6e2ff84e8ebfee7841db40148b98c36653e3366f48dfabb122b915b4,results/2026-11-07/extend/tables/s5_relevance_first.csv | results/2026-11-07/paper/tables/table35_ext_relevance.csv
+0553c9ce47e1ae4eb29e6086c675999c2936d9792d498398dc4a916eedf7eafc,results/2026-11-07/extend/tables/s5_state_slope_ranks.csv | results/2026-11-07/paper/tables/table36_ext_slope_ranks.csv
+83f8026e5e411e37b7740798bfa600cc479ac9e9df9efa3b27b9f58f6616fc50,results/2026-11-07/fang/figures/fig_fang8_event_study.png | results/2026-11-07/paper/figures/fig_fang_event_study.png
+dc15f3f5c610e93755c525be5fab2280d318f78c86ae59f60fc549c021206cda,results/2026-11-07/fang/figures/fig_fang8_table2_by_basis.png | results/2026-11-07/paper/figures/fig_fang_table2_by_basis.png
+7b8ffb1ca9b77bff700a32fa57401c4a77bd6934117631ae93d47bd5d4a24a38,results/2026-11-07/fang/tables/fang8_event_study.csv | results/2026-11-07/paper/tables/table26_fang_event_study.csv
+66fc6dc8242a04973e41bc950d7aa361e966bdf810c7ee8e9bec1848a7958dba,results/2026-11-07/fang/tables/fang8_negative_indicator.csv | results/2026-11-07/paper/tables/table25_fang_negative_indicator.csv
+9432d8a526d49a67582a5e688245cc9316a05dbbc9c8d7181538f53f9cc33e3b,results/2026-11-07/fang/tables/fang8_splits_table.csv | results/2026-11-07/paper/tables/table24_fang_splits.csv
+99d0679f3a5454cd6076297dd63d442c6cc7a7be2405a2f51f51b12ae3c61d73,results/2026-11-07/fang/tables/fang8_table2_by_basis.csv | results/2026-11-07/paper/tables/table22_fang_table2_by_basis.csv
+315cb69a1da554f9d5a43ee9edf54141578f4b7d15a384179aa550c5a4591ce6,results/2026-11-07/paper/validation_counts.csv | results/2026-12-02/paper/validation_counts.csv

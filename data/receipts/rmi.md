@@ -37,7 +37,7 @@ All 10 files extracted and available for the finance side of the analysis (optio
 
 ## Raw file hashes
 
-From `logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 12 files.
+From `archive/development_logs/logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 12 files.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|

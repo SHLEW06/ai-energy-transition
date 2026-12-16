@@ -2,7 +2,7 @@
 
 **Source:** U.S. Census Bureau, Population Estimates Program. Vintage 2025 state totals and 2010-2020 intercensal estimates.
 **Downloaded:** 2026-11-04, by script, at the team's request.
-**Use:** check only. `logs/2026-11-04/cross_source_checks.csv` compares BEA population in the panel against these files. Not in the panel and not in any model.
+**Use:** check only. `archive/development_logs/logs/2026-11-04/cross_source_checks.csv` compares BEA population in the panel against these files. Not in the panel and not in any model.
 
 | File | Bytes | SHA-256 | Link |
 |---|---:|---|---|

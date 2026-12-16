@@ -38,7 +38,7 @@ Script: `download_all.py`.
 4. Keep 50 states (drop DC, PR, territories).
 5. Write `data/out/state_centroids_land.csv` (50 rows × 3 cols: state, lat, lon, land_sqmi).
 
-**Note:** These are land-area-weighted county points, not population-weighted and not TIGER centroids. The memo names the TIGER state boundary file; see `EXPERIMENTS.md` §0.
+**Note:** These are land-area-weighted county points, not population-weighted and not TIGER centroids. The memo names the TIGER state boundary file; see `replication/specifications/original_experiment_register.md` §0.
 
 ## Distance Matrix Transformations
 
@@ -88,7 +88,7 @@ and all its neighbors.
 
 ## Raw file hashes
 
-From `logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 3 files.
+From `archive/development_logs/logs/2026-11-04/raw_sha256_manifest.csv`, recomputed 2026-11-04: 3 files.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|

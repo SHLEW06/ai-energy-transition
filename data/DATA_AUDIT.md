@@ -1,6 +1,6 @@
 # Data Audit — ECON 499R
-**As of:** 2026-11-01  
-**Auditor:** Claude Code (Phase 2A)  
+**As of:** 2026-11-01
+**Auditor:** Claude Code (Phase 2A)
 **Scope:** inventory, readability, completeness against methods. No cleaning or downloading done.
 
 ---
@@ -11,12 +11,12 @@ Four files referenced in `02_data_audit_cleaning_excel.md` do not yet exist and 
 
 | File | Status | Needed for |
 |---|---|---|
-| `prompts/00_START_HERE.md` | Missing | Phase orientation |
+| `archive/development_logs/prompts/00_START_HERE.md` | Missing | Phase orientation |
 | `CLAUDE.md` | Missing | Project conventions, git setup |
-| `EXPERIMENTS.md` | Missing | Divergence register |
+| `replication/specifications/original_experiment_register.md` | Missing | Divergence register |
 | `docs/` directory | Created now (2026-11-01) | Handoffs |
 
-The script is at `econ499r_starter/download_all.py`, not `code/python/download_all.py`. The `--raw-dir` and `--list` flags do not exist. Path layout from reading the script directly: files land in `raw/<source>/` relative to wherever the script runs.
+The script is at `archive/historical_experiments/starter/download_all.py`, not `code/python/download_all.py`. The `--raw-dir` and `--list` flags do not exist. Path layout from reading the script directly: files land in `raw/<source>/` relative to wherever the script runs.
 
 Current data files sit in `data/<source>/` (Phase 1 organization). PART B will need to move them into `data/raw/<source>/` to match what `build_panel.py` expects.
 
@@ -210,7 +210,7 @@ One row per required input. Status key: ✓ Ready · ⚠ Partial · ✗ Missing
 | 5 | **LBNL RPS/CES spreadsheet** | Step 4 robustness (RPS control) | Browser | `https://emp.lbl.gov/projects/renewables-portfolio` |
 | 6 | **Q1–Q4 2024 large-load reports** (4 PDFs) | Georgia case box completeness | Browser | Docket 55378: `https://psc.ga.gov/search/facts-docket/?docketId=55378` |
 
-Items 1–4 can all be fetched with a single `python econ499r_starter/download_all.py --core-only` run (from the project root, after placing files in `data/raw/`).
+Items 1–4 can all be fetched with a single `python archive/historical_experiments/starter/download_all.py --core-only` run (from the project root, after placing files in `data/raw/`).
 
 ### 4b. Optional additions — ordered by methods impact, then by effort
 
@@ -246,4 +246,4 @@ Items 1–4 can all be fetched with a single `python econ499r_starter/download_a
 | `W_distance_miles.csv` | — | — | Distance W |
 | `W_inverse_distance_rowstd.csv` | — | — | Row-standardized inverse-distance W |
 
-Check values are in `econ499r_starter/reference/expected_values.md`, `prelim_means_by_year.csv`, `prelim_morans_i.csv`, and `prelim_step1_slx.csv`.
+Check values are in `replication/verification/early_reference/expected_values.md`, `prelim_means_by_year.csv`, `prelim_morans_i.csv`, and `prelim_step1_slx.csv`.

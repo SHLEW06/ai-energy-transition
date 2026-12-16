@@ -1,6 +1,6 @@
 # Receipt: national and state drivers (prompt 09, section 4)
 
-**Status: final, 2026-11-07 (interim version superseded the same day).** Outputs: `data/extend_drivers_national.csv` (2015-2025), `data/extend_drivers_state.csv` (50 states). Script: `python3 -I econ499r_starter/scripts/build_drivers_tables.py data/raw data logs/2026-11-07` (log `logs/2026-11-07/drivers_build.log`). Downloads: `python3 -I econ499r_starter/scripts/download_extend_sources.py data/raw logs/2026-11-07/extend_downloads.csv drivers`, retrieved 2026-11-07. Registered in `EXPERIMENTS.md` section 14.4 (deviations X3, X4).
+**Status: final, 2026-11-07 (interim version superseded the same day).** Outputs: `data/extend_drivers_national.csv` (2015-2025), `data/extend_drivers_state.csv` (50 states). Script: `python3 -I code/data_preparation/build_drivers_tables.py data/raw data logs/2026-11-07` (log `archive/development_logs/logs/2026-11-07/drivers_build.log`). Downloads: `python3 -I code/data_preparation/download_extend_sources.py data/raw archive/development_logs/logs/2026-11-07/extend_downloads.csv drivers`, retrieved 2026-11-07. Registered in `replication/specifications/original_experiment_register.md` section 14.4 (deviations X3, X4).
 
 ## Downloaded
 | File (`data/raw/`) | URL | Bytes | sha256 |

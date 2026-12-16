@@ -1,0 +1,993 @@
+original_path,canonical_path,role,description
+.env.example,.env.example,documentation,.env
+.gitignore,.gitignore,documentation,.gitignore
+CLAUDE.md,CLAUDE.md,documentation,CLAUDE.md — Project Conventions for AI Impact on Renewables §1 Project Overview
+EXPERIMENTS.md,replication/specifications/original_experiment_register.md,documentation,replication/specifications/original_experiment_register.md — Spec and Divergence Register Phase 4 spec for ECON 499R: AI Impact on Renewables.
+README.md,replication/research_companion.md,documentation,"Preserved research companion This is the former detailed landing page, with path references updated. Its historical status statements and claims of previous validation describe the original release; current reorganization checks are in [the verificat"
+SOURCES.md,data/sources/download_receipts.md,documentation,SOURCES One line per raw download from prompt 11 on (earlier downloads: `data/receipts/`).
+code/R/04b_extras2.R,code/state_panel_analysis/04b_extras2.R,research code,04b_extras2.R Two targeted additions requested after Phase 4b/4c review:
+code/R/04b_step1_twfe.R,code/state_panel_analysis/baseline_two_way_fixed_effects.R,research code,04b_step1_twfe.R — H1 TWFE and all Step 1 checks Usage: Rscript code/state_panel_analysis/baseline_two_way_fixed_effects.R --date 2026-11-02
+code/R/04b_step1_twfe_checks.R,code/state_panel_analysis/04b_step1_twfe_checks.R,research code,04b_step1_twfe_checks.R — Phase 4b review checks Usage: Rscript code/state_panel_analysis/04b_step1_twfe_checks.R --date 2026-11-02
+code/R/04b_step1_twfe_ctrl4.R,code/state_panel_analysis/baseline_controls_update.R,research code,04b_step1_twfe_ctrl4.R Reruns all Phase 4b experiments with ctrl4 (correct H1 spec).
+code/R/04c_step2_mediation.R,code/state_panel_analysis/mediation_and_mechanisms.R,research code,"04c_step2_mediation.R Phase 4c: H2a/H2b mediation (tech_share [main], hma [memo], ln_ea [H2b])"
+code/R/04d2_sdm_mainspec.R,code/state_panel_analysis/spatial_durbin_main_specification.R,research code,04d2_sdm_mainspec.R Applies the one-estimator rule for the H3 SDM (replication/specifications/original_experiment_register.md section 0 items 15-16).
+code/R/04d_step3_spatial.R,code/state_panel_analysis/spatial_spillover_analysis.R,research code,04d_step3_spatial.R Phase 4d: H3 Spatial analysis
+code/R/04e2_spillover_placebo.R,code/robustness_tests/04e2_spillover_placebo.R,research code,04e2_spillover_placebo.R Spillover placebo for H3 (replication/specifications/original_experiment_register.md section 0 item 28): SLX (clustered) and SDM (LYtrans=FALSE main spec)
+code/R/04e3_stretch.R,code/robustness_tests/04e3_stretch.R,research code,"04e3_stretch.R Stretch goals (replication/specifications/original_experiment_register.md section 10; archive/development_logs/archive/development_logs/prompts/06_finish.md section 3): shift-share IV, then broadband and R&D moderation."
+code/R/04e4_weather_check.R,code/robustness_tests/04e4_weather_check.R,research code,"04e4_weather_check.R One labeled check: ln_ec with heating and cooling degree days as controls (replication/specifications/original_experiment_register.md section 0, item 31)."
+code/R/04e_robustness.R,code/robustness_tests/04e_robustness.R,research code,"04e_robustness.R Phase 4e robustness: gate, then A1-A8, P1, P2 and the all-ownership row (replication/specifications/original_experiment_register.md section 9). No stretch goals here."
+code/R/04h2_fang_net_producer.R,code/fang_replication/04h2_fang_net_producer.R,research code,"04h2_fang_net_producer.R Net-producer definitions against Fang's 76 state-years (replication/specifications/original_experiment_register.md F15, F19), and which SEDS basis Fang's outcome level fits (F18)."
+code/R/04h3_fang_finalize.R,code/fang_replication/04h3_fang_finalize.R,research code,"04h3_fang_finalize.R Fang, Lee & Li (2025): the rest of the method set (archive/development_logs/archive/development_logs/prompts/08_finalize.md section 1; replication/specifications/original_experiment_register.md section 9b, F20-F26)."
+code/R/04h_fang_test.R,code/fang_replication/fang_published_specification.R,research code,"04h_fang_test.R Fang, Lee & Li (2025) test, Part B (replication/specifications/original_experiment_register.md section 9b; archive/development_logs/archive/development_logs/prompts/04h_fang_test.md)."
+code/R/09_common.R,code/utilities/09_common.R,research code,"09_common.R: shared setup for archive/development_logs/archive/development_logs/prompts/09_extend.md drivers (replication/specifications/original_experiment_register.md section 14). Main spec: 50 states, two-way FE, AI(t-1), ctrl4, clustered by state"
+code/R/09a_fang_crosscheck.R,code/fang_replication/09a_fang_crosscheck.R,research code,"09a_fang_crosscheck.R: archive/development_logs/archive/development_logs/prompts/09_extend.md section 1 (replication/specifications/original_experiment_register.md section 14.1, E1-E4). E1 implied means from Fang's Table 2 constants vs our descriptiv"
+code/R/09b_by_type.R,code/state_panel_analysis/09b_by_type.R,research code,"09b_by_type.R: archive/development_logs/archive/development_logs/prompts/09_extend.md section 2 (replication/specifications/original_experiment_register.md section 14.2). Family ""bytype"". Main spec for 19 by-type outcomes x 2 AI measures, BH q-values"
+code/R/09c_ai_impact.R,code/state_panel_analysis/09c_ai_impact.R,research code,"09c_ai_impact.R: archive/development_logs/archive/development_logs/prompts/09_extend.md section 3 (replication/specifications/original_experiment_register.md section 14.3, deviations X1-X2). Family ""impact"". 15 outcomes x 2 AI measures, BH q-values,"
+code/R/09d_national_drivers.R,code/state_panel_analysis/09d_national_drivers.R,research code,"09d_national_drivers.R: archive/development_logs/archive/development_logs/prompts/09_extend.md section 4 (replication/specifications/original_experiment_register.md section 14.4, deviations X3-X4). E4.1 year effects; E4.3 drivers model (interim: no w"
+code/R/09e_pass2_checks.R,code/state_panel_analysis/09e_pass2_checks.R,research code,"09e_pass2_checks.R: pass 2 additions (replication/specifications/original_experiment_register.md section 14.5): P1 June 2023 SEDS as main old basis, P2 state-specific linear trends, P9 relevance test (commercial sales) with separate VA, TX, GA slopes"
+code/R/09f_index_addon.R,code/state_panel_analysis/09f_index_addon.R,research code,"09f_index_addon.R: section 5 index use, B4 per-state slope ranks, B6 distillery rerun, add-on A2 groupings, A3 land moderator (replication/specifications/original_experiment_register.md section 14.6). Every section 5 and add-on result runs on 50 stat"
+code/R/09g_land_sensitivity.R,code/state_panel_analysis/09g_land_sensitivity.R,research code,"09g_land_sensitivity.R: deviation X5 (replication/specifications/original_experiment_register.md 14.6): land moderator in logs, and in levels without AK. Post hoc, labeled. Usage: Rscript code/state_panel_analysis/09g_land_sensitivity.R --date YYYY-M"
+code/R/09h_fang_supplement.R,code/fang_replication/09h_fang_supplement.R,research code,"09h_fang_supplement.R: B2 (replication/specifications/original_experiment_register.md 14.6): our data vs Fang's Table A1, and Supplement B1's negative indicators by number. Fang's published values are typed from literature/Fang_Lee_Li_2025_supplement"
+code/R/09i_fang_supplement_b.R,code/fang_replication/09i_fang_supplement_b.R,research code,"09i_fang_supplement_b.R: Fang Supplement B1 columns 1-2 and B2 (replication/specifications/original_experiment_register.md section 14.7), next to Fang's numbers. Fang's published values are typed from literature/Fang_Lee_Li_2025_supplement.docx (Tabl"
+code/R/11a_step0.R,code/fang_replication/verify_fang_starting_estimates.R,research code,11a_step0.R: archive/development_logs/archive/development_logs/prompts/11_fang_focus.md Step 0. Recompute the four starting-point numbers from the inputs 09 used (replication/specifications/original_experiment_register.md section 15.0) and stop if an
+code/R/11b_fang_focus.R,code/fang_replication/fang_extended_retest.R,research code,"11b_fang_focus.R: archive/development_logs/archive/development_logs/prompts/11_fang_focus.md Parts A, C (indices, validation), E, F, G1, G2, G4, H (replication/specifications/original_experiment_register.md section 15). Input data/ff_panel.csv (code/"
+code/R/11c_followup.R,code/fang_replication/fang_post_hoc_followup.R,research code,"11c_followup.R: prompt 11b (replication/specifications/original_experiment_register.md section 15.10, X10-X14). Every row here is post hoc. Inputs: results/2026-11-25/fang_focus/tables/ff_analysis_panel.csv (A6/A7 as built in 11b_fang_focus.R, X7 sig"
+code/R/12_finalize.R,code/robustness_tests/review_response_checks.R,research code,"12_finalize.R: prompt 12, Part 2 (replication/specifications/original_experiment_register.md section 16.1-16.2). Every row is post hoc. 16.1  Fang column 6 on the June 2023 SEDS: without ln EPU; with each EPU series (state, national, composite)."
+code/R/13a_fixes.R,code/robustness_tests/verify_inputs_and_epu.R,research code,"13a_fixes.R: prompt 13, Part 1 (verify and correct; no new models except the registered EPU aggregation check, replication/specifications/original_experiment_register.md 17.1). 1. verify.csv: QCEW 518210 cells (panel vs raw), six EIA generation state"
+code/R/13b_final_tests.R,code/robustness_tests/post_hoc_outcome_families.R,research code,"13b_final_tests.R: prompt 13, families F13-A, B, C, D, E, G (replication/specifications/original_experiment_register.md 17.3-17.8). Every row post hoc (13). Usage: Rscript code/robustness_tests/post_hoc_outcome_families.R --date YYYY-MM-DD --part A|B"
+code/R/13c_advanced.R,code/robustness_tests/advanced_robustness_estimators.R,research code,"13c_advanced.R: prompt 13, family F13-F advanced robustness (replication/specifications/original_experiment_register.md 17.9). Every row post hoc (13). Run last. Usage: Rscript code/robustness_tests/advanced_robustness_estimators.R --date YYYY-MM-DD"
+code/R/13d_wooldridge.R,code/robustness_tests/measurement_error_and_quantiles.R,research code,"13d_wooldridge.R: prompt 13, family F13-H (replication/specifications/original_experiment_register.md 17.2). Every row post hoc (13). Gate (STOP POINT B): B0 rows 22 and 26 and the audit's attenuation shares, to 3 decimals. Stops on a mismatch."
+code/R/load_panel.R,code/utilities/load_panel.R,research code,load_panel.R — single panel loader for all Phase 4 experiments Every experiment sources this file and calls load_panel().
+code/R/packages.R,code/utilities/packages.R,research code,"packages.R — R packages for the Phase 4 and 09 drivers, with the versions the 2026-11-07 results were built with (R 4.6.2). renv isn't set up for this project,"
+code/python/04e3_stretch_tables.py,code/tables_and_figures/04e3_stretch_tables.py,research code,"Stretch-goal tables (CSV, .tex) and the moderator chart from stretch.csv. No new estimation. Usage: python3 code/tables_and_figures/04e3_stretch_tables.py --date YYYY-MM-DD"
+code/python/04e_spec_curve.py,code/tables_and_figures/04e_spec_curve.py,research code,"Build the 4e specification curve (CSV, .tex, PNG, PROVENANCE.md) from robustness.csv. Usage: python3 code/tables_and_figures/04e_spec_curve.py --date YYYY-MM-DD"
+code/python/04f_georgia_solar.py,code/tables_and_figures/04f_georgia_solar.py,research code,"Georgia solar cost module: learning-curve arithmetic to 2035 (Phase 4f). Not a forecast of ours, and no AI variable. Usage: python3 code/tables_and_figures/04f_georgia_solar.py --date YYYY-MM-DD"
+code/python/04g_results_pack.py,code/tables_and_figures/04g_results_pack.py,research code,Results pack for both tests (Phase 4g; archive/development_logs/archive/development_logs/prompts/06_finish.md section 5). No new estimation. Usage: python3 code/tables_and_figures/04g_results_pack.py --date YYYY-MM-DD
+code/python/04h3_fang_finalize_tables.py,code/tables_and_figures/04h3_fang_finalize_tables.py,research code,"Tables and figures for archive/development_logs/archive/development_logs/prompts/08_finalize.md section 1 (replication/specifications/original_experiment_register.md section 9b, F20-F26). Usage: python3 code/tables_and_figures/04h3_fang_finalize_tabl"
+code/python/04h_fang_tables.py,code/tables_and_figures/04h_fang_tables.py,research code,Build Fang test tables (CSV and .tex) and the bridge chart from fang_results.csv. No new estimation. Usage: python3 code/tables_and_figures/04h_fang_tables.py --date YYYY-MM-DD
+code/python/04j_project_summary.py,code/tables_and_figures/04j_project_summary.py,research code,Write docs/<date>/project-summary.md. Every number is read from a result file and traced to its tag in the appendix. Usage: python3 code/tables_and_figures/04j_project_summary.py --date YYYY-MM-DD
+code/python/04k_results_report.py,code/tables_and_figures/04k_results_report.py,research code,"Readable results report: self-contained HTML first, then PDF with headless Chrome. No new estimation. Tables are read verbatim from results/<date>/paper/tables/. Every number in the text comes through a Ledger and is listed in the appendix."
+code/python/09_extend_tables.py,code/tables_and_figures/09_extend_tables.py,research code,"Tables and figures for archive/development_logs/archive/development_logs/prompts/09_extend.md (replication/specifications/original_experiment_register.md section 14), one section at a time. Usage: python3 code/tables_and_figures/09_extend_tables.py -"
+code/python/11_build_notebook.py,code/tables_and_figures/11_build_notebook.py,research code,Builds archive/historical_experiments/archive/historical_experiments/notebooks/11_fang_focus.ipynb (09 style: Question / What we ran / tables and figures / Reading) and executes it. Usage: python3 code/tables_and_figures/11_build_notebook.py <date YY
+code/python/11_dml.py,code/tables_and_figures/11_dml.py,research code,"G3 double/debiased ML for P1-P3 (replication/specifications/original_experiment_register.md section 15.6), on first-differenced data (Clarke & Polselli). Usage: python3 code/tables_and_figures/11_dml.py <date YYYY-MM-DD> [variant]"
+code/python/11_fang_focus_tables.py,code/tables_and_figures/11_fang_focus_tables.py,research code,Figures and display tables for archive/development_logs/archive/development_logs/prompts/11_fang_focus.md (replication/specifications/original_experiment_register.md section 15). Usage: python3 code/tables_and_figures/11_fang_focus_tables.py <date YY
+code/python/11_pdf_report.py,code/tables_and_figures/11_pdf_report.py,research code,Plain-language PDF report for prompt 11 (Fang-focused retest). No new estimation: every number is read from results/<date>/fang_focus/tables/ (and the 09 tables for the Fang ladder) and checked against the summary.
+code/python/11b_exports.py,code/tables_and_figures/11b_exports.py,research code,"Prompt 11b exports and plots (replication/specifications/original_experiment_register.md section 15.10, X12, X13, X15). Usage: python3 code/tables_and_figures/11b_exports.py <date YYYY-MM-DD>"
+code/python/11b_pdf_report.py,code/tables_and_figures/11b_pdf_report.py,research code,"Plain-language PDF report, version 2: prompt 11 (2026-11-25) plus the 11b follow-up (2026-11-26), with the confounding argument, more figures and full citations. No new estimation: every number is read from result files and asserted."
+code/python/12_part3_tables.py,code/tables_and_figures/12_part3_tables.py,research code,"12_part3_tables.py: prompt 12, Part 3 (complete the reporting). No new estimation. Reads existing result files and writes the derived quantities the replication review asked for:"
+code/python/13_report.py,code/tables_and_figures/13_report.py,research code,13_report.py: prompt 13 Part 5 reporting. No estimation; reads results/<date>/final_tests/*.csv written by 13a-13d. Usage (project root): python3 code/tables_and_figures/13_report.py <date>
+code/python/13b_global_bh.py,code/tables_and_figures/13b_global_bh.py,research code,"13b_global_bh.py: X13-7 (post hoc, display only). One BH across all eligible prompt-13 main rows. Usage (project root): python3 code/tables_and_figures/13b_global_bh.py <date>"
+code/python/build_cross_source_checks.py,code/tables_and_figures/build_cross_source_checks.py,research code,Cross-source consistency checks for the master workbook. Reads raw and cleaned files; writes one log. Usage: python3 code/tables_and_figures/build_cross_source_checks.py --date YYYY-MM-DD
+code/python/build_data_bundle.py,code/tables_and_figures/build_data_bundle.py,research code,"Build the collaborator data bundle, data/MANIFEST.csv and the exclusion list. Usage (from the project root):"
+code/python/build_explained_notebook.py,code/tables_and_figures/build_explained_notebook.py,research code,"Build, run and export the plain-English notebook. Usage (from the project root):"
+code/python/build_georgia_irp_figures.py,code/tables_and_figures/build_georgia_irp_figures.py,research code,"Georgia Power figures with verified cites, for the explained notebook (section 8). Usage (from the project root):"
+code/python/build_georgia_tables.py,code/tables_and_figures/build_georgia_tables.py,research code,"Georgia case-box tables for the master workbook, parsed from the raw filings (read-only). Every cited figure must appear on its cited PDF page. Usage: python3 code/tables_and_figures/build_georgia_tables.py --date YYYY-MM-DD"
+code/python/build_github_package.py,code/tables_and_figures/build_github_package.py,research code,"Build the clean GitHub copy in release/github/econ499r-ai-renewables/ from an allowlist, scan it, and make one commit. No remote, no push. Usage: python3 code/tables_and_figures/build_github_package.py --date YYYY-MM-DD"
+code/python/build_master_workbook.py,code/tables_and_figures/build_master_workbook.py,research code,"Build the master data workbook, data/variable_registry.csv and data/DATA_DICTIONARY.md. Usage: python3 code/tables_and_figures/build_master_workbook.py --date YYYY-MM-DD   (run from the project root)"
+code/python/build_raw_file_shapes.py,code/tables_and_figures/build_raw_file_shapes.py,research code,"Rows x columns for every raw file (read-only), for the workbook's Raw Files tab and the size rule. Usage: python3 code/tables_and_figures/build_raw_file_shapes.py --date YYYY-MM-DD"
+code/python/build_results_package.py,code/tables_and_figures/build_results_package.py,research code,"Build release/results_and_data_<date>/ and its zip, for the team. Stays local. It mirrors the project layout. Usage: python3 code/tables_and_figures/build_results_package.py --date YYYY-MM-DD"
+code/python/check_master_workbook.py,code/tables_and_figures/check_master_workbook.py,research code,"Check the final master workbook, as built by build_master_workbook.py. Read-only: it never writes the workbook. Exits 1 on any problem except a URL. Usage: python3 code/tables_and_figures/check_master_workbook.py --date YYYY-MM-DD [--skip-urls]"
+code/python/check_workbook_links.py,code/tables_and_figures/check_workbook_links.py,research code,"Check every hyperlink in an .xlsx by reading its XML. Read-only. Works on a copy under any name, anywhere. Usage: python3 code/tables_and_figures/check_workbook_links.py <workbook.xlsx>"
+code/python/explained_cells.txt,code/tables_and_figures/explained_cells.txt,documentation,explained cells
+code/python/explained_helpers.py,code/tables_and_figures/explained_helpers.py,research code,"Helpers for archive/historical_experiments/archive/historical_experiments/notebooks/ECON499R_explained.ipynb. Every number shown in the notebook's text and tables goes through a Tracer method, which"
+code/python/master_workbook_meta.py,code/tables_and_figures/master_workbook_meta.py,research code,"Hand-written metadata for the master workbook: sources, definitions, limitations, changelog. Facts here come from data/receipts/, data/data_links.md, data/DATA_VALIDATION.md and data/INDEPENDENT_AUDIT_2026-11-04.md."
+code/python/paper_numbers.py,code/tables_and_figures/paper_numbers.py,research code,"paper_numbers.py: one table of every estimate the paper cites, each with its source file and row. No estimation. Usage (from the project root): python3 code/tables_and_figures/paper_numbers.py <output .md>"
+code/python/results_lookup.py,code/tables_and_figures/results_lookup.py,research code,"Shared lookup for every number in findings, the project summary and the PDF report. Each number is read from a result file at the moment it's inserted, and logged with its source and tag."
+code/python/trace_raw_reads.py,code/tables_and_figures/trace_raw_reads.py,research code,Run a Python script and record every file it opens or passes to a subprocess. Usage: python3 code/tables_and_figures/trace_raw_reads.py <log_file> <script.py> [args...]
+code/python/verify_data.py,code/tables_and_figures/verify_data.py,research code,"Check a local data/ folder against data/MANIFEST.csv. Usage (from the project root, after unzipping the data bundle there):"
+code/python/workbook_finalize.py,code/tables_and_figures/workbook_finalize.py,research code,Write the final workbook without LibreOffice ever saving it. LibreOffice rewrites internal hyperlinks into external links to the file's own path. So:
+data/DATA_AUDIT.md,data/DATA_AUDIT.md,data provenance or validation,Data Audit — ECON 499R **As of:** 2026-11-01
+data/DATA_DICTIONARY.md,data/DATA_DICTIONARY.md,data provenance or validation,"Data dictionary Generated from `data/variable_registry.csv` by `code/tables_and_figures/build_master_workbook.py`, as of 2026-12-02. Don't edit by hand. The workbook's Variable Finder tab comes from the same registry."
+data/DATA_INDEX.md,data/DATA_INDEX.md,data provenance or validation,Data Index All paths are relative to the project root.
+data/DATA_VALIDATION.md,data/DATA_VALIDATION.md,data provenance or validation,DATA_VALIDATION.md — Part C proof of correctness **Date:** 2026-11-02
+data/FILE_INVENTORY.csv,data/FILE_INVENTORY.csv,data provenance or validation,FILE INVENTORY
+data/INDEPENDENT_AUDIT_2026-11-04.md,data/INDEPENDENT_AUDIT_2026-11-04.md,data provenance or validation,"Independent data audit, 2026-11-04 > **This was a self-check, not an independent review.** It ran in the same working session as the Phase 4d and 4e analysis, by the same assistant. Treat it as a careful self-check; an outside reviewer has not looked"
+data/MANIFEST.csv,data/MANIFEST.csv,data provenance or validation,MANIFEST
+data/audit_2026-12-02/README.md,data/audit_2026-12-02/README.md,data provenance or validation,"Audit tables, 2026-12-02 Made in the investor-style audit (Claude Doc ""Investor Audit of the ECON 499R AI-and-Renewables Study""). Every table was computed from project files or the FRED downloads in `data/raw/markets/`. Nothing in `data/raw/` was cha"
+data/audit_2026-12-02/ai_factor_loadings.csv,data/audit_2026-12-02/ai_factor_loadings.csv,data provenance or validation,ai factor loadings
+data/audit_2026-12-02/ai_news_event_days.csv,data/audit_2026-12-02/ai_news_event_days.csv,data provenance or validation,ai news event days
+data/audit_2026-12-02/audit_county_jobs.csv,data/audit_2026-12-02/audit_county_jobs.csv,data provenance or validation,audit county jobs
+data/audit_2026-12-02/audit_fang_col6_epu_replication.csv,data/audit_2026-12-02/audit_fang_col6_epu_replication.csv,data provenance or validation,audit fang col6 epu replication
+data/audit_2026-12-02/audit_qcew518210_national.csv,data/audit_2026-12-02/audit_qcew518210_national.csv,data provenance or validation,audit qcew518210 national
+data/audit_2026-12-02/capacity_additions_eia860m_sep2026.csv,data/audit_2026-12-02/capacity_additions_eia860m_sep2026.csv,data provenance or validation,capacity additions eia860m sep2026
+data/audit_2026-12-02/index_change.csv,data/audit_2026-12-02/index_change.csv,data provenance or validation,index change
+data/audit_2026-12-02/physical_vs_market.csv,data/audit_2026-12-02/physical_vs_market.csv,data provenance or validation,physical vs market
+data/audit_2026-12-02/wooldridge/00_prespecification.md,data/audit_2026-12-02/wooldridge/00_prespecification.md,data provenance or validation,"Audit checks from Wooldridge Ch 9-18: pre-specification Written 2026-12-02 17:48 UTC, before any of these models ran. Post hoc, exploratory, audit only: these runs are not part of the"
+data/audit_2026-12-02/wooldridge/README.md,data/audit_2026-12-02/wooldridge/README.md,data provenance or validation,"Wooldridge Ch 9–18 checks (audit, 2026-12-02) These are exploratory audit runs, post hoc and **not** registered in `replication/specifications/original_experiment_register.md`. They change nothing in `results/`. Prompt 13 family F13-H registers the m"
+data/audit_2026-12-02/wooldridge/wooldridge_attenuation.csv,data/audit_2026-12-02/wooldridge/wooldridge_attenuation.csv,data provenance or validation,wooldridge attenuation
+data/audit_2026-12-02/wooldridge/wooldridge_checks_results.csv,data/audit_2026-12-02/wooldridge/wooldridge_checks_results.csv,data provenance or validation,wooldridge checks results
+data/audit_2026-12-02/wooldridge/wooldridge_lead_checks.csv,data/audit_2026-12-02/wooldridge/wooldridge_lead_checks.csv,data provenance or validation,wooldridge lead checks
+data/data_links.md,data/data_links.md,data provenance or validation,"ECON 499R data download links Checked Nov 1, 2026. ""Script"" = fetched by download_all.py. ""Browser"" = the site blocks scripts or needs a login; download by hand into raw/."
+data/hand_coded/dc_incentives_coded.csv,data/hand_coded/dc_incentives_coded.csv,data provenance or validation,dc incentives coded
+data/raw_unused.csv,data/raw_unused.csv,data provenance or validation,raw unused
+data/receipts/README.md,data/receipts/README.md,data provenance or validation,"Data receipts: index and rebuild steps Each receipt records a source's link, files, SHA-256 hashes, what was kept, steps, row counts and checks. Validation ratings are in `data/DATA_VALIDATION.md`. Every raw file is listed in `data/FILE_INVENTORY.csv"
+data/receipts/acs.md,data/receipts/acs.md,data provenance or validation,"Receipt: ACS broadband (S2801) **Source:** U.S. Census Bureau, American Community Survey 1-year estimates, table S2801."
+data/receipts/ai_index.md,data/receipts/ai_index.md,data provenance or validation,"Receipt: AI job postings by state (Stanford AI Index) **Source:** Stanford HAI, *AI Index Report*, 2019 and 2021-2026 editions. Underlying data: Burning Glass, then Emsi Burning Glass, then Lightcast."
+data/receipts/ai_index_section5.md,data/receipts/ai_index_section5.md,data provenance or validation,"Receipt: section 5 AI index (""infrastructure + talent"") and add-on sources **Status: done, 2026-11-07.** Script: `python3 -I econ499r_starter/scripts/build_ai_index.py data/raw data logs/2026-11-07` (log `logs/2026-11-07/ai_index_build.log`). Outputs"
+data/receipts/bea.md,data/receipts/bea.md,data provenance or validation,Receipt: BEA State GDP and State Personal Income Source
+data/receipts/bls_oews.md,data/receipts/bls_oews.md,data provenance or validation,"Receipt: BLS Occupational Employment and Wage Statistics (OEWS), state files, May 2015 to May 2024 **Status: filed 2026-11-07.** Downloaded by hand by the team (bls.gov refused scripted requests). Zips are kept as downloaded, not unzipped."
+data/receipts/bls_qcew.md,data/receipts/bls_qcew.md,data provenance or validation,"Receipt: BLS QCEW — NAICS 518210, 5415, 10 Source"
+data/receipts/census.md,data/receipts/census.md,data provenance or validation,Receipt: Census 2020 County Gazetteer and 2023 County Adjacency Sources
+data/receipts/census_pop.md,data/receipts/census_pop.md,data provenance or validation,"Receipt: Census state population estimates **Source:** U.S. Census Bureau, Population Estimates Program. Vintage 2025 state totals and 2010-2020 intercensal estimates."
+data/receipts/crs_reports.md,data/receipts/crs_reports.md,data provenance or validation,Receipt: Congressional Research Service reports (tax credits) **Status: filed 2026-11-07.** Downloaded by hand by the team (crsreports.congress.gov refused scripted requests). **R43453 and IF10479 come from a mirror of the official reports (EveryCRSR
+data/receipts/drivers_sources.md,data/receipts/drivers_sources.md,data provenance or validation,"Receipt: national and state drivers (prompt 09, section 4) **Status: final, 2026-11-07 (interim version superseded the same day).** Outputs: `data/extend_drivers_national.csv` (2015-2025), `data/extend_drivers_state.csv` (50 states). Script: `python3"
+data/receipts/eia_forms.md,data/receipts/eia_forms.md,data provenance or validation,"Receipt: EIA Forms 860, 861, and 923 Source"
+data/receipts/eia_seds.md,data/receipts/eia_seds.md,data provenance or validation,"Receipt: EIA State Energy Data System (SEDS) **Source:** U.S. Energy Information Administration, State Energy Data System"
+data/receipts/eia_state.md,data/receipts/eia_state.md,data provenance or validation,Receipt: EIA State Electricity Data Source
+data/receipts/epoch.md,data/receipts/epoch.md,data provenance or validation,"Receipt: Epoch AI data centers **Source:** Epoch AI, ""AI data centers,"" https://epoch.ai/data/ai-data-centers . Page and CSV: ""Updated Nov. 1, 2026."" CC BY license; cite Epoch."
+data/receipts/epu.md,data/receipts/epu.md,data provenance or validation,"Receipt: State Economic Policy Uncertainty **Source:** Scott R. Baker, Steven J. Davis and Jeffrey Levy, ""Local and National Economic Policy Uncertainty in US States,"" hosted by Economic Policy Uncertainty."
+data/receipts/extend_outcomes.md,data/receipts/extend_outcomes.md,data provenance or validation,"Receipt: outcomes for prompt 09 sections 2-3 (`data/extend_outcomes.csv`, `data/extend_restructured.csv`) **Status: done, 2026-11-07.** Built only from files already in `data/raw/`; nothing was downloaded. Script: `python3 -I econ499r_starter/scripts"
+data/receipts/f13_eia860m.md,data/receipts/f13_eia860m.md,data provenance or validation,"Receipt: EIA-860M archived monthly generator files (prompt 13, Part 2.5) **Source:** U.S. EIA, Preliminary Monthly Electric Generator Inventory (EIA-860M), archive at https://www.eia.gov/electricity/data/eia860m/ (links `/electricity/data/eia860m/arc"
+data/receipts/f13_epoch_treatment.md,data/receipts/f13_epoch_treatment.md,data provenance or validation,"Receipt: F13-E treatment dates (first large AI campus by state) **Written 2026-12-02, before any F13-E model ran.** Built by `econ499r_starter/scripts/build_f13_epoch_treatment.py data/raw data` → `data/f13_epoch_treatment.csv`, `data/f13_epoch_campu"
+data/receipts/f13_jobs_variants.md,data/receipts/f13_jobs_variants.md,data provenance or validation,"Receipt: data-center jobs, NAICS 2022 break and three variants (prompt 13, Part 2.1) **Written 2026-12-02. The county list and rule below were written before variant (c) was built.**"
+data/receipts/f13_part2_data.md,data/receipts/f13_part2_data.md,data provenance or validation,Receipt: prompt 13 Part 2 derived data (items 2.2-2.6) Built 2026-12-02 by `econ499r_starter/scripts/build_final_tests_data.py data/raw data` (positional arguments). Build log: `data/f13_build_log.csv`. All outputs are derived tables (gitignored as `
+data/receipts/fang_panel.md,data/receipts/fang_panel.md,data provenance or validation,Receipt: Fang test panel and split variables **Built by:** `econ499r_starter/scripts/build_fang_tables.py data/raw data logs/2026-11-04`. Doesn't change the master panel.
+data/receipts/fang_supplement.md,data/receipts/fang_supplement.md,data provenance or validation,"Receipt: Fang, Lee & Li (2025), supplementary material **Status: filed 2026-11-07.** Downloaded by hand by the team through Emory Libraries (publisher material; kept out of git by `.gitignore`, rule `literature/*supplement*`)."
+data/receipts/ferc_pudl.md,data/receipts/ferc_pudl.md,data provenance or validation,Receipt: FERC Form 1 via Catalyst Cooperative PUDL Source
+data/receipts/georgia_psc.md,data/receipts/georgia_psc.md,data provenance or validation,Receipt: Georgia Power IRP and Large Load Reports Source
+data/receipts/lazard.md,data/receipts/lazard.md,data provenance or validation,"Receipt: Lazard LCOE+ 2026 **Source:** Lazard, *Levelized Cost of Energy Analysis Plus 2026*, July 13, 2026"
+data/receipts/lbnl_queued_up.md,data/receipts/lbnl_queued_up.md,data provenance or validation,"Receipt: LBNL Queued Up (2026 edition data file): NOT OBTAINED **Attempted:** 2026-12-02, prompt 13 Part 2.5, by script (curl, browser user agent)."
+data/receipts/lbnl_rps.md,data/receipts/lbnl_rps.md,data provenance or validation,"Receipt: LBNL RPS and CES targets and target achievement **Label everywhere: ""LBNL current RPS/CES schedule.""** Team decision, 2026-11-04."
+data/receipts/lbnl_solar.md,data/receipts/lbnl_solar.md,data provenance or validation,"Receipt: LBNL Utility-Scale Solar, 2026 Edition **Source:** Seel, Mulvaney Kemp, et al., Lawrence Berkeley National Laboratory, *U.S. Utility-Scale Solar, 2026 Edition*, October 2026."
+data/receipts/lbnl_wind.md,data/receipts/lbnl_wind.md,data provenance or validation,"Receipt: LBNL Land-Based Wind Energy Technology Data Update, 2026 Edition **Status: filed 2026-11-07.** Downloaded by hand by the team (emp.lbl.gov refused scripted requests). Wiser, R., et al., *Land-Based Wind Energy Technology Data Update: 2026 Ed"
+data/receipts/markets_fred.md,data/receipts/markets_fred.md,data provenance or validation,"Receipt: FRED market and energy-price series **Source:** Federal Reserve Bank of St. Louis, FRED. Each file is the CSV FRED serves at `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<SERIES_ID>`. The series come from Nasdaq (sector indexes, Clean"
+data/receipts/master_workbook.md,data/receipts/master_workbook.md,data provenance or validation,"Receipt: master data workbook **File:** `history/outputs/ECON499R_Master_Data_2026-11-04.xlsx` (current: `final/reports/ECON499R_Master_Data_2026-12-02.xlsx`), about 29 MB, 64 tabs, 949 registry rows. Stays out of git."
+data/receipts/ncses.md,data/receipts/ncses.md,data provenance or validation,"Receipt: Bachelor's degrees per 1,000 age 18-24 (NCSES) **Source:** National Center for Science and Engineering Statistics, *State Indicators*, ""Bachelor's Degrees Conferred per 1,000 Individuals 18-24 Years Old."" Underlying: NCES IPEDS Completions a"
+data/receipts/noaa.md,data/receipts/noaa.md,data provenance or validation,"Receipt: NOAA heating and cooling degree days **Status: done, 2026-11-04. Used for one check only: `ln_ec` with HDD and CDD (`EXPERIMENTS.md` section 0, item 31). Not in the panel.** NCEI timed out on every host earlier on Nov 4, and the team first d"
+data/receipts/noaa_storm_events.md,data/receipts/noaa_storm_events.md,data provenance or validation,"Receipt: NOAA Storm Events, extreme heat and cold counts **Status: done, 2026-11-07. Used for Fang's extreme-weather split (prompt 08, section 1.3; `EXPERIMENTS.md` section 9b, F22).** Output: `data/storm_events_state.csv` (51 states including DC, 20"
+data/receipts/nsf.md,data/receipts/nsf.md,data provenance or validation,"Receipt: NSF state R&D (National Patterns Table 10) **Source:** National Center for Science and Engineering Statistics, *National Patterns of R&D Resources*, Table 10, ""U.S. R&D expenditures, by state, performer, and source of funds."" Millions of cur"
+data/receipts/owid.md,data/receipts/owid.md,data provenance or validation,"Receipt: Global solar PV capacity (IRENA via Our World in Data) **Source:** IRENA (2026), ""Renewable Energy Statistics,"" processed by Our World in Data. Variable last updated 2026-07-28. **Cite IRENA as the source.**"
+data/receipts/qcew_placebo.md,data/receipts/qcew_placebo.md,data provenance or validation,"Receipt: QCEW placebo industries (prompt 09, section 1) **Status: done, 2026-11-07. Used for the trend placebo only (`EXPERIMENTS.md` section 14.1, E4).** Not in the panel; read directly by `code/R/09a_fang_crosscheck.R`."
+data/receipts/rmi.md,data/receipts/rmi.md,data provenance or validation,"Receipt: RMI Utility Transition Hub **Source:** Rocky Mountain Institute, Utility Transition Hub"
+data/receipts/seds_fang.md,data/receipts/seds_fang.md,data provenance or validation,"Receipt: SEDS renewable consumption and energy price (Fang test) **Source:** U.S. Energy Information Administration, *State Energy Data System*. Consumption: `data/raw/eia/seds/use_all_btu.csv` (see `eia_seds.md`). Prices: https://www.eia.gov/state/s"
+data/receipts/seds_old_basis.md,data/receipts/seds_old_basis.md,data provenance or validation,"Receipt: SEDS renewables on the old (fossil-fuel-equivalence) basis **Status: done, 2026-11-07. Used for the Fang test (prompt 08, section 1; `EXPERIMENTS.md` section 9b, F23-F27) and prompt 09.** Output: `data/seds_old_basis.csv` (51 states x 2015-2"
+data/variable_registry.csv,data/variable_registry.csv,data provenance or validation,variable registry
+docs/2026-11-01/methods-review.md,archive/development_logs/docs/2026-11-01/methods-review.md,historical development record,"Methods review: the Oct 22 Methods Memo against our main papers (Nov 1, 2026) **Bottom line:**"
+docs/2026-11-01/phase-2-data-audit-and-cleaning.md,archive/development_logs/docs/2026-11-01/phase-2-data-audit-and-cleaning.md,historical development record,Phase 2 handoff — data audit and cleaning **Date:** 2026-11-01
+docs/2026-11-01/phase-2a-data-audit.md,archive/development_logs/docs/2026-11-01/phase-2a-data-audit.md,historical development record,Phase 2A handoff — data audit **Date:** 2026-11-01
+docs/2026-11-02/memo-corrections.md,archive/development_logs/docs/2026-11-02/memo-corrections.md,historical development record,Memo corrections — for Alexander (2026-11-02) From methods-review.md §3 (prose fixes) and §4 (non-prose changes).
+docs/2026-11-02/phase-2c-data-validation.md,archive/development_logs/docs/2026-11-02/phase-2c-data-validation.md,historical development record,Phase 2C handoff — data validation **Date:** 2026-11-02
+docs/2026-11-02/phase-4a-methods-spec.md,archive/development_logs/docs/2026-11-02/phase-4a-methods-spec.md,historical development record,Phase 4a handoff — Methods spec and R environment (2026-11-02) **Phase:** 4a
+docs/2026-11-02/phase-4b-step1.md,archive/development_logs/docs/2026-11-02/phase-4b-step1.md,historical development record,Phase 4b: Step 1 — Two-Way Fixed Effects **Date:** 2026-11-02
+docs/2026-11-03/phase-4c-step2.md,archive/development_logs/docs/2026-11-03/phase-4c-step2.md,historical development record,"Phase 4c: Step 2 — Mediation (H2a, H2b) **Date:** 2026-11-03"
+docs/2026-11-03/phase-4d-step3.md,archive/development_logs/docs/2026-11-03/phase-4d-step3.md,historical development record,Phase 4d: Step 3 — Spatial Analysis (H3) **Date:** 2026-11-03
+docs/2026-11-04/finish-run-log.md,archive/development_logs/docs/2026-11-04/finish-run-log.md,historical development record,Finish run log (archive/development_logs/prompts/06_finish.md) Started 2026-11-04. Resume from the first section not marked done.
+docs/2026-11-04/fixes-before-push.md,archive/development_logs/docs/2026-11-04/fixes-before-push.md,historical development record,"Fixes before push, 2026-11-04 The team's review of the finish run asked for five fixes. All are done, and nothing was pushed."
+docs/2026-11-04/memo-to-paper.md,archive/development_logs/docs/2026-11-04/memo-to-paper.md,historical development record,"From the Oct 22 Methods Memo to the paper Each place the final analysis differs from the memo, with a sentence the paper can use. Full register: `replication/specifications/original_experiment_register.md` §0 and §9b. Proposed memo text: `archive/dev"
+docs/2026-11-04/methods_section.tex,archive/development_logs/docs/2026-11-04/methods_section.tex,historical development record,methods section
+docs/2026-11-04/new-data-nov4.md,archive/development_logs/docs/2026-11-04/new-data-nov4.md,historical development record,"Handoff: new data, Nov 4 Status"
+docs/2026-11-04/phase-4e-robustness-stretch.md,archive/development_logs/docs/2026-11-04/phase-4e-robustness-stretch.md,historical development record,Phase 4e: Robustness and stretch goals **Date:** 2026-11-04
+docs/2026-11-04/phase-4f-georgia-solar.md,archive/development_logs/docs/2026-11-04/phase-4f-georgia-solar.md,historical development record,Phase 4f: Georgia solar learning curve **Date:** 2026-11-04
+docs/2026-11-04/phase-4g-results-pack.md,archive/development_logs/docs/2026-11-04/phase-4g-results-pack.md,historical development record,Phase 4g: Results pack **Date:** 2026-11-04
+docs/2026-11-04/phase-4h-fang-test.md,archive/development_logs/docs/2026-11-04/phase-4h-fang-test.md,historical development record,Phase 4h: the Fang et al. (2025) test **Date:** 2026-11-04
+docs/2026-11-04/phase-4i-master-workbook.md,archive/development_logs/docs/2026-11-04/phase-4i-master-workbook.md,historical development record,"Phase 4i handoff: master data workbook `outputs/ECON499R_Master_Data_2026-11-04.xlsx`: 28.1 MB, 61 tabs. Start at README, then Variable Finder. All checks pass; see `data/receipts/master_workbook.md`."
+docs/2026-11-04/project-summary.md,archive/development_logs/docs/2026-11-04/project-summary.md,historical development record,"Project summary ECON 499R, Emory University. Shunji Lewandowski (modeling) and Alexander Hendricks (data and finance). Advisor: Prof. Fohlin. As of 2026-11-04. All results are associations; nothing here shows that AI causes a change. Every number tra"
+docs/2026-11-04/workbook-links-fix.md,archive/development_logs/docs/2026-11-04/workbook-links-fix.md,historical development record,"Workbook links fix, 2026-11-04 Every hyperlink in the master workbook now works after the file is moved, renamed or downloaded. No data changed. In `data/variable_registry.csv`, only `script_lines` changed, because the build script's lines moved."
+docs/2026-11-06/project-structure.md,archive/development_logs/docs/2026-11-06/project-structure.md,historical development record,"Project structure ECON 499R, Emory University. As of 2026-11-06. All paths are relative to the ""AI impact on Renewables"" folder. Nothing was run or changed to write this."
+docs/2026-11-07/extend-run-log.md,archive/development_logs/docs/2026-11-07/extend-run-log.md,historical development record,"Extend run log (archive/development_logs/prompts/09_extend.md) Started 2026-11-07. Plan approved with changes (team, 2026-11-07): two passes. Pass 1: 08 sections 1-2; 09 sections 1-4 with their notebook sections; 09 section 8 items 1-4, 6, 7 and 08 s"
+docs/2026-11-07/finalize-run-log.md,archive/development_logs/docs/2026-11-07/finalize-run-log.md,historical development record,Finalize run log (archive/development_logs/prompts/08_finalize.md) Started 2026-11-07 16:53 EST. Run together with `archive/development_logs/prompts/09_extend.md` (see `archive/development_logs/docs/2026-11-07/extend-run-log.md`). Team decision 2026-
+docs/2026-11-07/memo-to-paper.md,archive/development_logs/docs/2026-11-07/memo-to-paper.md,historical development record,"From the Oct 22 Methods Memo to the paper Each place the final analysis differs from the memo, with a sentence the paper can use. Full register: `replication/specifications/original_experiment_register.md` §0 and §9b. Proposed memo text: `archive/dev"
+docs/2026-11-07/methods_section.tex,archive/development_logs/docs/2026-11-07/methods_section.tex,historical development record,methods section
+docs/2026-11-07/page-check-15600.md,archive/development_logs/docs/2026-11-07/page-check-15600.md,historical development record,"Page check: 15,600 MW (team item 5, 2026-11-07) **Question:** the Nov 4 notes cite the 15,600 MW commitment at p. 8 of the Q2 2026 Large Load report; pass 1 cited p. 5."
+docs/2026-11-07/project-summary.md,archive/development_logs/docs/2026-11-07/project-summary.md,historical development record,"Project summary ECON 499R, Emory University. Shunji Lewandowski (modeling) and Alexander Hendricks (data and finance). Advisor: Prof. Fohlin. As of 2026-11-07. All results are associations; nothing here shows that AI causes a change. Every number tra"
+docs/2026-11-09/data-bundle-unused-raw.md,archive/development_logs/docs/2026-11-09/data-bundle-unused-raw.md,historical development record,"Data bundle: unused raw files left out, 2026-11-09 `release/data_bundle_2026-11-09.zip` replaces the 2026-11-07 bundle. It leaves out the raw files that no script reads: 1,631 files, 1.13 GB, listed with size and source URL in `data/raw_unused.csv`."
+docs/2026-11-09/lm-proper-header-fix.md,archive/development_logs/docs/2026-11-09/lm-proper-header-fix.md,historical development record,"lm_proper.csv header fix (and the same fault in dynamics.csv), 2026-11-09 No result changes. Two committed files have rows whose fields don't line up with their header. The files stay as they are (results are append-only); corrected copies are in `re"
+docs/2026-11-17/meeting_notes.html,archive/development_logs/docs/2026-11-17/meeting_notes.html,historical development record,meeting notes
+docs/2026-11-17/plain_guide.html,archive/development_logs/docs/2026-11-17/plain_guide.html,historical development record,plain guide
+docs/2026-11-25/fang-focus-run-log.md,archive/development_logs/docs/2026-11-25/fang-focus-run-log.md,historical development record,"Prompt 11 run log: Fang-focused retest (2026-11-25) Prompt: `archive/development_logs/prompts/11_fang_focus.md`. Pre-registration: `replication/specifications/original_experiment_register.md` §15 (commits e406075 for §15.0, eacb4e5 for §15.1-15.8; §1"
+docs/2026-11-26/fang-focus-11b-run-log.md,archive/development_logs/docs/2026-11-26/fang-focus-11b-run-log.md,historical development record,Prompt 11b run log (2026-11-26) Prompt `archive/development_logs/prompts/11b_followup.md`. Deviations X10-X16 logged in `replication/specifications/original_experiment_register.md` §15.10 before any 11b model ran. All 11b rows are post hoc. Summary a
+docs/2026-12-02/audit/INDEX.md,archive/development_logs/docs/2026-12-02/audit/INDEX.md,historical development record,"Dec 2, 2026 audit: document index This folder holds everything the Dec 2 audit and final report produced. The live versions stay online; the files here are snapshots exported on 2026-12-02. The PDFs are gitignored by the project's `.gitignore` and st"
+docs/2026-12-02/audit/explorer_data/build_explorer_data.py,archive/development_logs/docs/2026-12-02/audit/explorer_data/build_explorer_data.py,historical development record,Build the data files for the interactive results explorer. Every estimate is parsed from results/2026-12-02/finalize/paper_numbers.md or
+docs/2026-12-02/audit/explorer_data/capacity_additions.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/capacity_additions.json,historical development record,capacity additions
+docs/2026-12-02/audit/explorer_data/dml_results.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/dml_results.json,historical development record,dml results
+docs/2026-12-02/audit/explorer_data/estimates.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/estimates.json,historical development record,estimates
+docs/2026-12-02/audit/explorer_data/georgia_jobs.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/georgia_jobs.json,historical development record,georgia jobs
+docs/2026-12-02/audit/explorer_data/georgia_large_load_table2.csv,archive/development_logs/docs/2026-12-02/audit/explorer_data/georgia_large_load_table2.csv,historical development record,georgia large load table2
+docs/2026-12-02/audit/explorer_data/georgia_mix.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/georgia_mix.json,historical development record,georgia mix
+docs/2026-12-02/audit/explorer_data/lead_times.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/lead_times.json,historical development record,lead times
+docs/2026-12-02/audit/explorer_data/market_events.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/market_events.json,historical development record,market events
+docs/2026-12-02/audit/explorer_data/market_loadings.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/market_loadings.json,historical development record,market loadings
+docs/2026-12-02/audit/explorer_data/methods_map.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/methods_map.json,historical development record,methods map
+docs/2026-12-02/audit/explorer_data/national_trends.csv,archive/development_logs/docs/2026-12-02/audit/explorer_data/national_trends.csv,historical development record,national trends
+docs/2026-12-02/audit/explorer_data/panel_sample.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/panel_sample.json,historical development record,panel sample
+docs/2026-12-02/audit/explorer_data/physical_vs_market.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/physical_vs_market.json,historical development record,physical vs market
+docs/2026-12-02/audit/explorer_data/projection_long.csv,archive/development_logs/docs/2026-12-02/audit/explorer_data/projection_long.csv,historical development record,projection long
+docs/2026-12-02/audit/explorer_data/qcew_518210_counties.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/qcew_518210_counties.json,historical development record,qcew 518210 counties
+docs/2026-12-02/audit/explorer_data/qcew_518210_national.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/qcew_518210_national.json,historical development record,qcew 518210 national
+docs/2026-12-02/audit/explorer_data/seds_rates.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/seds_rates.json,historical development record,seds rates
+docs/2026-12-02/audit/explorer_data/states.json,archive/development_logs/docs/2026-12-02/audit/explorer_data/states.json,historical development record,states
+docs/2026-12-02/audit/final_report_2026-12-02.md,archive/development_logs/docs/2026-12-02/audit/final_report_2026-12-02.md,historical development record,"ECON 499R Final Report: Does AI Growth Change Renewable Energy? Plain-language version for presenting · Dec 2, 2026 · @Shunji"
+docs/2026-12-02/audit/investor_audit_2026-12-02.md,archive/development_logs/docs/2026-12-02/audit/investor_audit_2026-12-02.md,historical development record,"Investor Audit of the ECON 499R AI-and-Renewables Study Dec 2, 2026 · @Shunji"
+docs/2026-12-02/epu-methods.md,archive/development_logs/docs/2026-12-02/epu-methods.md,historical development record,"Policy-uncertainty (EPU) variables: methods (prompt 13, Part 1.3) Written 2026-12-02. Numbers come from `results/2026-12-02/final_tests/verify.csv`, `part1_epu_aggregation.csv` and `part1_epu_common_share.csv` (driver `code/robustness_tests/verify_in"
+docs/2026-12-02/final-tests-run-log.md,archive/development_logs/docs/2026-12-02/final-tests-run-log.md,historical development record,Prompt 13 run log: audit fixes and final tests (post hoc) - **Run date:** 2026-12-02 (`date +%F`)
+docs/2026-12-02/release_note_v1.0-final.md,archive/development_logs/docs/2026-12-02/release_note_v1.0-final.md,historical development record,"GitHub release note for `v1.0-final` (published 2026-12-02 without the ""Before publishing"" line: https://github.com/SHLEW06/econ499r-ai-renewables/releases/tag/v1.0-final) **AI and renewable energy in U.S. states, 2015-2025: final version (ECON 499R,"
+docs/2026-12-09/repo-cleanup.md,archive/development_logs/docs/2026-12-09/repo-cleanup.md,historical development record,"Repo cleanup (2026-12-09) Goal: put the final results in one easy-to-find place and keep superseded drafts somewhere else. No estimate, data file or result row changed."
+docs/DATA_ACCESS.md,data/documentation/data_access_details.md,documentation,"Data access What the collaborator data bundle leaves out, why, and how to get each item. The bundle itself, its manifest and the check script are described in the [README](../../replication/research_companion.md#getting-started)."
+econ499r_starter/CLAUDE_CODE_PROMPT.md,archive/historical_experiments/starter/CLAUDE_CODE_PROMPT.md,historical development record,"You're helping me (Shunji Lewandowski, modeling side) with an ECON 499R research project at Emory (Prof. Caroline Fohlin). My partner is Alexander Hendricks (data and finance side). We are testing Zhang, Ji, Dou and Hao (2026), ""Blessing or Peril? Th"
+econ499r_starter/R/econ499r_step1_to_3.R,archive/historical_experiments/starter/R/econ499r_step1_to_3.R,historical development record,"ECON 499R: Steps 1 to 3 of the Methods Memo on the starter panel Files needed in the working directory: state_panel_2015_2025.csv, W_inverse_distance_rowstd.csv"
+econ499r_starter/README.md,archive/historical_experiments/starter/README.md,historical development record,"ECON 499R starter: AI and renewable energy, U.S. states 2015-2025 Shunji Lewandowski and Alexander Hendricks, ECON 499R (Prof. Fohlin), Emory. Built Nov 1, 2026."
+econ499r_starter/data_links.md,archive/historical_experiments/starter/data_links.md,historical development record,"ECON 499R data download links Checked Nov 1, 2026. ""Script"" = fetched by download_all.py. ""Browser"" = the site blocks scripts or needs a login; download by hand into raw/."
+econ499r_starter/download_all.py,archive/historical_experiments/starter/download_all.py,historical development record,Download every scriptable data file for the ECON 499R state panel. Usage:
+econ499r_starter/reference/expected_values.md,replication/verification/early_reference/expected_values.md,documentation,"Check values from the Oct 30, 2026 first pass Panel (out/state_panel_2015_2025.csv from scripts/build_panel.py)"
+econ499r_starter/reference/prelim_means_by_year.csv,replication/verification/early_reference/prelim_means_by_year.csv,documentation,prelim means by year
+econ499r_starter/reference/prelim_morans_i.csv,replication/verification/early_reference/prelim_morans_i.csv,documentation,prelim morans i
+econ499r_starter/reference/prelim_step1_slx.csv,replication/verification/early_reference/prelim_step1_slx.csv,documentation,prelim step1 slx
+econ499r_starter/scripts/add_side_tabs_nov4.py,code/data_preparation/add_side_tabs_nov4.py,research code,Copy the data workbook and add one tab per Nov 4 side table. The input is not changed. Usage: add_side_tabs_nov4.py <in_xlsx> <side_table_dir> <out_xlsx>
+econ499r_starter/scripts/build_ai_allown.py,code/data_preparation/build_ai_allown.py,research code,Build the all-ownership NAICS 518210 check and government-share table from raw QCEW. Usage: build_ai_allown.py <raw_dir> <panel_csv> <out_csv> <gov_share_csv>
+econ499r_starter/scripts/build_ai_index.py,code/data_preparation/build_ai_index.py,research code,"AI index, ""infrastructure + talent"" (archive/development_logs/archive/development_logs/prompts/09_extend.md section 5; replication/specifications/original_experiment_register.md section 14.6, B3). Usage: build_ai_index.py <raw_dir> <data_dir> <log_di"
+econ499r_starter/scripts/build_drivers_tables.py,code/data_preparation/build_drivers_tables.py,research code,National and state drivers for archive/development_logs/archive/development_logs/prompts/09_extend.md section 4 (replication/specifications/original_experiment_register.md section 14.4). Usage: build_drivers_tables.py <raw_dir> <data_dir> <log_dir>
+econ499r_starter/scripts/build_extend_tables.py,code/data_preparation/build_extend_tables.py,research code,"Outcomes for archive/development_logs/archive/development_logs/prompts/09_extend.md sections 2-3 (replication/specifications/original_experiment_register.md sections 14.2-14.3), from files already in data/raw. Usage: build_extend_tables.py <raw_dir>"
+econ499r_starter/scripts/build_f13_epoch_treatment.py,code/data_preparation/build_f13_epoch_treatment.py,research code,"build_f13_epoch_treatment.py: prompt 13, F13-E treatment dates (replication/specifications/original_experiment_register.md 17.7; receipt data/receipts/f13_epoch_treatment.md). Usage: python3 code/data_preparation/build_f13_epoch_treatment.py <raw_dir"
+econ499r_starter/scripts/build_fang_focus_11b.py,code/data_preparation/build_fang_focus_11b.py,research code,"Data for prompt 11b (replication/specifications/original_experiment_register.md section 15.10, X13-X15). Usage: build_fang_focus_11b.py <raw_dir> <data_dir> <log_dir>"
+econ499r_starter/scripts/build_fang_focus_tables.py,code/data_preparation/build_fang_focus_tables.py,research code,Data for archive/development_logs/archive/development_logs/prompts/11_fang_focus.md (replication/specifications/original_experiment_register.md section 15). Usage: build_fang_focus_tables.py <raw_dir> <data_dir> <log_dir>
+econ499r_starter/scripts/build_fang_tables.py,code/data_preparation/build_fang_tables.py,research code,"Build the Fang test side tables and panel (Phase 4h, Part A). Does not change the master panel. Usage: build_fang_tables.py <raw_dir> <data_dir> <log_dir>"
+econ499r_starter/scripts/build_file_inventory.py,code/data_preparation/build_file_inventory.py,research code,Write data/FILE_INVENTORY.csv: one row per file under data/raw. Usage: build_file_inventory.py <raw_dir> <baseline_manifest_csv> <out_csv>
+econ499r_starter/scripts/build_final_tests_data.py,code/data_preparation/build_final_tests_data.py,research code,"build_final_tests_data.py: prompt 13, Part 2 (data fixes and new outcomes). Receipts in data/receipts/f13_*.md. Usage (from the project root): python3 code/data_preparation/build_final_tests_data.py <raw_dir> <out_dir>"
+econ499r_starter/scripts/build_finalize_tables.py,code/data_preparation/build_finalize_tables.py,research code,Side tables for archive/development_logs/archive/development_logs/prompts/08_finalize.md section 1 and archive/development_logs/archive/development_logs/prompts/09_extend.md section 2. Usage: build_finalize_tables.py <raw_dir> <data_dir> <log_dir>
+econ499r_starter/scripts/build_net_producer_defs.py,code/data_preparation/build_net_producer_defs.py,research code,"Net-producer definitions side by side for the Fang check, 51 states/district, 2018-2021. Reads raw files read-only; edits nothing. Usage: build_net_producer_defs.py <seds_dir> <fang_split_vars.csv> <out_csv>"
+econ499r_starter/scripts/build_panel.py,code/data_preparation/build_panel.py,research code,"Build the ECON 499R state-year panel (50 states + DC, 2015-2025) from raw federal files. Usage: python3 -I build_panel.py <raw_dir> <out_dir>"
+econ499r_starter/scripts/build_side_tables_nov4.py,code/data_preparation/build_side_tables_nov4.py,research code,Clean the Nov 4 sources into side tables. Does not touch the master panel. Usage: build_side_tables_nov4.py <raw_dir> <out_dir> <vintage_check_csv> <panel_csv>
+econ499r_starter/scripts/build_xlsx.py,code/data_preparation/build_xlsx.py,research code,Assemble the ECON 499R data workbook. Usage: python3 -I build_xlsx.py <out_dir> <xlsx_path> import sys
+econ499r_starter/scripts/check_rps_vintages.py,code/data_preparation/check_rps_vintages.py,research code,Test whether LBNL rewrites past RPS/CES target years between editions. Usage: check_rps_vintages.py <june_2026_targets_xlsx> <scratch_download_dir> <out_csv>
+econ499r_starter/scripts/compare_panel_builds.py,code/data_preparation/compare_panel_builds.py,research code,C.1b rebuild comparison: compare two build folders cell by cell. Usage: compare_panel_builds.py <before_dir> <after_dir> <out_csv>
+econ499r_starter/scripts/download_acs_broadband.py,code/data_preparation/download_acs_broadband.py,research code,"Pull ACS 1-year S2801 household broadband for states, 2015-2024. Usage: download_acs_broadband.py <env_file> <raw_acs_dir> <out_csv> <spot_check_csv>"
+econ499r_starter/scripts/download_extend_sources.py,code/data_preparation/download_extend_sources.py,research code,"Download the raw sources for archive/development_logs/archive/development_logs/prompts/09_extend.md, by stage. Usage: download_extend_sources.py <raw_dir> <log_csv> <stage> [naics ...]"
+econ499r_starter/scripts/download_fang_focus_sources.py,code/data_preparation/download_fang_focus_sources.py,research code,Downloads for archive/development_logs/archive/development_logs/prompts/11_fang_focus.md (replication/specifications/original_experiment_register.md section 15). Public files only. Usage: download_fang_focus_sources.py <raw_dir> <date YYYY-MM-DD>
+econ499r_starter/scripts/download_fang_sources.py,code/data_preparation/download_fang_sources.py,research code,"Download the raw sources for the Fang et al. (2025) test (Phase 4h, Part A). Usage: download_fang_sources.py <raw_dir> <log_csv>"
+econ499r_starter/scripts/download_finalize_sources.py,code/data_preparation/download_finalize_sources.py,research code,Download the raw sources for archive/development_logs/archive/development_logs/prompts/08_finalize.md section 1. Usage: download_finalize_sources.py <raw_dir> <log_csv>
+econ499r_starter/scripts/download_noaa_degree_days.py,code/data_preparation/download_noaa_degree_days.py,research code,Download NOAA NCEI annual heating and cooling degree days for the 48 contiguous states. Usage: download_noaa_degree_days.py <raw_noaa_dir> <out_csv>
+econ499r_starter/scripts/download_nsf_tab10.py,code/data_preparation/download_nsf_tab10.py,research code,"Download NSF National Patterns of R&D Resources Table 10 (R&D by state), 2017-2023. Usage: download_nsf_tab10.py <raw_nsf_dir>"
+econ499r_starter/scripts/ferc_fin.py,code/data_preparation/ferc_fin.py,research code,Utility-level and plant-level financial tables from FERC Form 1 (via Catalyst Cooperative PUDL). Usage: python3 -I ferc_fin.py <pudl_dir> <out_dir>
+econ499r_starter/scripts/move_new_data_nov4.py,code/data_preparation/move_new_data_nov4.py,research code,Move the Nov 4 data files into data/raw/<source>/ and log each move. Usage: move_new_data_nov4.py <project_root> <log_csv>
+econ499r_starter/scripts/prelim.py,code/data_preparation/prelim.py,research code,"Preliminary Step 1 (TWFE), SLX, and Moran's I on the starter panel. Usage: python3 -I prelim.py <out_dir>"
+econ499r_starter/scripts/sec_fin.py,code/data_preparation/sec_fin.py,research code,"Pull annual financials from SEC XBRL companyfacts for a list of power, utility, clean and fossil companies. Usage: python3 -I sec_fin.py <cache_dir> <out_csv>"
+econ499r_starter/scripts/validate_panel.py,code/data_preparation/validate_panel.py,research code, Part C validation for ECON 499R state panel.
+final/README.md,archive/development_logs/final_products_original_index.md,historical development record,"Final results: start here This folder holds the finished deliverables of the project (release `v1.1-final`). Everything in it is current. Older drafts are in [`../history/`](../preliminary_reports). Every result is an **association**, not a causal ef"
+final/figure_data/georgia_generation_by_source_2015_2025.csv,presentation/figure_data/georgia_generation_by_source_2015_2025.csv,final research product,georgia generation by source 2015 2025
+final/figures/01_two_booms.png,presentation/figures/01_two_booms.png,final research product,01 two booms
+final/figures/02_maps_dc_power_vs_wind_solar.png,presentation/figures/02_maps_dc_power_vs_wind_solar.png,final research product,02 maps dc power vs wind solar
+final/figures/03_scatter_dc_power_vs_wind_solar_gain.png,presentation/figures/03_scatter_dc_power_vs_wind_solar_gain.png,final research product,03 scatter dc power vs wind solar gain
+final/figures/04_fang_replication_ladder.png,presentation/figures/04_fang_replication_ladder.png,final research product,04 fang replication ladder
+final/figures/05_seds_accounting_change.png,presentation/figures/05_seds_accounting_change.png,final research product,05 seds accounting change
+final/figures/06_results_scorecard.png,presentation/figures/06_results_scorecard.png,final research product,06 results scorecard
+final/figures/07_timing_test_explained.png,presentation/figures/07_timing_test_explained.png,final research product,07 timing test explained
+final/figures/08_timeline_too_early.png,presentation/figures/08_timeline_too_early.png,final research product,08 timeline too early
+final/figures/09_georgia_generation_mix.png,presentation/figures/09_georgia_generation_mix.png,final research product,09 georgia generation mix
+final/figures/10_georgia_demand.png,presentation/figures/10_georgia_demand.png,final research product,10 georgia demand
+final/figures/11_georgia_attribution.png,presentation/figures/11_georgia_attribution.png,final research product,11 georgia attribution
+final/figures/12_solar_cost_2035.png,presentation/figures/12_solar_cost_2035.png,final research product,12 solar cost 2035
+final/figures/13_ai_measure_problem.png,presentation/figures/13_ai_measure_problem.png,final research product,13 ai measure problem
+final/figures/14_why_no_effect_ranked.png,presentation/figures/14_why_no_effect_ranked.png,final research product,14 why no effect ranked
+final/make_figures.py,code/tables_and_figures/presentation_figures.py,final research product,"Presentation figures for the ECON 499R final report. Reads only files already in the repo (results/, data/) and the small"
+final/reports/ECON499R_Explained_2026-12-02.html,results/main_results/research_explained.html,final research product,research explained
+final/reports/ECON499R_Explained_2026-12-02.pdf,results/main_results/research_explained.pdf,final research product,research explained
+final/reports/ECON499R_FangFocus_Report_2026-12-02.html,results/main_results/fang_replication_report.html,final research product,fang replication report
+final/reports/ECON499R_FangFocus_Report_2026-12-02.pdf,results/main_results/fang_replication_report.pdf,final research product,fang replication report
+final/reports/ECON499R_Master_Data_2026-12-02.xlsx,data/processed/master_data.xlsx,final research product,master data
+history/README.md,archive/preliminary_reports/README.md,historical development record,"History: superseded drafts These are older versions of the project's reports, workbooks and notes. **They are kept for the record and are not current.** Use [`../final/`](../../results/main_results) for the final results. Several of these files keep"
+history/outputs/ECON499R_Explained_2026-11-09.html,archive/preliminary_reports/outputs/ECON499R_Explained_2026-11-09.html,historical development record,ECON499R Explained 2026-11-09
+history/outputs/ECON499R_Explained_2026-11-09.pdf,archive/preliminary_reports/outputs/ECON499R_Explained_2026-11-09.pdf,historical development record,ECON499R Explained 2026-11-09
+history/outputs/ECON499R_FangFocus_Report_2026-11-25.html,archive/preliminary_reports/outputs/ECON499R_FangFocus_Report_2026-11-25.html,historical development record,ECON499R FangFocus Report 2026-11-25
+history/outputs/ECON499R_FangFocus_Report_2026-11-25.pdf,archive/preliminary_reports/outputs/ECON499R_FangFocus_Report_2026-11-25.pdf,historical development record,ECON499R FangFocus Report 2026-11-25
+history/outputs/ECON499R_FangFocus_Report_2026-11-26.html,archive/preliminary_reports/outputs/ECON499R_FangFocus_Report_2026-11-26.html,historical development record,ECON499R FangFocus Report 2026-11-26
+history/outputs/ECON499R_FangFocus_Report_2026-11-26.pdf,archive/preliminary_reports/outputs/ECON499R_FangFocus_Report_2026-11-26.pdf,historical development record,ECON499R FangFocus Report 2026-11-26
+history/outputs/ECON499R_Master_Data_2026-11-04.xlsx,archive/preliminary_reports/outputs/ECON499R_Master_Data_2026-11-04.xlsx,historical development record,ECON499R Master Data 2026-11-04
+history/outputs/ECON499R_Master_Data_2026-11-07.xlsx,archive/preliminary_reports/outputs/ECON499R_Master_Data_2026-11-07.xlsx,historical development record,ECON499R Master Data 2026-11-07
+history/outputs/ECON499R_Meeting_Notes_2026-11-17_v5.pdf,archive/preliminary_reports/outputs/ECON499R_Meeting_Notes_2026-11-17_v5.pdf,historical development record,ECON499R Meeting Notes 2026-11-17 v5
+history/outputs/ECON499R_Plain_Guide_2026-11-17.pdf,archive/preliminary_reports/outputs/ECON499R_Plain_Guide_2026-11-17.pdf,historical development record,ECON499R Plain Guide 2026-11-17
+history/outputs/ECON499R_Progress_Assessment_2026-11-19_v2.pdf,archive/preliminary_reports/outputs/ECON499R_Progress_Assessment_2026-11-19_v2.pdf,historical development record,ECON499R Progress Assessment 2026-11-19 v2
+history/outputs/ECON499R_Progress_Assessment_2026-11-20.pdf,archive/preliminary_reports/outputs/ECON499R_Progress_Assessment_2026-11-20.pdf,historical development record,ECON499R Progress Assessment 2026-11-20
+history/outputs/ECON499R_Results_2026-11-04.html,archive/preliminary_reports/outputs/ECON499R_Results_2026-11-04.html,historical development record,ECON499R Results 2026-11-04
+history/outputs/ECON499R_Results_2026-11-04.pdf,archive/preliminary_reports/outputs/ECON499R_Results_2026-11-04.pdf,historical development record,ECON499R Results 2026-11-04
+history/outputs/ECON499R_Results_2026-11-07.html,archive/preliminary_reports/outputs/ECON499R_Results_2026-11-07.html,historical development record,ECON499R Results 2026-11-07
+history/outputs/ECON499R_Results_2026-11-07.pdf,archive/preliminary_reports/outputs/ECON499R_Results_2026-11-07.pdf,historical development record,ECON499R Results 2026-11-07
+history/outputs/ECON499R_csv_for_R/W_border_binary.csv,archive/preliminary_reports/outputs/ECON499R_csv_for_R/W_border_binary.csv,historical development record,W border binary
+history/outputs/ECON499R_csv_for_R/W_distance_miles.csv,archive/preliminary_reports/outputs/ECON499R_csv_for_R/W_distance_miles.csv,historical development record,W distance miles
+history/outputs/ECON499R_csv_for_R/W_inverse_distance_rowstd.csv,archive/preliminary_reports/outputs/ECON499R_csv_for_R/W_inverse_distance_rowstd.csv,historical development record,W inverse distance rowstd
+history/outputs/ECON499R_csv_for_R/econ499r_step1_to_3.R,archive/preliminary_reports/outputs/ECON499R_csv_for_R/econ499r_step1_to_3.R,historical development record,"ECON 499R: Steps 1 to 3 of the Methods Memo on the starter panel Files needed in the working directory: state_panel_2015_2025.csv, W_inverse_distance_rowstd.csv"
+history/outputs/ECON499R_csv_for_R/ferc1_cost_by_technology.csv,archive/preliminary_reports/outputs/ECON499R_csv_for_R/ferc1_cost_by_technology.csv,historical development record,ferc1 cost by technology
+history/outputs/ECON499R_csv_for_R/ferc1_plant_costs.csv,archive/preliminary_reports/outputs/ECON499R_csv_for_R/ferc1_plant_costs.csv,historical development record,ferc1 plant costs
+history/outputs/ECON499R_csv_for_R/ferc1_utility_financials.csv,archive/preliminary_reports/outputs/ECON499R_csv_for_R/ferc1_utility_financials.csv,historical development record,ferc1 utility financials
+history/outputs/ECON499R_csv_for_R/sec_company_financials.csv,archive/preliminary_reports/outputs/ECON499R_csv_for_R/sec_company_financials.csv,historical development record,sec company financials
+history/outputs/ECON499R_csv_for_R/state_centroids_land.csv,archive/preliminary_reports/outputs/ECON499R_csv_for_R/state_centroids_land.csv,historical development record,state centroids land
+history/outputs/ECON499R_csv_for_R/state_panel_2015_2025.csv,archive/preliminary_reports/outputs/ECON499R_csv_for_R/state_panel_2015_2025.csv,historical development record,state panel 2015 2025
+history/outputs/old_workbooks/ECON499R_Data_Workbook_2026-11-01.xlsx,archive/preliminary_reports/outputs/old_workbooks/ECON499R_Data_Workbook_2026-11-01.xlsx,historical development record,ECON499R Data Workbook 2026-11-01
+history/outputs/old_workbooks/ECON499R_Data_Workbook_2026-11-04.xlsx,archive/preliminary_reports/outputs/old_workbooks/ECON499R_Data_Workbook_2026-11-04.xlsx,historical development record,ECON499R Data Workbook 2026-11-04
+history/outputs/old_workbooks/ECON499R_Data_Workbook_Lewandowski_Hendricks.xlsx,archive/preliminary_reports/outputs/old_workbooks/ECON499R_Data_Workbook_Lewandowski_Hendricks.xlsx,historical development record,ECON499R Data Workbook Lewandowski Hendricks
+logs/2026-11-01/phase2_moves.csv,archive/development_logs/logs/2026-11-01/phase2_moves.csv,historical development record,phase2 moves
+logs/2026-11-02/build/validation/c4_trace_cells.csv,archive/development_logs/logs/2026-11-02/build/validation/c4_trace_cells.csv,historical development record,c4 trace cells
+logs/2026-11-02/build/validation/c6_vintage.csv,archive/development_logs/logs/2026-11-02/build/validation/c6_vintage.csv,historical development record,c6 vintage
+logs/2026-11-02/build/validation/n02_eia_states_vs_us_total.csv,archive/development_logs/logs/2026-11-02/build/validation/n02_eia_states_vs_us_total.csv,historical development record,n02 eia states vs us total
+logs/2026-11-02/build/validation/n03_qcew_518210_state_vs_national.csv,archive/development_logs/logs/2026-11-02/build/validation/n03_qcew_518210_state_vs_national.csv,historical development record,n03 qcew 518210 state vs national
+logs/2026-11-02/build/validation/n04_qcew_10_state_vs_national.csv,archive/development_logs/logs/2026-11-02/build/validation/n04_qcew_10_state_vs_national.csv,historical development record,n04 qcew 10 state vs national
+logs/2026-11-02/build/validation/n05_bea_state_vs_us.csv,archive/development_logs/logs/2026-11-02/build/validation/n05_bea_state_vs_us.csv,historical development record,n05 bea state vs us
+logs/2026-11-02/build/validation/p10_big_jumps.csv,archive/development_logs/logs/2026-11-02/build/validation/p10_big_jumps.csv,historical development record,p10 big jumps
+logs/2026-11-02/build/validation/p11_spotlight_GA.csv,archive/development_logs/logs/2026-11-02/build/validation/p11_spotlight_GA.csv,historical development record,p11 spotlight GA
+logs/2026-11-02/build/validation/p11_spotlight_TX.csv,archive/development_logs/logs/2026-11-02/build/validation/p11_spotlight_TX.csv,historical development record,p11 spotlight TX
+logs/2026-11-02/build/validation/p11_spotlight_VA.csv,archive/development_logs/logs/2026-11-02/build/validation/p11_spotlight_VA.csv,historical development record,p11 spotlight VA
+logs/2026-11-02/build/validation/p11_spotlight_WA.csv,archive/development_logs/logs/2026-11-02/build/validation/p11_spotlight_WA.csv,historical development record,p11 spotlight WA
+logs/2026-11-02/build/validation/p12_missingness.csv,archive/development_logs/logs/2026-11-02/build/validation/p12_missingness.csv,historical development record,p12 missingness
+logs/2026-11-02/build/validation/validation_summary.csv,archive/development_logs/logs/2026-11-02/build/validation/validation_summary.csv,historical development record,validation summary
+logs/2026-11-03/phase4_moves.csv,archive/development_logs/logs/2026-11-03/phase4_moves.csv,historical development record,phase4 moves
+logs/2026-11-04/04e2_spillover_placebo.log,archive/development_logs/logs/2026-11-04/04e2_spillover_placebo.log,historical development record,04e2 spillover placebo
+logs/2026-11-04/04e3_stretch.log,archive/development_logs/logs/2026-11-04/04e3_stretch.log,historical development record,04e3 stretch
+logs/2026-11-04/04e_robustness.log,archive/development_logs/logs/2026-11-04/04e_robustness.log,historical development record,04e robustness
+logs/2026-11-04/04f_georgia_solar.log,archive/development_logs/logs/2026-11-04/04f_georgia_solar.log,historical development record,04f georgia solar
+logs/2026-11-04/04h_fang_test.log,archive/development_logs/logs/2026-11-04/04h_fang_test.log,historical development record,04h fang test
+logs/2026-11-04/acs_spot_check.csv,archive/development_logs/logs/2026-11-04/acs_spot_check.csv,historical development record,acs spot check
+logs/2026-11-04/ai_postings_checks.csv,archive/development_logs/logs/2026-11-04/ai_postings_checks.csv,historical development record,ai postings checks
+logs/2026-11-04/ai_postings_overlap.csv,archive/development_logs/logs/2026-11-04/ai_postings_overlap.csv,historical development record,ai postings overlap
+logs/2026-11-04/ai_postings_select_states.csv,archive/development_logs/logs/2026-11-04/ai_postings_select_states.csv,historical development record,ai postings select states
+logs/2026-11-04/ai_postings_share_changes.csv,archive/development_logs/logs/2026-11-04/ai_postings_share_changes.csv,historical development record,ai postings share changes
+logs/2026-11-04/c1b_dc_wages.log,archive/development_logs/logs/2026-11-04/c1b_dc_wages.log,historical development record,c1b dc wages
+logs/2026-11-04/c1b_dc_wages_changes.csv,archive/development_logs/logs/2026-11-04/c1b_dc_wages_changes.csv,historical development record,c1b dc wages changes
+logs/2026-11-04/cross_source_checks.csv,archive/development_logs/logs/2026-11-04/cross_source_checks.csv,historical development record,cross source checks
+logs/2026-11-04/fang_coverage.csv,archive/development_logs/logs/2026-11-04/fang_coverage.csv,historical development record,fang coverage
+logs/2026-11-04/fang_downloads.csv,archive/development_logs/logs/2026-11-04/fang_downloads.csv,historical development record,fang downloads
+logs/2026-11-04/fang_tables_build.log,archive/development_logs/logs/2026-11-04/fang_tables_build.log,historical development record,fang tables build
+logs/2026-11-04/gov_518210_shares.csv,archive/development_logs/logs/2026-11-04/gov_518210_shares.csv,historical development record,gov 518210 shares
+logs/2026-11-04/master_workbook_30cells.csv,archive/development_logs/logs/2026-11-04/master_workbook_30cells.csv,historical development record,master workbook 30cells
+logs/2026-11-04/master_workbook_checks.csv,archive/development_logs/logs/2026-11-04/master_workbook_checks.csv,historical development record,master workbook checks
+logs/2026-11-04/master_workbook_links.csv,archive/development_logs/logs/2026-11-04/master_workbook_links.csv,historical development record,master workbook links
+logs/2026-11-04/master_workbook_tabs.csv,archive/development_logs/logs/2026-11-04/master_workbook_tabs.csv,historical development record,master workbook tabs
+logs/2026-11-04/master_workbook_urls.csv,archive/development_logs/logs/2026-11-04/master_workbook_urls.csv,historical development record,master workbook urls
+logs/2026-11-04/moves.csv,archive/development_logs/logs/2026-11-04/moves.csv,historical development record,moves
+logs/2026-11-04/raw_file_shapes.csv,archive/development_logs/logs/2026-11-04/raw_file_shapes.csv,historical development record,raw file shapes
+logs/2026-11-04/raw_sha256_manifest.csv,archive/development_logs/logs/2026-11-04/raw_sha256_manifest.csv,historical development record,raw sha256 manifest
+logs/2026-11-04/rps_vintage_check.csv,archive/development_logs/logs/2026-11-04/rps_vintage_check.csv,historical development record,rps vintage check
+logs/2026-11-04/side_tables_build.log,archive/development_logs/logs/2026-11-04/side_tables_build.log,historical development record,side tables build
+logs/2026-11-07/04h3_fang_finalize.log,archive/development_logs/logs/2026-11-07/04h3_fang_finalize.log,historical development record,04h3 fang finalize
+logs/2026-11-07/09a_fang_crosscheck.log,archive/development_logs/logs/2026-11-07/09a_fang_crosscheck.log,historical development record,09a fang crosscheck
+logs/2026-11-07/09b_by_type.log,archive/development_logs/logs/2026-11-07/09b_by_type.log,historical development record,09b by type
+logs/2026-11-07/09c_ai_impact.log,archive/development_logs/logs/2026-11-07/09c_ai_impact.log,historical development record,09c ai impact
+logs/2026-11-07/09d_national_drivers.log,archive/development_logs/logs/2026-11-07/09d_national_drivers.log,historical development record,09d national drivers
+logs/2026-11-07/09d_national_drivers_full.log,archive/development_logs/logs/2026-11-07/09d_national_drivers_full.log,historical development record,09d national drivers full
+logs/2026-11-07/09e_pass2_checks.log,archive/development_logs/logs/2026-11-07/09e_pass2_checks.log,historical development record,09e pass2 checks
+logs/2026-11-07/09f_index_addon.log,archive/development_logs/logs/2026-11-07/09f_index_addon.log,historical development record,09f index addon
+logs/2026-11-07/ai_index_build.log,archive/development_logs/logs/2026-11-07/ai_index_build.log,historical development record,ai index build
+logs/2026-11-07/ai_index_component_correlations.csv,archive/development_logs/logs/2026-11-07/ai_index_component_correlations.csv,historical development record,ai index component correlations
+logs/2026-11-07/ai_index_coverage.csv,archive/development_logs/logs/2026-11-07/ai_index_coverage.csv,historical development record,ai index coverage
+logs/2026-11-07/ai_index_crossstate_checks.csv,archive/development_logs/logs/2026-11-07/ai_index_crossstate_checks.csv,historical development record,ai index crossstate checks
+logs/2026-11-07/ai_index_diagnostics.csv,archive/development_logs/logs/2026-11-07/ai_index_diagnostics.csv,historical development record,ai index diagnostics
+logs/2026-11-07/ai_index_loadings.csv,archive/development_logs/logs/2026-11-07/ai_index_loadings.csv,historical development record,ai index loadings
+logs/2026-11-07/ai_index_oews_mapping.csv,archive/development_logs/logs/2026-11-07/ai_index_oews_mapping.csv,historical development record,ai index oews mapping
+logs/2026-11-07/cross_source_checks.csv,archive/development_logs/logs/2026-11-07/cross_source_checks.csv,historical development record,cross source checks
+logs/2026-11-07/data_bundle_exclusions.csv,archive/development_logs/logs/2026-11-07/data_bundle_exclusions.csv,historical development record,data bundle exclusions
+logs/2026-11-07/data_manifest_receipt_check.csv,archive/development_logs/logs/2026-11-07/data_manifest_receipt_check.csv,historical development record,data manifest receipt check
+logs/2026-11-07/drivers_build.log,archive/development_logs/logs/2026-11-07/drivers_build.log,historical development record,drivers build
+logs/2026-11-07/extend_downloads.csv,archive/development_logs/logs/2026-11-07/extend_downloads.csv,historical development record,extend downloads
+logs/2026-11-07/extend_tables_build.log,archive/development_logs/logs/2026-11-07/extend_tables_build.log,historical development record,extend tables build
+logs/2026-11-07/filing_moves.csv,archive/development_logs/logs/2026-11-07/filing_moves.csv,historical development record,filing moves
+logs/2026-11-07/finalize_downloads.csv,archive/development_logs/logs/2026-11-07/finalize_downloads.csv,historical development record,finalize downloads
+logs/2026-11-07/finalize_tables_build.log,archive/development_logs/logs/2026-11-07/finalize_tables_build.log,historical development record,finalize tables build
+logs/2026-11-07/master_workbook_30cells.csv,archive/development_logs/logs/2026-11-07/master_workbook_30cells.csv,historical development record,master workbook 30cells
+logs/2026-11-07/master_workbook_checks.csv,archive/development_logs/logs/2026-11-07/master_workbook_checks.csv,historical development record,master workbook checks
+logs/2026-11-07/master_workbook_links.csv,archive/development_logs/logs/2026-11-07/master_workbook_links.csv,historical development record,master workbook links
+logs/2026-11-07/master_workbook_tabs.csv,archive/development_logs/logs/2026-11-07/master_workbook_tabs.csv,historical development record,master workbook tabs
+logs/2026-11-07/master_workbook_urls.csv,archive/development_logs/logs/2026-11-07/master_workbook_urls.csv,historical development record,master workbook urls
+logs/2026-11-07/placebo_industry_selection.csv,archive/development_logs/logs/2026-11-07/placebo_industry_selection.csv,historical development record,placebo industry selection
+logs/2026-11-07/raw_file_shapes.csv,archive/development_logs/logs/2026-11-07/raw_file_shapes.csv,historical development record,raw file shapes
+logs/2026-11-07/seds_rebuild_check.csv,archive/development_logs/logs/2026-11-07/seds_rebuild_check.csv,historical development record,seds rebuild check
+logs/2026-11-07/seds_rebuild_national.csv,archive/development_logs/logs/2026-11-07/seds_rebuild_national.csv,historical development record,seds rebuild national
+logs/2026-11-09/data_bundle_exclusions.csv,archive/development_logs/logs/2026-11-09/data_bundle_exclusions.csv,historical development record,data bundle exclusions
+logs/2026-11-09/data_manifest_receipt_check.csv,archive/development_logs/logs/2026-11-09/data_manifest_receipt_check.csv,historical development record,data manifest receipt check
+logs/2026-11-09/raw_reads_trace.csv,archive/development_logs/logs/2026-11-09/raw_reads_trace.csv,historical development record,raw reads trace
+logs/2026-11-25/ff_build.log,archive/development_logs/logs/2026-11-25/ff_build.log,historical development record,ff build
+logs/2026-11-26/dml_11b.log,archive/development_logs/logs/2026-11-26/dml_11b.log,historical development record,dml 11b
+logs/2026-11-26/ff11b_build.log,archive/development_logs/logs/2026-11-26/ff11b_build.log,historical development record,ff11b build
+logs/2026-11-26/phase2_moves.csv,archive/development_logs/logs/2026-11-26/phase2_moves.csv,historical development record,phase2 moves
+logs/2026-12-02/13b_A.log,archive/development_logs/logs/2026-12-02/13b_A.log,historical development record,13b A
+logs/2026-12-02/13b_A_13b.log,archive/development_logs/logs/2026-12-02/13b_A_13b.log,historical development record,13b A 13b
+logs/2026-12-02/13b_B.log,archive/development_logs/logs/2026-12-02/13b_B.log,historical development record,13b B
+logs/2026-12-02/13b_B_13b.log,archive/development_logs/logs/2026-12-02/13b_B_13b.log,historical development record,13b B 13b
+logs/2026-12-02/13b_C-timing.log,archive/development_logs/logs/2026-12-02/13b_C-timing.log,historical development record,13b C-timing
+logs/2026-12-02/13b_C.log,archive/development_logs/logs/2026-12-02/13b_C.log,historical development record,13b C
+logs/2026-12-02/13b_C_13b.log,archive/development_logs/logs/2026-12-02/13b_C_13b.log,historical development record,13b C 13b
+logs/2026-12-02/13b_D.log,archive/development_logs/logs/2026-12-02/13b_D.log,historical development record,13b D
+logs/2026-12-02/13b_D_13b.log,archive/development_logs/logs/2026-12-02/13b_D_13b.log,historical development record,13b D 13b
+logs/2026-12-02/13b_E.log,archive/development_logs/logs/2026-12-02/13b_E.log,historical development record,13b E
+logs/2026-12-02/13b_G.log,archive/development_logs/logs/2026-12-02/13b_G.log,historical development record,13b G
+logs/2026-12-02/13c_F1.log,archive/development_logs/logs/2026-12-02/13c_F1.log,historical development record,13c F1
+logs/2026-12-02/13c_F10.log,archive/development_logs/logs/2026-12-02/13c_F10.log,historical development record,13c F10
+logs/2026-12-02/13c_F2.log,archive/development_logs/logs/2026-12-02/13c_F2.log,historical development record,13c F2
+logs/2026-12-02/13c_F3.log,archive/development_logs/logs/2026-12-02/13c_F3.log,historical development record,13c F3
+logs/2026-12-02/13c_F4.log,archive/development_logs/logs/2026-12-02/13c_F4.log,historical development record,13c F4
+logs/2026-12-02/13c_F56.log,archive/development_logs/logs/2026-12-02/13c_F56.log,historical development record,13c F56
+logs/2026-12-02/13c_F7.log,archive/development_logs/logs/2026-12-02/13c_F7.log,historical development record,13c F7
+logs/2026-12-02/13c_F8.log,archive/development_logs/logs/2026-12-02/13c_F8.log,historical development record,13c F8
+logs/2026-12-02/13c_F9.log,archive/development_logs/logs/2026-12-02/13c_F9.log,historical development record,13c F9
+logs/2026-12-02/13c_base.log,archive/development_logs/logs/2026-12-02/13c_base.log,historical development record,13c base
+logs/2026-12-02/13c_collect.log,archive/development_logs/logs/2026-12-02/13c_collect.log,historical development record,13c collect
+logs/2026-12-02/13d_wooldridge.log,archive/development_logs/logs/2026-12-02/13d_wooldridge.log,historical development record,13d wooldridge
+logs/2026-12-02/cross_source_checks.csv,archive/development_logs/logs/2026-12-02/cross_source_checks.csv,historical development record,cross source checks
+logs/2026-12-02/data_bundle_build.log,archive/development_logs/logs/2026-12-02/data_bundle_build.log,historical development record,data bundle build
+logs/2026-12-02/data_bundle_exclusions.csv,archive/development_logs/logs/2026-12-02/data_bundle_exclusions.csv,historical development record,data bundle exclusions
+logs/2026-12-02/data_manifest_receipt_check.csv,archive/development_logs/logs/2026-12-02/data_manifest_receipt_check.csv,historical development record,data manifest receipt check
+logs/2026-12-02/master_workbook_30cells.csv,archive/development_logs/logs/2026-12-02/master_workbook_30cells.csv,historical development record,master workbook 30cells
+logs/2026-12-02/master_workbook_checks.csv,archive/development_logs/logs/2026-12-02/master_workbook_checks.csv,historical development record,master workbook checks
+logs/2026-12-02/master_workbook_links.csv,archive/development_logs/logs/2026-12-02/master_workbook_links.csv,historical development record,master workbook links
+logs/2026-12-02/master_workbook_tabs.csv,archive/development_logs/logs/2026-12-02/master_workbook_tabs.csv,historical development record,master workbook tabs
+logs/2026-12-02/master_workbook_urls.csv,archive/development_logs/logs/2026-12-02/master_workbook_urls.csv,historical development record,master workbook urls
+logs/2026-12-02/raw_file_shapes.csv,archive/development_logs/logs/2026-12-02/raw_file_shapes.csv,historical development record,raw file shapes
+logs/2026-12-09/phase2_moves.csv,archive/development_logs/logs/2026-12-09/phase2_moves.csv,historical development record,phase2 moves
+logs/smoke_check_04a.txt,archive/development_logs/logs/smoke_check_04a.txt,historical development record,smoke check 04a
+notebooks/02_data_and_methods_walkthrough.ipynb,archive/historical_experiments/notebooks/02_data_and_methods_walkthrough.ipynb,historical development record,02 data and methods walkthrough
+notebooks/04a_methods_spec.ipynb,archive/historical_experiments/notebooks/04a_methods_spec.ipynb,historical development record,04a methods spec
+notebooks/04b_step1_twfe.ipynb,archive/historical_experiments/notebooks/04b_step1_twfe.ipynb,historical development record,04b step1 twfe
+notebooks/04c_step2_mediation.ipynb,archive/historical_experiments/notebooks/04c_step2_mediation.ipynb,historical development record,04c step2 mediation
+notebooks/04d_step3_spatial.ipynb,archive/historical_experiments/notebooks/04d_step3_spatial.ipynb,historical development record,04d step3 spatial
+notebooks/04e_robustness_stretch.ipynb,archive/historical_experiments/notebooks/04e_robustness_stretch.ipynb,historical development record,04e robustness stretch
+notebooks/04f_georgia_solar.ipynb,archive/historical_experiments/notebooks/04f_georgia_solar.ipynb,historical development record,04f georgia solar
+notebooks/04g_results_pack.ipynb,archive/historical_experiments/notebooks/04g_results_pack.ipynb,historical development record,04g results pack
+notebooks/04h_fang_test.ipynb,archive/historical_experiments/notebooks/04h_fang_test.ipynb,historical development record,04h fang test
+notebooks/09_extend.ipynb,archive/historical_experiments/notebooks/09_extend.ipynb,historical development record,09 extend
+notebooks/11_fang_focus.ipynb,archive/historical_experiments/notebooks/11_fang_focus.ipynb,historical development record,11 fang focus
+notebooks/ECON499R_explained.ipynb,archive/historical_experiments/notebooks/ECON499R_explained.ipynb,historical development record,ECON499R explained
+notes/econ499r_wooldridge_ch9-18_methods_2026-12-02.md,archive/development_logs/notes/econ499r_wooldridge_ch9-18_methods_2026-12-02.md,historical development record,"Wooldridge, Introductory Econometrics (CH 9–18): summary and methods for ECON 499R (Dec 2, 2026) **Source:** uploaded PDF, 357 pages, book pp. 316–672 (book page = PDF page + 315). **Coverage:** I read every chapter's Summary and the section structur"
+outputs/README.md,archive/development_logs/outputs_original_index.md,historical development record,"outputs/ (build folder) The report and workbook builders write new dated files here (`build_explained_notebook.py`, `11b_pdf_report.py`, `build_master_workbook.py`). Finished versions are moved to [`../final/reports/`](../../results/main_results), an"
+prompts/00_START_HERE.md,archive/development_logs/prompts/00_START_HERE.md,historical development record,"Claude Code prompts for the ECON 499R project: start here Run these one at a time, in order. Each one is a separate phase, and each ends with a short notebook, a handoff doc, and a stop. Start a fresh Claude Code session per phase if you like; every"
+prompts/02_data_audit_cleaning_excel.md,archive/development_logs/prompts/02_data_audit_cleaning_excel.md,historical development record,"Phase 2: look at all the data, clean it, prove it's right, then stop before methods This prompt replaces prompts/02_data_catalog.md and prompts/03_data_cleaning.md. Everything you need is in this file; the old prompts are in prompts/_retired/ for his"
+prompts/04a_methods_spec.md,archive/development_logs/prompts/04a_methods_spec.md,historical development record,"Phase 4a: lock the method spec and set up the R modeling environment (no results yet) ECON 499R project (Shunji Lewandowski and Alexander Hendricks, Prof. Fohlin). The project root is the ""AI impact on Renewables"" folder. Core results are due Nov 17,"
+prompts/04b_step1_twfe.md,archive/development_logs/prompts/04b_step1_twfe.md,historical development record,"Phase 4b: Step 1 (H1), two-way fixed effects and its checks ECON 499R project. The project root is ""AI impact on Renewables""."
+prompts/04c_step2_mediation.md,archive/development_logs/prompts/04c_step2_mediation.md,historical development record,"Phase 4c: Step 2 (H2a, H2b), mediation ECON 499R project. The project root is ""AI impact on Renewables""."
+prompts/04d_step3_spatial.md,archive/development_logs/prompts/04d_step3_spatial.md,historical development record,"Phase 4d: Step 3 (H3), neighbors and spillovers ECON 499R project. The project root is ""AI impact on Renewables""."
+prompts/04e_robustness_stretch.md,archive/development_logs/prompts/04e_robustness_stretch.md,historical development record,"Phase 4e: Step 4 robustness, then stretch goals ECON 499R project. The project root is ""AI impact on Renewables"". The stretch-goal cutoff is Nov 17, 2026."
+prompts/04f_georgia_solar_learning_curve.md,archive/development_logs/prompts/04f_georgia_solar_learning_curve.md,historical development record,"Phase 4f: Georgia ""future of renewables"" module, a solar cost learning curve to 2035 ECON 499R project. The project root is ""AI impact on Renewables""."
+prompts/04g_results_pack.md,archive/development_logs/prompts/04g_results_pack.md,historical development record,"Phase 4g: results pack for the Nov 24 draft (no new estimation) ECON 499R project. The project root is ""AI impact on Renewables"". The draft is due Nov 24, 2026."
+prompts/04h_fang_test.md,archive/development_logs/prompts/04h_fang_test.md,historical development record,"Phase 4h: the Fang et al. (2025) test, alongside the Zhang test Context: the team's latest methods plan follows Fang, Lee & Li (2025), Renewable Energy 246, 122969 (the PDF is in literature/). We keep the Zhang test (4b-4e) and add this one, using th"
+prompts/04i_master_workbook.md,archive/development_logs/prompts/04i_master_workbook.md,historical development record,Phase 4i: upgrade the data workbook into our master data workbook Start from the newest outputs/ECON499R_Data_Workbook_*.xlsx and the script that builds it. Keep what works:
+prompts/06_finish.md,archive/development_logs/prompts/06_finish.md,historical development record,"Finish the analysis and package everything ECON 499R (Shunji Lewandowski and Alexander Hendricks, Prof. Fohlin). The project root is the ""AI impact on Renewables"" folder. Core results are due Nov 17, the draft Nov 24, and the turn-in Dec 1."
+prompts/08_finalize.md,archive/development_logs/prompts/08_finalize.md,historical development record,"Finalize: complete the Fang test, refresh every output, and show me the results Read first: CLAUDE.md, replication/specifications/original_experiment_register.md, the newest handoffs in docs/, archive/development_logs/prompts/04h_fang_test.md, archiv"
+prompts/09_extend.md,archive/development_logs/prompts/09_extend.md,historical development record,"Extend: data cross-check, AI by renewable type and Georgia, what AI affected, what drove the national trend, and a better AI measure Read first: CLAUDE.md, replication/specifications/original_experiment_register.md, archive/development_logs/prompts/0"
+prompts/11_fang_focus.md,archive/development_logs/prompts/11_fang_focus.md,historical development record,"Prompt 11: Fang-focused retest (full, standalone) Saved 2026-11-25 as received. Use this prompt instead of the earlier `prompt_11_confounders_policies_batteries.md` and `prompt_11_v2_fang_focus.md`. Neither of those has been run."
+prompts/11b_followup.md,archive/development_logs/prompts/11b_followup.md,historical development record,"Prompt 11b (follow-up to replication/specifications/original_experiment_register.md §15), received 2026-11-26 Log each item as a deviation (X8, X9, ...) before running. Same rules as prompt 11: raw data untouched, never impute, BH + lead rule, N on e"
+prompts/12_finalize.md,archive/development_logs/prompts/12_finalize.md,historical development record,"Prompt 12: Finalize the project (replication review response and packaging), received 2026-12-02 Team note (2026-12-02): every mention of ""Victor"" below means Shunji. The user also asked for an audit of the whole project alongside this prompt."
+prompts/13_RUN.md,archive/development_logs/prompts/13_RUN.md,historical development record,"Run sheet for Prompt 13 (paste-in for Claude Code, from the project root) This sheet says the order to run `archive/development_logs/prompts/13_final_tests.md` in and where to stop. Prompt 13 is the master. Where this sheet and Prompt 13 differ, Prom"
+prompts/13_final_tests.md,archive/development_logs/prompts/13_final_tests.md,historical development record,"Prompt 13: audit fixes and final tests (post hoc) You are working in the ECON 499R project (""AI impact on Renewables""). The project was declared final on 2026-12-02 (tag `v1.0-final`). Everything in this prompt is **post hoc**."
+prompts/13b_fixes.md,archive/development_logs/prompts/13b_fixes.md,historical development record,"Prompt 13b: fixes before any push (post hoc) You are on branch `prompt13-final-tests` (last commit `1eda796`). An audit of the prompt 13 run found the problems below. Fix them in this order. **Do not push, open a pull request or make anything public."
+requirements.txt,replication/requirements.txt,documentation,requirements
+results/2026-11-02/figures/georgia_ai_renew_paths.pdf,results/2026-11-02/figures/georgia_ai_renew_paths.pdf,numerical research output,georgia ai renew paths
+results/2026-11-02/figures/georgia_ai_renew_paths.png,results/2026-11-02/figures/georgia_ai_renew_paths.png,numerical research output,georgia ai renew paths
+results/2026-11-02/figures/h1_coef_plot.pdf,results/2026-11-02/figures/h1_coef_plot.pdf,numerical research output,h1 coef plot
+results/2026-11-02/figures/h1_coef_plot.png,results/2026-11-02/figures/h1_coef_plot.png,numerical research output,h1 coef plot
+results/2026-11-02/figures/h1_coef_plot_ctrl4.pdf,results/2026-11-02/figures/h1_coef_plot_ctrl4.pdf,numerical research output,h1 coef plot ctrl4
+results/2026-11-02/figures/h1_coef_plot_ctrl4.png,results/2026-11-02/figures/h1_coef_plot_ctrl4.png,numerical research output,h1 coef plot ctrl4
+results/2026-11-02/h1/RECEIPT.md,results/2026-11-02/h1/RECEIPT.md,numerical research output,RECEIPT.md — h1 results Date: 2026-11-02
+results/2026-11-02/h1/dynamics.csv,results/2026-11-02/h1/dynamics.csv,numerical research output,dynamics
+results/2026-11-02/h1/georgia_descriptive.csv,results/2026-11-02/h1/georgia_descriptive.csv,numerical research output,georgia descriptive
+results/2026-11-02/h1/h1_core.csv,results/2026-11-02/h1/h1_core.csv,numerical research output,h1 core
+results/2026-11-02/h1/h1_extras.csv,results/2026-11-02/h1/h1_extras.csv,numerical research output,h1 extras
+results/2026-11-02/h1/het_lincom.csv,results/2026-11-02/h1/het_lincom.csv,numerical research output,het lincom
+results/2026-11-02/h1/heterogeneity.csv,results/2026-11-02/h1/heterogeneity.csv,numerical research output,heterogeneity
+results/2026-11-02/h1/lm_proper.csv,results/2026-11-02/h1/lm_proper.csv,numerical research output,lm proper
+results/2026-11-02/h1/nonlinearity.csv,results/2026-11-02/h1/nonlinearity.csv,numerical research output,nonlinearity
+results/2026-11-02/h1/price_control_check.csv,results/2026-11-02/h1/price_control_check.csv,numerical research output,price control check
+results/2026-11-02/h1/reproduce_gate.csv,results/2026-11-02/h1/reproduce_gate.csv,numerical research output,reproduce gate
+results/2026-11-02/h1/se_check.csv,results/2026-11-02/h1/se_check.csv,numerical research output,se check
+results/2026-11-02/h1/turning_points.csv,results/2026-11-02/h1/turning_points.csv,numerical research output,turning points
+results/2026-11-02/tables/h1_core.csv,results/2026-11-02/tables/h1_core.csv,numerical research output,h1 core
+results/2026-11-02/tables/h1_core.tex,results/2026-11-02/tables/h1_core.tex,numerical research output,h1 core
+results/2026-11-03/figures/04e_spec_curve.png,results/2026-11-03/figures/04e_spec_curve.png,numerical research output,04e spec curve
+results/2026-11-03/figures/h2_indirect_summary.png,results/2026-11-03/figures/h2_indirect_summary.png,numerical research output,h2 indirect summary
+results/2026-11-03/figures/h2_path_hma.pdf,results/2026-11-03/figures/h2_path_hma.pdf,numerical research output,h2 path hma
+results/2026-11-03/figures/h2_path_hma.png,results/2026-11-03/figures/h2_path_hma.png,numerical research output,h2 path hma
+results/2026-11-03/figures/h2_path_ln_ea.pdf,results/2026-11-03/figures/h2_path_ln_ea.pdf,numerical research output,h2 path ln ea
+results/2026-11-03/figures/h2_path_ln_ea.png,results/2026-11-03/figures/h2_path_ln_ea.png,numerical research output,h2 path ln ea
+results/2026-11-03/figures/h2_path_tech_share_c.pdf,results/2026-11-03/figures/h2_path_tech_share_c.pdf,numerical research output,h2 path tech share c
+results/2026-11-03/figures/h2_path_tech_share_c.png,results/2026-11-03/figures/h2_path_tech_share_c.png,numerical research output,h2 path tech share c
+results/2026-11-03/figures/h3_map_ai_dc_per1000_lag1_2015.png,results/2026-11-03/figures/h3_map_ai_dc_per1000_lag1_2015.png,numerical research output,h3 map ai dc per1000 lag1 2015
+results/2026-11-03/figures/h3_map_ai_dc_per1000_lag1_2025.png,results/2026-11-03/figures/h3_map_ai_dc_per1000_lag1_2025.png,numerical research output,h3 map ai dc per1000 lag1 2025
+results/2026-11-03/figures/h3_map_ln_ec_2015.png,results/2026-11-03/figures/h3_map_ln_ec_2015.png,numerical research output,h3 map ln ec 2015
+results/2026-11-03/figures/h3_map_ln_ec_2025.png,results/2026-11-03/figures/h3_map_ln_ec_2025.png,numerical research output,h3 map ln ec 2025
+results/2026-11-03/figures/h3_map_ln_ee_2015.png,results/2026-11-03/figures/h3_map_ln_ee_2015.png,numerical research output,h3 map ln ee 2015
+results/2026-11-03/figures/h3_map_ln_ee_2025.png,results/2026-11-03/figures/h3_map_ln_ee_2025.png,numerical research output,h3 map ln ee 2025
+results/2026-11-03/figures/h3_map_renew_share_2015.png,results/2026-11-03/figures/h3_map_renew_share_2015.png,numerical research output,h3 map renew share 2015
+results/2026-11-03/figures/h3_map_renew_share_2025.png,results/2026-11-03/figures/h3_map_renew_share_2025.png,numerical research output,h3 map renew share 2025
+results/2026-11-03/figures/h3_moran_time_ai_dc_per1000_lag1.png,results/2026-11-03/figures/h3_moran_time_ai_dc_per1000_lag1.png,numerical research output,h3 moran time ai dc per1000 lag1
+results/2026-11-03/figures/h3_moran_time_renew_share.png,results/2026-11-03/figures/h3_moran_time_renew_share.png,numerical research output,h3 moran time renew share
+results/2026-11-03/figures/h3_sdm_impacts_bar.png,results/2026-11-03/figures/h3_sdm_impacts_bar.png,numerical research output,h3 sdm impacts bar
+results/2026-11-03/figures/h3_slx_coefplot.png,results/2026-11-03/figures/h3_slx_coefplot.png,numerical research output,h3 slx coefplot
+results/2026-11-03/h2/RECEIPT.md,results/2026-11-03/h2/RECEIPT.md,numerical research output,RECEIPT — Phase 4c mediation Date: 2026-11-03
+results/2026-11-03/h2/h2_results.csv,results/2026-11-03/h2/h2_results.csv,numerical research output,h2 results
+results/2026-11-03/h2/ln_ea_redundancy.csv,results/2026-11-03/h2/ln_ea_redundancy.csv,numerical research output,ln ea redundancy
+results/2026-11-03/h3/RECEIPT.md,results/2026-11-03/h3/RECEIPT.md,numerical research output,Phase 4d RECEIPT — 2026-11-03 Run completed: 2026-11-03 16:09:58.791618
+results/2026-11-03/h3/h3_lm_tests.csv,results/2026-11-03/h3/h3_lm_tests.csv,numerical research output,h3 lm tests
+results/2026-11-03/h3/h3_moran.csv,results/2026-11-03/h3/h3_moran.csv,numerical research output,h3 moran
+results/2026-11-03/h3/h3_sdm_core.csv,results/2026-11-03/h3/h3_sdm_core.csv,numerical research output,h3 sdm core
+results/2026-11-03/h3/h3_sdm_impacts.csv,results/2026-11-03/h3/h3_sdm_impacts.csv,numerical research output,h3 sdm impacts
+results/2026-11-03/h3/h3_slx.csv,results/2026-11-03/h3/h3_slx.csv,numerical research output,h3 slx
+results/2026-11-03/h3/h3_splm_check.csv,results/2026-11-03/h3/h3_splm_check.csv,numerical research output,h3 splm check
+results/2026-11-03/h3_mainspec/MAIN_SPEC.txt,results/2026-11-03/h3_mainspec/MAIN_SPEC.txt,numerical research output,MAIN SPEC
+results/2026-11-03/h3_mainspec/RECEIPT.md,results/2026-11-03/h3_mainspec/RECEIPT.md,numerical research output,"H3 SDM main-spec revision: RECEIPT, 2026-11-03 Driver: `code/R/04d2_sdm_mainspec.R --date 2026-11-03`. Spec: EXPERIMENTS.md section 0 items 15-16. The 4d files in `results/2026-11-03/h3/` are unchanged."
+results/2026-11-03/h3_mainspec/indirect_per_1sd.csv,results/2026-11-03/h3_mainspec/indirect_per_1sd.csv,numerical research output,indirect per 1sd
+results/2026-11-03/h3_mainspec/rho_overshoot_check.csv,results/2026-11-03/h3_mainspec/rho_overshoot_check.csv,numerical research output,rho overshoot check
+results/2026-11-03/h3_mainspec/sdm_core.csv,results/2026-11-03/h3_mainspec/sdm_core.csv,numerical research output,sdm core
+results/2026-11-03/h3_mainspec/sdm_impacts.csv,results/2026-11-03/h3_mainspec/sdm_impacts.csv,numerical research output,sdm impacts
+results/2026-11-03/h3_mainspec/splm_leeyu_check.csv,results/2026-11-03/h3_mainspec/splm_leeyu_check.csv,numerical research output,splm leeyu check
+results/2026-11-03/h3_mainspec/wai_variation.csv,results/2026-11-03/h3_mainspec/wai_variation.csv,numerical research output,wai variation
+results/2026-11-03/robustness/PROVENANCE.md,results/2026-11-03/robustness/PROVENANCE.md,numerical research output,"Provenance: spec curve, 2026-11-03 - Source rows: `results/2026-11-03/robustness/robustness.csv`, from `code/R/04e_robustness.R --date 2026-11-03`"
+results/2026-11-03/robustness/RECEIPT.md,results/2026-11-03/robustness/RECEIPT.md,numerical research output,"Phase 4e robustness: RECEIPT, 2026-11-03 Driver: `code/R/04e_robustness.R --date 2026-11-03`. Spec curve: `code/python/04e_spec_curve.py --date 2026-11-03`. Spec: EXPERIMENTS.md section 9. Stretch goals not run."
+results/2026-11-03/robustness/conley_check.csv,results/2026-11-03/robustness/conley_check.csv,numerical research output,conley check
+results/2026-11-03/robustness/conley_neighbors.csv,results/2026-11-03/robustness/conley_neighbors.csv,numerical research output,conley neighbors
+results/2026-11-03/robustness/conley_vcov_check.csv,results/2026-11-03/robustness/conley_vcov_check.csv,numerical research output,conley vcov check
+results/2026-11-03/robustness/gate.csv,results/2026-11-03/robustness/gate.csv,numerical research output,gate
+results/2026-11-03/robustness/robustness.csv,results/2026-11-03/robustness/robustness.csv,numerical research output,robustness
+results/2026-11-03/robustness/spec_curve.csv,results/2026-11-03/robustness/spec_curve.csv,numerical research output,spec curve
+results/2026-11-03/robustness/spec_curve.tex,results/2026-11-03/robustness/spec_curve.tex,numerical research output,spec curve
+results/2026-11-03/tables/PROVENANCE.md,results/2026-11-03/tables/PROVENANCE.md,numerical research output,PROVENANCE — H2 tables Generated: 2026-11-03
+results/2026-11-03/tables/h2_hma.csv,results/2026-11-03/tables/h2_hma.csv,numerical research output,h2 hma
+results/2026-11-03/tables/h2_hma.tex,results/2026-11-03/tables/h2_hma.tex,numerical research output,h2 hma
+results/2026-11-03/tables/h2_ln_ea.csv,results/2026-11-03/tables/h2_ln_ea.csv,numerical research output,h2 ln ea
+results/2026-11-03/tables/h2_ln_ea.tex,results/2026-11-03/tables/h2_ln_ea.tex,numerical research output,h2 ln ea
+results/2026-11-03/tables/h2_tech_share__mean_centered_.csv,results/2026-11-03/tables/h2_tech_share__mean_centered_.csv,numerical research output,h2 tech share  mean centered
+results/2026-11-03/tables/h2_tech_share__mean_centered_.tex,results/2026-11-03/tables/h2_tech_share__mean_centered_.tex,numerical research output,h2 tech share  mean centered
+results/2026-11-04/fang/PROVENANCE.md,results/2026-11-04/fang/PROVENANCE.md,numerical research output,"Provenance: Fang test tables, 2026-11-04 - Source rows: `results/2026-11-04/fang/fang_results.csv`, from `code/R/04h_fang_test.R --date 2026-11-04`"
+results/2026-11-04/fang/RECEIPT.md,results/2026-11-04/fang/RECEIPT.md,numerical research output,"Fang test, Part B: RECEIPT, 2026-11-04 Driver: `code/R/04h_fang_test.R --date 2026-11-04`. Tables and chart: `code/python/04h_fang_tables.py --date 2026-11-04`. Spec: EXPERIMENTS.md section 9b. Log: `logs/2026-11-04/04h_fang_test.log`."
+results/2026-11-04/fang/fang_results.csv,results/2026-11-04/fang/fang_results.csv,numerical research output,fang results
+results/2026-11-04/fang/gate.csv,results/2026-11-04/fang/gate.csv,numerical research output,gate
+results/2026-11-04/fang/net_producer_check.csv,results/2026-11-04/fang/net_producer_check.csv,numerical research output,net producer check
+results/2026-11-04/fang/seds_basis_level_check.csv,results/2026-11-04/fang/seds_basis_level_check.csv,numerical research output,seds basis level check
+results/2026-11-04/fang/split_groups.csv,results/2026-11-04/fang/split_groups.csv,numerical research output,split groups
+results/2026-11-04/fang/tables/bridge.csv,results/2026-11-04/fang/tables/bridge.csv,numerical research output,bridge
+results/2026-11-04/fang/tables/bridge.tex,results/2026-11-04/fang/tables/bridge.tex,numerical research output,bridge
+results/2026-11-04/fang/tables/by_type.csv,results/2026-11-04/fang/tables/by_type.csv,numerical research output,by type
+results/2026-11-04/fang/tables/by_type.tex,results/2026-11-04/fang/tables/by_type.tex,numerical research output,by type
+results/2026-11-04/fang/tables/heterogeneity.csv,results/2026-11-04/fang/tables/heterogeneity.csv,numerical research output,heterogeneity
+results/2026-11-04/fang/tables/heterogeneity.tex,results/2026-11-04/fang/tables/heterogeneity.tex,numerical research output,heterogeneity
+results/2026-11-04/fang/tables/moderation.csv,results/2026-11-04/fang/tables/moderation.csv,numerical research output,moderation
+results/2026-11-04/fang/tables/moderation.tex,results/2026-11-04/fang/tables/moderation.tex,numerical research output,moderation
+results/2026-11-04/fang/tables/placebo.csv,results/2026-11-04/fang/tables/placebo.csv,numerical research output,placebo
+results/2026-11-04/fang/tables/placebo.tex,results/2026-11-04/fang/tables/placebo.tex,numerical research output,placebo
+results/2026-11-04/fang/tables/regions.csv,results/2026-11-04/fang/tables/regions.csv,numerical research output,regions
+results/2026-11-04/fang/tables/regions.tex,results/2026-11-04/fang/tables/regions.tex,numerical research output,regions
+results/2026-11-04/fang/tables/replication.csv,results/2026-11-04/fang/tables/replication.csv,numerical research output,replication
+results/2026-11-04/fang/tables/replication.tex,results/2026-11-04/fang/tables/replication.tex,numerical research output,replication
+results/2026-11-04/fang/tables/robustness.csv,results/2026-11-04/fang/tables/robustness.csv,numerical research output,robustness
+results/2026-11-04/fang/tables/robustness.tex,results/2026-11-04/fang/tables/robustness.tex,numerical research output,robustness
+results/2026-11-04/figures/04e_spec_curve.png,results/2026-11-04/figures/04e_spec_curve.png,numerical research output,04e spec curve
+results/2026-11-04/figures/04e_stretch_moderation.png,results/2026-11-04/figures/04e_stretch_moderation.png,numerical research output,04e stretch moderation
+results/2026-11-04/figures/04f_georgia_fan.png,results/2026-11-04/figures/04f_georgia_fan.png,numerical research output,04f georgia fan
+results/2026-11-04/figures/04h_bridge.png,results/2026-11-04/figures/04h_bridge.png,numerical research output,04h bridge
+results/2026-11-04/georgia_solar/RECEIPT.md,results/2026-11-04/georgia_solar/RECEIPT.md,numerical research output,"Georgia solar module: RECEIPT, 2026-11-04 Driver: `code/python/04f_georgia_solar.py --date 2026-11-04`. Spec: EXPERIMENTS.md section 11; `prompts/04f_georgia_solar_learning_curve.md`; `prompts/06_finish.md` section 4. Log: `logs/2026-11-04/04f_georgi"
+results/2026-11-04/georgia_solar/base_cost.csv,results/2026-11-04/georgia_solar/base_cost.csv,numerical research output,base cost
+results/2026-11-04/georgia_solar/capacity_paths.csv,results/2026-11-04/georgia_solar/capacity_paths.csv,numerical research output,capacity paths
+results/2026-11-04/georgia_solar/learning_rate_check.csv,results/2026-11-04/georgia_solar/learning_rate_check.csv,numerical research output,learning rate check
+results/2026-11-04/georgia_solar/national_lcoe_lbnl_tab.csv,results/2026-11-04/georgia_solar/national_lcoe_lbnl_tab.csv,numerical research output,national lcoe lbnl tab
+results/2026-11-04/georgia_solar/national_lcoe_series.csv,results/2026-11-04/georgia_solar/national_lcoe_series.csv,numerical research output,national lcoe series
+results/2026-11-04/georgia_solar/projection_long.csv,results/2026-11-04/georgia_solar/projection_long.csv,numerical research output,projection long
+results/2026-11-04/georgia_solar/projection_table.csv,results/2026-11-04/georgia_solar/projection_table.csv,numerical research output,projection table
+results/2026-11-04/h3_placebo/RECEIPT.md,results/2026-11-04/h3_placebo/RECEIPT.md,numerical research output,"H3 spillover placebo: RECEIPT, 2026-11-04 Driver: `code/R/04e2_spillover_placebo.R --date 2026-11-04`. Spec: EXPERIMENTS.md section 0 item 28. Log: `logs/2026-11-04/04e2_spillover_placebo.log`."
+results/2026-11-04/h3_placebo/gate.csv,results/2026-11-04/h3_placebo/gate.csv,numerical research output,gate
+results/2026-11-04/h3_placebo/lead_lag_variation.csv,results/2026-11-04/h3_placebo/lead_lag_variation.csv,numerical research output,lead lag variation
+results/2026-11-04/h3_placebo/placebo_sdm_core.csv,results/2026-11-04/h3_placebo/placebo_sdm_core.csv,numerical research output,placebo sdm core
+results/2026-11-04/h3_placebo/placebo_sdm_impacts.csv,results/2026-11-04/h3_placebo/placebo_sdm_impacts.csv,numerical research output,placebo sdm impacts
+results/2026-11-04/h3_placebo/placebo_slx.csv,results/2026-11-04/h3_placebo/placebo_slx.csv,numerical research output,placebo slx
+results/2026-11-04/paper/PROVENANCE.md,results/2026-11-04/paper/PROVENANCE.md,numerical research output,"Provenance: results pack, 2026-11-04 - Built by `code/python/04g_results_pack.py --date 2026-11-04`. No new estimation."
+results/2026-11-04/paper/TABLE_INDEX.csv,results/2026-11-04/paper/TABLE_INDEX.csv,numerical research output,TABLE INDEX
+results/2026-11-04/paper/figures/CAPTIONS.md,results/2026-11-04/paper/figures/CAPTIONS.md,numerical research output,"Figures with captions **`fig_map_renew_share_2025.png`.** Renewable share of generation by state, 2025. Utility-scale only (EIA)."
+results/2026-11-04/paper/figures/fig_fang_bridge.png,results/2026-11-04/paper/figures/fig_fang_bridge.png,numerical research output,fig fang bridge
+results/2026-11-04/paper/figures/fig_georgia_fan.png,results/2026-11-04/paper/figures/fig_georgia_fan.png,numerical research output,fig georgia fan
+results/2026-11-04/paper/figures/fig_georgia_trends.png,results/2026-11-04/paper/figures/fig_georgia_trends.png,numerical research output,fig georgia trends
+results/2026-11-04/paper/figures/fig_h1_coefficients.png,results/2026-11-04/paper/figures/fig_h1_coefficients.png,numerical research output,fig h1 coefficients
+results/2026-11-04/paper/figures/fig_map_ai_2025.png,results/2026-11-04/paper/figures/fig_map_ai_2025.png,numerical research output,fig map ai 2025
+results/2026-11-04/paper/figures/fig_map_renew_share_2025.png,results/2026-11-04/paper/figures/fig_map_renew_share_2025.png,numerical research output,fig map renew share 2025
+results/2026-11-04/paper/figures/fig_moderation.png,results/2026-11-04/paper/figures/fig_moderation.png,numerical research output,fig moderation
+results/2026-11-04/paper/figures/fig_spec_curve.png,results/2026-11-04/paper/figures/fig_spec_curve.png,numerical research output,fig spec curve
+results/2026-11-04/paper/figures/fig_spillover_placebo.png,results/2026-11-04/paper/figures/fig_spillover_placebo.png,numerical research output,fig spillover placebo
+results/2026-11-04/paper/findings.md,results/2026-11-04/paper/findings.md,numerical research output,Findings All results are associations. Generated by `code/python/04g_results_pack.py`; every number is logged in `number_check.csv`.
+results/2026-11-04/paper/number_check.csv,results/2026-11-04/paper/number_check.csv,numerical research output,number check
+results/2026-11-04/paper/number_check_report.csv,results/2026-11-04/paper/number_check_report.csv,numerical research output,number check report
+results/2026-11-04/paper/number_check_summary.csv,results/2026-11-04/paper/number_check_summary.csv,numerical research output,number check summary
+results/2026-11-04/paper/rule_out.csv,results/2026-11-04/paper/rule_out.csv,numerical research output,rule out
+results/2026-11-04/paper/tables/lind_mehlum_summary.csv,results/2026-11-04/paper/tables/lind_mehlum_summary.csv,numerical research output,lind mehlum summary
+results/2026-11-04/paper/tables/mediation_summary.csv,results/2026-11-04/paper/tables/mediation_summary.csv,numerical research output,mediation summary
+results/2026-11-04/paper/tables/table10_fang_by_type.csv,results/2026-11-04/paper/tables/table10_fang_by_type.csv,numerical research output,table10 fang by type
+results/2026-11-04/paper/tables/table10_fang_by_type.tex,results/2026-11-04/paper/tables/table10_fang_by_type.tex,numerical research output,table10 fang by type
+results/2026-11-04/paper/tables/table11_fang_heterogeneity.csv,results/2026-11-04/paper/tables/table11_fang_heterogeneity.csv,numerical research output,table11 fang heterogeneity
+results/2026-11-04/paper/tables/table11_fang_heterogeneity.tex,results/2026-11-04/paper/tables/table11_fang_heterogeneity.tex,numerical research output,table11 fang heterogeneity
+results/2026-11-04/paper/tables/table12_fang_regions.csv,results/2026-11-04/paper/tables/table12_fang_regions.csv,numerical research output,table12 fang regions
+results/2026-11-04/paper/tables/table12_fang_regions.tex,results/2026-11-04/paper/tables/table12_fang_regions.tex,numerical research output,table12 fang regions
+results/2026-11-04/paper/tables/table13_fang_placebo.csv,results/2026-11-04/paper/tables/table13_fang_placebo.csv,numerical research output,table13 fang placebo
+results/2026-11-04/paper/tables/table13_fang_placebo.tex,results/2026-11-04/paper/tables/table13_fang_placebo.tex,numerical research output,table13 fang placebo
+results/2026-11-04/paper/tables/table14_fang_robustness.csv,results/2026-11-04/paper/tables/table14_fang_robustness.csv,numerical research output,table14 fang robustness
+results/2026-11-04/paper/tables/table14_fang_robustness.tex,results/2026-11-04/paper/tables/table14_fang_robustness.tex,numerical research output,table14 fang robustness
+results/2026-11-04/paper/tables/table15_iv_first_stage.csv,results/2026-11-04/paper/tables/table15_iv_first_stage.csv,numerical research output,table15 iv first stage
+results/2026-11-04/paper/tables/table15_iv_first_stage.tex,results/2026-11-04/paper/tables/table15_iv_first_stage.tex,numerical research output,table15 iv first stage
+results/2026-11-04/paper/tables/table16_iv.csv,results/2026-11-04/paper/tables/table16_iv.csv,numerical research output,table16 iv
+results/2026-11-04/paper/tables/table16_iv.tex,results/2026-11-04/paper/tables/table16_iv.tex,numerical research output,table16 iv
+results/2026-11-04/paper/tables/table17_moderation.csv,results/2026-11-04/paper/tables/table17_moderation.csv,numerical research output,table17 moderation
+results/2026-11-04/paper/tables/table17_moderation.tex,results/2026-11-04/paper/tables/table17_moderation.tex,numerical research output,table17 moderation
+results/2026-11-04/paper/tables/table18_georgia.csv,results/2026-11-04/paper/tables/table18_georgia.csv,numerical research output,table18 georgia
+results/2026-11-04/paper/tables/table18_georgia.tex,results/2026-11-04/paper/tables/table18_georgia.tex,numerical research output,table18 georgia
+results/2026-11-04/paper/tables/table19_rule_out.csv,results/2026-11-04/paper/tables/table19_rule_out.csv,numerical research output,table19 rule out
+results/2026-11-04/paper/tables/table19_rule_out.tex,results/2026-11-04/paper/tables/table19_rule_out.tex,numerical research output,table19 rule out
+results/2026-11-04/paper/tables/table1_descriptives.csv,results/2026-11-04/paper/tables/table1_descriptives.csv,numerical research output,table1 descriptives
+results/2026-11-04/paper/tables/table1_descriptives.tex,results/2026-11-04/paper/tables/table1_descriptives.tex,numerical research output,table1 descriptives
+results/2026-11-04/paper/tables/table20_weather_check.csv,results/2026-11-04/paper/tables/table20_weather_check.csv,numerical research output,table20 weather check
+results/2026-11-04/paper/tables/table20_weather_check.tex,results/2026-11-04/paper/tables/table20_weather_check.tex,numerical research output,table20 weather check
+results/2026-11-04/paper/tables/table21_net_producer.csv,results/2026-11-04/paper/tables/table21_net_producer.csv,numerical research output,table21 net producer
+results/2026-11-04/paper/tables/table21_net_producer.tex,results/2026-11-04/paper/tables/table21_net_producer.tex,numerical research output,table21 net producer
+results/2026-11-04/paper/tables/table2_h1.csv,results/2026-11-04/paper/tables/table2_h1.csv,numerical research output,table2 h1
+results/2026-11-04/paper/tables/table2_h1.tex,results/2026-11-04/paper/tables/table2_h1.tex,numerical research output,table2 h1
+results/2026-11-04/paper/tables/table3a_nonlinearity.csv,results/2026-11-04/paper/tables/table3a_nonlinearity.csv,numerical research output,table3a nonlinearity
+results/2026-11-04/paper/tables/table3a_nonlinearity.tex,results/2026-11-04/paper/tables/table3a_nonlinearity.tex,numerical research output,table3a nonlinearity
+results/2026-11-04/paper/tables/table3b_heterogeneity.csv,results/2026-11-04/paper/tables/table3b_heterogeneity.csv,numerical research output,table3b heterogeneity
+results/2026-11-04/paper/tables/table3b_heterogeneity.tex,results/2026-11-04/paper/tables/table3b_heterogeneity.tex,numerical research output,table3b heterogeneity
+results/2026-11-04/paper/tables/table4_mediation.csv,results/2026-11-04/paper/tables/table4_mediation.csv,numerical research output,table4 mediation
+results/2026-11-04/paper/tables/table4_mediation.tex,results/2026-11-04/paper/tables/table4_mediation.tex,numerical research output,table4 mediation
+results/2026-11-04/paper/tables/table5a_moran.csv,results/2026-11-04/paper/tables/table5a_moran.csv,numerical research output,table5a moran
+results/2026-11-04/paper/tables/table5a_moran.tex,results/2026-11-04/paper/tables/table5a_moran.tex,numerical research output,table5a moran
+results/2026-11-04/paper/tables/table5b_sdm.csv,results/2026-11-04/paper/tables/table5b_sdm.csv,numerical research output,table5b sdm
+results/2026-11-04/paper/tables/table5b_sdm.tex,results/2026-11-04/paper/tables/table5b_sdm.tex,numerical research output,table5b sdm
+results/2026-11-04/paper/tables/table5c_spillover_placebo.csv,results/2026-11-04/paper/tables/table5c_spillover_placebo.csv,numerical research output,table5c spillover placebo
+results/2026-11-04/paper/tables/table5c_spillover_placebo.tex,results/2026-11-04/paper/tables/table5c_spillover_placebo.tex,numerical research output,table5c spillover placebo
+results/2026-11-04/paper/tables/table6_robustness.csv,results/2026-11-04/paper/tables/table6_robustness.csv,numerical research output,table6 robustness
+results/2026-11-04/paper/tables/table6_robustness.tex,results/2026-11-04/paper/tables/table6_robustness.tex,numerical research output,table6 robustness
+results/2026-11-04/paper/tables/table7_fang_replication.csv,results/2026-11-04/paper/tables/table7_fang_replication.csv,numerical research output,table7 fang replication
+results/2026-11-04/paper/tables/table7_fang_replication.tex,results/2026-11-04/paper/tables/table7_fang_replication.tex,numerical research output,table7 fang replication
+results/2026-11-04/paper/tables/table8_fang_bridge.csv,results/2026-11-04/paper/tables/table8_fang_bridge.csv,numerical research output,table8 fang bridge
+results/2026-11-04/paper/tables/table8_fang_bridge.tex,results/2026-11-04/paper/tables/table8_fang_bridge.tex,numerical research output,table8 fang bridge
+results/2026-11-04/paper/tables/table9_fang_moderation.csv,results/2026-11-04/paper/tables/table9_fang_moderation.csv,numerical research output,table9 fang moderation
+results/2026-11-04/paper/tables/table9_fang_moderation.tex,results/2026-11-04/paper/tables/table9_fang_moderation.tex,numerical research output,table9 fang moderation
+results/2026-11-04/paper/validation_counts.csv,results/2026-11-04/paper/validation_counts.csv,numerical research output,validation counts
+results/2026-11-04/robustness/PROVENANCE.md,results/2026-11-04/robustness/PROVENANCE.md,numerical research output,"Provenance: spec curve, 2026-11-04 - Source rows: `results/2026-11-04/robustness/robustness.csv`, from `code/R/04e_robustness.R --date 2026-11-04`"
+results/2026-11-04/robustness/RECEIPT.md,results/2026-11-04/robustness/RECEIPT.md,numerical research output,"Phase 4e robustness: RECEIPT, 2026-11-04 Driver: `code/R/04e_robustness.R --date 2026-11-04`. Spec curve: `code/python/04e_spec_curve.py --date 2026-11-04`. Spec: EXPERIMENTS.md section 9 and section 0 items 21 and 24. Log: `logs/2026-11-04/04e_robus"
+results/2026-11-04/robustness/conley_check.csv,results/2026-11-04/robustness/conley_check.csv,numerical research output,conley check
+results/2026-11-04/robustness/conley_neighbors.csv,results/2026-11-04/robustness/conley_neighbors.csv,numerical research output,conley neighbors
+results/2026-11-04/robustness/conley_vcov_check.csv,results/2026-11-04/robustness/conley_vcov_check.csv,numerical research output,conley vcov check
+results/2026-11-04/robustness/gate.csv,results/2026-11-04/robustness/gate.csv,numerical research output,gate
+results/2026-11-04/robustness/robustness.csv,results/2026-11-04/robustness/robustness.csv,numerical research output,robustness
+results/2026-11-04/robustness/spec_curve.csv,results/2026-11-04/robustness/spec_curve.csv,numerical research output,spec curve
+results/2026-11-04/robustness/spec_curve.tex,results/2026-11-04/robustness/spec_curve.tex,numerical research output,spec curve
+results/2026-11-04/robustness/weather_check.csv,results/2026-11-04/robustness/weather_check.csv,numerical research output,weather check
+results/2026-11-04/stretch/RECEIPT.md,results/2026-11-04/stretch/RECEIPT.md,numerical research output,"Stretch goals: RECEIPT, 2026-11-04 Driver: `code/R/04e3_stretch.R --date 2026-11-04`. Tables and chart: `code/python/04e3_stretch_tables.py --date 2026-11-04`. Spec: EXPERIMENTS.md section 10. Log: `logs/2026-11-04/04e3_stretch.log`. Zhang spec throu"
+results/2026-11-04/stretch/gate.csv,results/2026-11-04/stretch/gate.csv,numerical research output,gate
+results/2026-11-04/stretch/iv_first_stage.csv,results/2026-11-04/stretch/iv_first_stage.csv,numerical research output,iv first stage
+results/2026-11-04/stretch/iv_first_stage.tex,results/2026-11-04/stretch/iv_first_stage.tex,numerical research output,iv first stage
+results/2026-11-04/stretch/iv_table.csv,results/2026-11-04/stretch/iv_table.csv,numerical research output,iv table
+results/2026-11-04/stretch/iv_table.tex,results/2026-11-04/stretch/iv_table.tex,numerical research output,iv table
+results/2026-11-04/stretch/moderation_table.csv,results/2026-11-04/stretch/moderation_table.csv,numerical research output,moderation table
+results/2026-11-04/stretch/moderation_table.tex,results/2026-11-04/stretch/moderation_table.tex,numerical research output,moderation table
+results/2026-11-04/stretch/stretch.csv,results/2026-11-04/stretch/stretch.csv,numerical research output,stretch
+results/2026-11-07/extend/e1_descriptives_vs_fang_implied.csv,results/2026-11-07/extend/e1_descriptives_vs_fang_implied.csv,numerical research output,e1 descriptives vs fang implied
+results/2026-11-07/extend/e1_descriptives_vs_tableA1.csv,results/2026-11-07/extend/e1_descriptives_vs_tableA1.csv,numerical research output,e1 descriptives vs tableA1
+results/2026-11-07/extend/e1_negative_indicator_vs_B1.csv,results/2026-11-07/extend/e1_negative_indicator_vs_B1.csv,numerical research output,e1 negative indicator vs B1
+results/2026-11-07/extend/e3_e4_trend_placebo.csv,results/2026-11-07/extend/e3_e4_trend_placebo.csv,numerical research output,e3 e4 trend placebo
+results/2026-11-07/extend/fang_table1_published.csv,results/2026-11-07/extend/fang_table1_published.csv,numerical research output,fang table1 published
+results/2026-11-07/extend/fang_table1_published_NOTE.txt,results/2026-11-07/extend/fang_table1_published_NOTE.txt,numerical research output,fang table1 published NOTE
+results/2026-11-07/extend/figures/fig_s1_trend_placebo.png,results/2026-11-07/extend/figures/fig_s1_trend_placebo.png,numerical research output,fig s1 trend placebo
+results/2026-11-07/extend/figures/fig_s2_bytype_t.png,results/2026-11-07/extend/figures/fig_s2_bytype_t.png,numerical research output,fig s2 bytype t
+results/2026-11-07/extend/figures/fig_s2_cross_state_georgia.png,results/2026-11-07/extend/figures/fig_s2_cross_state_georgia.png,numerical research output,fig s2 cross state georgia
+results/2026-11-07/extend/figures/fig_s3_impact_t.png,results/2026-11-07/extend/figures/fig_s3_impact_t.png,numerical research output,fig s3 impact t
+results/2026-11-07/extend/figures/fig_s4_year_effects_drivers.png,results/2026-11-07/extend/figures/fig_s4_year_effects_drivers.png,numerical research output,fig s4 year effects drivers
+results/2026-11-07/extend/figures/fig_s5_index_family.png,results/2026-11-07/extend/figures/fig_s5_index_family.png,numerical research output,fig s5 index family
+results/2026-11-07/extend/figures/fig_s5_state_slopes.png,results/2026-11-07/extend/figures/fig_s5_state_slopes.png,numerical research output,fig s5 state slopes
+results/2026-11-07/extend/p2_checks.csv,results/2026-11-07/extend/p2_checks.csv,numerical research output,p2 checks
+results/2026-11-07/extend/p2_relevance.csv,results/2026-11-07/extend/p2_relevance.csv,numerical research output,p2 relevance
+results/2026-11-07/extend/p2b_2sls.csv,results/2026-11-07/extend/p2b_2sls.csv,numerical research output,p2b 2sls
+results/2026-11-07/extend/p2b_distillery_rerun.csv,results/2026-11-07/extend/p2b_distillery_rerun.csv,numerical research output,p2b distillery rerun
+results/2026-11-07/extend/p2b_distillery_suppression.csv,results/2026-11-07/extend/p2b_distillery_suppression.csv,numerical research output,p2b distillery suppression
+results/2026-11-07/extend/p2b_groupings.csv,results/2026-11-07/extend/p2b_groupings.csv,numerical research output,p2b groupings
+results/2026-11-07/extend/p2b_index_family.csv,results/2026-11-07/extend/p2b_index_family.csv,numerical research output,p2b index family
+results/2026-11-07/extend/p2b_land_moderator.csv,results/2026-11-07/extend/p2b_land_moderator.csv,numerical research output,p2b land moderator
+results/2026-11-07/extend/p2b_land_moderator_X5.csv,results/2026-11-07/extend/p2b_land_moderator_X5.csv,numerical research output,p2b land moderator X5
+results/2026-11-07/extend/p2b_permutation_ranks.csv,results/2026-11-07/extend/p2b_permutation_ranks.csv,numerical research output,p2b permutation ranks
+results/2026-11-07/extend/p2b_relevance_index.csv,results/2026-11-07/extend/p2b_relevance_index.csv,numerical research output,p2b relevance index
+results/2026-11-07/extend/p2b_state_slopes_ai518210_all50.csv,results/2026-11-07/extend/p2b_state_slopes_ai518210_all50.csv,numerical research output,p2b state slopes ai518210 all50
+results/2026-11-07/extend/p2b_state_slopes_ai518210_noCACODE.csv,results/2026-11-07/extend/p2b_state_slopes_ai518210_noCACODE.csv,numerical research output,p2b state slopes ai518210 noCACODE
+results/2026-11-07/extend/p2b_state_slopes_aipostp1000_all50.csv,results/2026-11-07/extend/p2b_state_slopes_aipostp1000_all50.csv,numerical research output,p2b state slopes aipostp1000 all50
+results/2026-11-07/extend/p2b_state_slopes_aipostp1000_noCACODE.csv,results/2026-11-07/extend/p2b_state_slopes_aipostp1000_noCACODE.csv,numerical research output,p2b state slopes aipostp1000 noCACODE
+results/2026-11-07/extend/p2b_state_slopes_indexA_all50.csv,results/2026-11-07/extend/p2b_state_slopes_indexA_all50.csv,numerical research output,p2b state slopes indexA all50
+results/2026-11-07/extend/p2b_state_slopes_indexA_noCACODE.csv,results/2026-11-07/extend/p2b_state_slopes_indexA_noCACODE.csv,numerical research output,p2b state slopes indexA noCACODE
+results/2026-11-07/extend/s2_bytype_family.csv,results/2026-11-07/extend/s2_bytype_family.csv,numerical research output,s2 bytype family
+results/2026-11-07/extend/s2_bytype_results.csv,results/2026-11-07/extend/s2_bytype_results.csv,numerical research output,s2 bytype results
+results/2026-11-07/extend/s2_cross_state_changes.csv,results/2026-11-07/extend/s2_cross_state_changes.csv,numerical research output,s2 cross state changes
+results/2026-11-07/extend/s2_georgia_ai_profile.csv,results/2026-11-07/extend/s2_georgia_ai_profile.csv,numerical research output,s2 georgia ai profile
+results/2026-11-07/extend/s2_georgia_implied.csv,results/2026-11-07/extend/s2_georgia_implied.csv,numerical research output,s2 georgia implied
+results/2026-11-07/extend/s2_georgia_mix.csv,results/2026-11-07/extend/s2_georgia_mix.csv,numerical research output,s2 georgia mix
+results/2026-11-07/extend/s3_impact_family.csv,results/2026-11-07/extend/s3_impact_family.csv,numerical research output,s3 impact family
+results/2026-11-07/extend/s3_impact_restructured.csv,results/2026-11-07/extend/s3_impact_restructured.csv,numerical research output,s3 impact restructured
+results/2026-11-07/extend/s3_impact_results.csv,results/2026-11-07/extend/s3_impact_results.csv,numerical research output,s3 impact results
+results/2026-11-07/extend/s4_drivers_models.csv,results/2026-11-07/extend/s4_drivers_models.csv,numerical research output,s4 drivers models
+results/2026-11-07/extend/s4_drivers_models_interim.csv,results/2026-11-07/extend/s4_drivers_models_interim.csv,numerical research output,s4 drivers models interim
+results/2026-11-07/extend/s4_path_fit.csv,results/2026-11-07/extend/s4_path_fit.csv,numerical research output,s4 path fit
+results/2026-11-07/extend/s4_path_fit_interim.csv,results/2026-11-07/extend/s4_path_fit_interim.csv,numerical research output,s4 path fit interim
+results/2026-11-07/extend/s4_path_ln_gen_solar.csv,results/2026-11-07/extend/s4_path_ln_gen_solar.csv,numerical research output,s4 path ln gen solar
+results/2026-11-07/extend/s4_path_ln_gen_solar_interim.csv,results/2026-11-07/extend/s4_path_ln_gen_solar_interim.csv,numerical research output,s4 path ln gen solar interim
+results/2026-11-07/extend/s4_path_ln_gen_wind.csv,results/2026-11-07/extend/s4_path_ln_gen_wind.csv,numerical research output,s4 path ln gen wind
+results/2026-11-07/extend/s4_path_ln_gen_wind_interim.csv,results/2026-11-07/extend/s4_path_ln_gen_wind_interim.csv,numerical research output,s4 path ln gen wind interim
+results/2026-11-07/extend/s4_path_renew_share.csv,results/2026-11-07/extend/s4_path_renew_share.csv,numerical research output,s4 path renew share
+results/2026-11-07/extend/s4_path_renew_share_interim.csv,results/2026-11-07/extend/s4_path_renew_share_interim.csv,numerical research output,s4 path renew share interim
+results/2026-11-07/extend/s4_year_effects.csv,results/2026-11-07/extend/s4_year_effects.csv,numerical research output,s4 year effects
+results/2026-11-07/extend/tables/addon_groupings.csv,results/2026-11-07/extend/tables/addon_groupings.csv,numerical research output,addon groupings
+results/2026-11-07/extend/tables/addon_land_moderator.csv,results/2026-11-07/extend/tables/addon_land_moderator.csv,numerical research output,addon land moderator
+results/2026-11-07/extend/tables/addon_land_moderator_X5.csv,results/2026-11-07/extend/tables/addon_land_moderator_X5.csv,numerical research output,addon land moderator X5
+results/2026-11-07/extend/tables/p2_biomass_rows.csv,results/2026-11-07/extend/tables/p2_biomass_rows.csv,numerical research output,p2 biomass rows
+results/2026-11-07/extend/tables/p2_distillery_rerun.csv,results/2026-11-07/extend/tables/p2_distillery_rerun.csv,numerical research output,p2 distillery rerun
+results/2026-11-07/extend/tables/p2_distillery_suppression.csv,results/2026-11-07/extend/tables/p2_distillery_suppression.csv,numerical research output,p2 distillery suppression
+results/2026-11-07/extend/tables/p2_gap_decomposition.csv,results/2026-11-07/extend/tables/p2_gap_decomposition.csv,numerical research output,p2 gap decomposition
+results/2026-11-07/extend/tables/p2_relevance.csv,results/2026-11-07/extend/tables/p2_relevance.csv,numerical research output,p2 relevance
+results/2026-11-07/extend/tables/p2_state_trends_side_by_side.csv,results/2026-11-07/extend/tables/p2_state_trends_side_by_side.csv,numerical research output,p2 state trends side by side
+results/2026-11-07/extend/tables/s1_descriptives_comparison.csv,results/2026-11-07/extend/tables/s1_descriptives_comparison.csv,numerical research output,s1 descriptives comparison
+results/2026-11-07/extend/tables/s1_descriptives_vs_tableA1.csv,results/2026-11-07/extend/tables/s1_descriptives_vs_tableA1.csv,numerical research output,s1 descriptives vs tableA1
+results/2026-11-07/extend/tables/s1_june2023_trend_placebo_final.csv,results/2026-11-07/extend/tables/s1_june2023_trend_placebo_final.csv,numerical research output,s1 june2023 trend placebo final
+results/2026-11-07/extend/tables/s1_negative_vs_B1.csv,results/2026-11-07/extend/tables/s1_negative_vs_B1.csv,numerical research output,s1 negative vs B1
+results/2026-11-07/extend/tables/s1_table2_four_versions.csv,results/2026-11-07/extend/tables/s1_table2_four_versions.csv,numerical research output,s1 table2 four versions
+results/2026-11-07/extend/tables/s1_trend_placebo.csv,results/2026-11-07/extend/tables/s1_trend_placebo.csv,numerical research output,s1 trend placebo
+results/2026-11-07/extend/tables/s1_verdict.md,results/2026-11-07/extend/tables/s1_verdict.md,numerical research output,"**Verdict.** With Fang's Table A1 (supplementary material), our data match Fang's for ln AI postings, EP, POP and EDU to within 0.01 SD, including min and max, and the same N (204). GDP is 0.090 higher, consistent with chained 2017 vs 2012 dollars. T"
+results/2026-11-07/extend/tables/s2_bytype_table.csv,results/2026-11-07/extend/tables/s2_bytype_table.csv,numerical research output,s2 bytype table
+results/2026-11-07/extend/tables/s2_georgia_ai_profile.csv,results/2026-11-07/extend/tables/s2_georgia_ai_profile.csv,numerical research output,s2 georgia ai profile
+results/2026-11-07/extend/tables/s2_georgia_implied_vs_actual.csv,results/2026-11-07/extend/tables/s2_georgia_implied_vs_actual.csv,numerical research output,s2 georgia implied vs actual
+results/2026-11-07/extend/tables/s2_georgia_irp_summary.md,results/2026-11-07/extend/tables/s2_georgia_irp_summary.md,numerical research output,"Georgia Power's plans and large-load growth (prompt 09, section 2.4d) Sources are only the Georgia PSC documents already in the project (`data/raw/georgia/`); nothing was downloaded. **Page convention: the printed page number, with the PDF page in br"
+results/2026-11-07/extend/tables/s2_georgia_mix.csv,results/2026-11-07/extend/tables/s2_georgia_mix.csv,numerical research output,s2 georgia mix
+results/2026-11-07/extend/tables/s3_bounds_per_within_sd.csv,results/2026-11-07/extend/tables/s3_bounds_per_within_sd.csv,numerical research output,s3 bounds per within sd
+results/2026-11-07/extend/tables/s3_impact_restructured.csv,results/2026-11-07/extend/tables/s3_impact_restructured.csv,numerical research output,s3 impact restructured
+results/2026-11-07/extend/tables/s3_impact_table.csv,results/2026-11-07/extend/tables/s3_impact_table.csv,numerical research output,s3 impact table
+results/2026-11-07/extend/tables/s3_restructured_classification.csv,results/2026-11-07/extend/tables/s3_restructured_classification.csv,numerical research output,s3 restructured classification
+results/2026-11-07/extend/tables/s4_ai_three_models.csv,results/2026-11-07/extend/tables/s4_ai_three_models.csv,numerical research output,s4 ai three models
+results/2026-11-07/extend/tables/s4_drivers_models.csv,results/2026-11-07/extend/tables/s4_drivers_models.csv,numerical research output,s4 drivers models
+results/2026-11-07/extend/tables/s4_national_drivers.csv,results/2026-11-07/extend/tables/s4_national_drivers.csv,numerical research output,s4 national drivers
+results/2026-11-07/extend/tables/s4_path_fit.csv,results/2026-11-07/extend/tables/s4_path_fit.csv,numerical research output,s4 path fit
+results/2026-11-07/extend/tables/s4_state_resource.csv,results/2026-11-07/extend/tables/s4_state_resource.csv,numerical research output,s4 state resource
+results/2026-11-07/extend/tables/s4_writeup.md,results/2026-11-07/extend/tables/s4_writeup.md,numerical research output,"**AI isn't the national trend.** With data-center jobs, the renewable-share coefficient barely moves across the three models: -0.012 with state FE only (p = 0.046), -0.011 with measured drivers (p = 0.073) and -0.010 with two-way FE (p = 0.100). Leav"
+results/2026-11-07/extend/tables/s4_year_effects.csv,results/2026-11-07/extend/tables/s4_year_effects.csv,numerical research output,s4 year effects
+results/2026-11-07/extend/tables/s5_2sls.csv,results/2026-11-07/extend/tables/s5_2sls.csv,numerical research output,s5 2sls
+results/2026-11-07/extend/tables/s5_component_correlations.csv,results/2026-11-07/extend/tables/s5_component_correlations.csv,numerical research output,s5 component correlations
+results/2026-11-07/extend/tables/s5_coverage.csv,results/2026-11-07/extend/tables/s5_coverage.csv,numerical research output,s5 coverage
+results/2026-11-07/extend/tables/s5_crossstate_checks.csv,results/2026-11-07/extend/tables/s5_crossstate_checks.csv,numerical research output,s5 crossstate checks
+results/2026-11-07/extend/tables/s5_diagnostics.csv,results/2026-11-07/extend/tables/s5_diagnostics.csv,numerical research output,s5 diagnostics
+results/2026-11-07/extend/tables/s5_index_family.csv,results/2026-11-07/extend/tables/s5_index_family.csv,numerical research output,s5 index family
+results/2026-11-07/extend/tables/s5_loadings.csv,results/2026-11-07/extend/tables/s5_loadings.csv,numerical research output,s5 loadings
+results/2026-11-07/extend/tables/s5_oews_mapping.csv,results/2026-11-07/extend/tables/s5_oews_mapping.csv,numerical research output,s5 oews mapping
+results/2026-11-07/extend/tables/s5_relevance_first.csv,results/2026-11-07/extend/tables/s5_relevance_first.csv,numerical research output,s5 relevance first
+results/2026-11-07/extend/tables/s5_state_slope_ranks.csv,results/2026-11-07/extend/tables/s5_state_slope_ranks.csv,numerical research output,s5 state slope ranks
+results/2026-11-07/fang/fang8_results.csv,results/2026-11-07/fang/fang8_results.csv,numerical research output,fang8 results
+results/2026-11-07/fang/figures/fig_fang8_event_study.png,results/2026-11-07/fang/figures/fig_fang8_event_study.png,numerical research output,fig fang8 event study
+results/2026-11-07/fang/figures/fig_fang8_table2_by_basis.png,results/2026-11-07/fang/figures/fig_fang8_table2_by_basis.png,numerical research output,fig fang8 table2 by basis
+results/2026-11-07/fang/gate_08.csv,results/2026-11-07/fang/gate_08.csv,numerical research output,gate 08
+results/2026-11-07/fang/split_groups_08.csv,results/2026-11-07/fang/split_groups_08.csv,numerical research output,split groups 08
+results/2026-11-07/fang/tables/fang8_event_study.csv,results/2026-11-07/fang/tables/fang8_event_study.csv,numerical research output,fang8 event study
+results/2026-11-07/fang/tables/fang8_final_by_basis.csv,results/2026-11-07/fang/tables/fang8_final_by_basis.csv,numerical research output,fang8 final by basis
+results/2026-11-07/fang/tables/fang8_negative_indicator.csv,results/2026-11-07/fang/tables/fang8_negative_indicator.csv,numerical research output,fang8 negative indicator
+results/2026-11-07/fang/tables/fang8_splits_table.csv,results/2026-11-07/fang/tables/fang8_splits_table.csv,numerical research output,fang8 splits table
+results/2026-11-07/fang/tables/fang8_table2_by_basis.csv,results/2026-11-07/fang/tables/fang8_table2_by_basis.csv,numerical research output,fang8 table2 by basis
+results/2026-11-07/paper/PROVENANCE.md,results/2026-11-07/paper/PROVENANCE.md,numerical research output,"Provenance: results pack, 2026-11-07 - Built by `code/python/04g_results_pack.py --date 2026-11-07`. No new estimation."
+results/2026-11-07/paper/TABLE_INDEX.csv,results/2026-11-07/paper/TABLE_INDEX.csv,numerical research output,TABLE INDEX
+results/2026-11-07/paper/figures/CAPTIONS.md,results/2026-11-07/paper/figures/CAPTIONS.md,numerical research output,"Figures with captions **`fig_map_renew_share_2025.png`.** Renewable share of generation by state, 2025. Utility-scale only (EIA)."
+results/2026-11-07/paper/figures/fig_ext_drivers.png,results/2026-11-07/paper/figures/fig_ext_drivers.png,numerical research output,fig ext drivers
+results/2026-11-07/paper/figures/fig_ext_georgia_cross_state.png,results/2026-11-07/paper/figures/fig_ext_georgia_cross_state.png,numerical research output,fig ext georgia cross state
+results/2026-11-07/paper/figures/fig_ext_state_slopes.png,results/2026-11-07/paper/figures/fig_ext_state_slopes.png,numerical research output,fig ext state slopes
+results/2026-11-07/paper/figures/fig_ext_trend_placebo.png,results/2026-11-07/paper/figures/fig_ext_trend_placebo.png,numerical research output,fig ext trend placebo
+results/2026-11-07/paper/figures/fig_fang_bridge.png,results/2026-11-07/paper/figures/fig_fang_bridge.png,numerical research output,fig fang bridge
+results/2026-11-07/paper/figures/fig_fang_event_study.png,results/2026-11-07/paper/figures/fig_fang_event_study.png,numerical research output,fig fang event study
+results/2026-11-07/paper/figures/fig_fang_table2_by_basis.png,results/2026-11-07/paper/figures/fig_fang_table2_by_basis.png,numerical research output,fig fang table2 by basis
+results/2026-11-07/paper/figures/fig_georgia_fan.png,results/2026-11-07/paper/figures/fig_georgia_fan.png,numerical research output,fig georgia fan
+results/2026-11-07/paper/figures/fig_georgia_trends.png,results/2026-11-07/paper/figures/fig_georgia_trends.png,numerical research output,fig georgia trends
+results/2026-11-07/paper/figures/fig_h1_coefficients.png,results/2026-11-07/paper/figures/fig_h1_coefficients.png,numerical research output,fig h1 coefficients
+results/2026-11-07/paper/figures/fig_map_ai_2025.png,results/2026-11-07/paper/figures/fig_map_ai_2025.png,numerical research output,fig map ai 2025
+results/2026-11-07/paper/figures/fig_map_renew_share_2025.png,results/2026-11-07/paper/figures/fig_map_renew_share_2025.png,numerical research output,fig map renew share 2025
+results/2026-11-07/paper/figures/fig_moderation.png,results/2026-11-07/paper/figures/fig_moderation.png,numerical research output,fig moderation
+results/2026-11-07/paper/figures/fig_spec_curve.png,results/2026-11-07/paper/figures/fig_spec_curve.png,numerical research output,fig spec curve
+results/2026-11-07/paper/figures/fig_spillover_placebo.png,results/2026-11-07/paper/figures/fig_spillover_placebo.png,numerical research output,fig spillover placebo
+results/2026-11-07/paper/findings.md,results/2026-11-07/paper/findings.md,numerical research output,Findings All results are associations. Generated by `code/python/04g_results_pack.py`; every number is logged in `number_check.csv`.
+results/2026-11-07/paper/number_check.csv,results/2026-11-07/paper/number_check.csv,numerical research output,number check
+results/2026-11-07/paper/number_check_report.csv,results/2026-11-07/paper/number_check_report.csv,numerical research output,number check report
+results/2026-11-07/paper/number_check_summary.csv,results/2026-11-07/paper/number_check_summary.csv,numerical research output,number check summary
+results/2026-11-07/paper/rule_out.csv,results/2026-11-07/paper/rule_out.csv,numerical research output,rule out
+results/2026-11-07/paper/tables/ext_summary.csv,results/2026-11-07/paper/tables/ext_summary.csv,numerical research output,ext summary
+results/2026-11-07/paper/tables/lind_mehlum_summary.csv,results/2026-11-07/paper/tables/lind_mehlum_summary.csv,numerical research output,lind mehlum summary
+results/2026-11-07/paper/tables/mediation_summary.csv,results/2026-11-07/paper/tables/mediation_summary.csv,numerical research output,mediation summary
+results/2026-11-07/paper/tables/table10_fang_by_type.csv,results/2026-11-07/paper/tables/table10_fang_by_type.csv,numerical research output,table10 fang by type
+results/2026-11-07/paper/tables/table10_fang_by_type.tex,results/2026-11-07/paper/tables/table10_fang_by_type.tex,numerical research output,table10 fang by type
+results/2026-11-07/paper/tables/table11_fang_heterogeneity.csv,results/2026-11-07/paper/tables/table11_fang_heterogeneity.csv,numerical research output,table11 fang heterogeneity
+results/2026-11-07/paper/tables/table11_fang_heterogeneity.tex,results/2026-11-07/paper/tables/table11_fang_heterogeneity.tex,numerical research output,table11 fang heterogeneity
+results/2026-11-07/paper/tables/table12_fang_regions.csv,results/2026-11-07/paper/tables/table12_fang_regions.csv,numerical research output,table12 fang regions
+results/2026-11-07/paper/tables/table12_fang_regions.tex,results/2026-11-07/paper/tables/table12_fang_regions.tex,numerical research output,table12 fang regions
+results/2026-11-07/paper/tables/table13_fang_placebo.csv,results/2026-11-07/paper/tables/table13_fang_placebo.csv,numerical research output,table13 fang placebo
+results/2026-11-07/paper/tables/table13_fang_placebo.tex,results/2026-11-07/paper/tables/table13_fang_placebo.tex,numerical research output,table13 fang placebo
+results/2026-11-07/paper/tables/table14_fang_robustness.csv,results/2026-11-07/paper/tables/table14_fang_robustness.csv,numerical research output,table14 fang robustness
+results/2026-11-07/paper/tables/table14_fang_robustness.tex,results/2026-11-07/paper/tables/table14_fang_robustness.tex,numerical research output,table14 fang robustness
+results/2026-11-07/paper/tables/table15_iv_first_stage.csv,results/2026-11-07/paper/tables/table15_iv_first_stage.csv,numerical research output,table15 iv first stage
+results/2026-11-07/paper/tables/table15_iv_first_stage.tex,results/2026-11-07/paper/tables/table15_iv_first_stage.tex,numerical research output,table15 iv first stage
+results/2026-11-07/paper/tables/table16_iv.csv,results/2026-11-07/paper/tables/table16_iv.csv,numerical research output,table16 iv
+results/2026-11-07/paper/tables/table16_iv.tex,results/2026-11-07/paper/tables/table16_iv.tex,numerical research output,table16 iv
+results/2026-11-07/paper/tables/table17_moderation.csv,results/2026-11-07/paper/tables/table17_moderation.csv,numerical research output,table17 moderation
+results/2026-11-07/paper/tables/table17_moderation.tex,results/2026-11-07/paper/tables/table17_moderation.tex,numerical research output,table17 moderation
+results/2026-11-07/paper/tables/table18_georgia.csv,results/2026-11-07/paper/tables/table18_georgia.csv,numerical research output,table18 georgia
+results/2026-11-07/paper/tables/table18_georgia.tex,results/2026-11-07/paper/tables/table18_georgia.tex,numerical research output,table18 georgia
+results/2026-11-07/paper/tables/table19_rule_out.csv,results/2026-11-07/paper/tables/table19_rule_out.csv,numerical research output,table19 rule out
+results/2026-11-07/paper/tables/table19_rule_out.tex,results/2026-11-07/paper/tables/table19_rule_out.tex,numerical research output,table19 rule out
+results/2026-11-07/paper/tables/table1_descriptives.csv,results/2026-11-07/paper/tables/table1_descriptives.csv,numerical research output,table1 descriptives
+results/2026-11-07/paper/tables/table1_descriptives.tex,results/2026-11-07/paper/tables/table1_descriptives.tex,numerical research output,table1 descriptives
+results/2026-11-07/paper/tables/table20_weather_check.csv,results/2026-11-07/paper/tables/table20_weather_check.csv,numerical research output,table20 weather check
+results/2026-11-07/paper/tables/table20_weather_check.tex,results/2026-11-07/paper/tables/table20_weather_check.tex,numerical research output,table20 weather check
+results/2026-11-07/paper/tables/table21_net_producer.csv,results/2026-11-07/paper/tables/table21_net_producer.csv,numerical research output,table21 net producer
+results/2026-11-07/paper/tables/table21_net_producer.tex,results/2026-11-07/paper/tables/table21_net_producer.tex,numerical research output,table21 net producer
+results/2026-11-07/paper/tables/table22_fang_table2_by_basis.csv,results/2026-11-07/paper/tables/table22_fang_table2_by_basis.csv,numerical research output,table22 fang table2 by basis
+results/2026-11-07/paper/tables/table22_fang_table2_by_basis.tex,results/2026-11-07/paper/tables/table22_fang_table2_by_basis.tex,numerical research output,table22 fang table2 by basis
+results/2026-11-07/paper/tables/table23_gap_decomposition.csv,results/2026-11-07/paper/tables/table23_gap_decomposition.csv,numerical research output,table23 gap decomposition
+results/2026-11-07/paper/tables/table23_gap_decomposition.tex,results/2026-11-07/paper/tables/table23_gap_decomposition.tex,numerical research output,table23 gap decomposition
+results/2026-11-07/paper/tables/table24_fang_splits.csv,results/2026-11-07/paper/tables/table24_fang_splits.csv,numerical research output,table24 fang splits
+results/2026-11-07/paper/tables/table24_fang_splits.tex,results/2026-11-07/paper/tables/table24_fang_splits.tex,numerical research output,table24 fang splits
+results/2026-11-07/paper/tables/table25_fang_negative_indicator.csv,results/2026-11-07/paper/tables/table25_fang_negative_indicator.csv,numerical research output,table25 fang negative indicator
+results/2026-11-07/paper/tables/table25_fang_negative_indicator.tex,results/2026-11-07/paper/tables/table25_fang_negative_indicator.tex,numerical research output,table25 fang negative indicator
+results/2026-11-07/paper/tables/table26_fang_event_study.csv,results/2026-11-07/paper/tables/table26_fang_event_study.csv,numerical research output,table26 fang event study
+results/2026-11-07/paper/tables/table26_fang_event_study.tex,results/2026-11-07/paper/tables/table26_fang_event_study.tex,numerical research output,table26 fang event study
+results/2026-11-07/paper/tables/table27_ext_descriptives.csv,results/2026-11-07/paper/tables/table27_ext_descriptives.csv,numerical research output,table27 ext descriptives
+results/2026-11-07/paper/tables/table27_ext_descriptives.tex,results/2026-11-07/paper/tables/table27_ext_descriptives.tex,numerical research output,table27 ext descriptives
+results/2026-11-07/paper/tables/table27b_ext_negative_vs_B1.csv,results/2026-11-07/paper/tables/table27b_ext_negative_vs_B1.csv,numerical research output,table27b ext negative vs B1
+results/2026-11-07/paper/tables/table27b_ext_negative_vs_B1.tex,results/2026-11-07/paper/tables/table27b_ext_negative_vs_B1.tex,numerical research output,table27b ext negative vs B1
+results/2026-11-07/paper/tables/table28_ext_trend_placebo_june2023.csv,results/2026-11-07/paper/tables/table28_ext_trend_placebo_june2023.csv,numerical research output,table28 ext trend placebo june2023
+results/2026-11-07/paper/tables/table28_ext_trend_placebo_june2023.tex,results/2026-11-07/paper/tables/table28_ext_trend_placebo_june2023.tex,numerical research output,table28 ext trend placebo june2023
+results/2026-11-07/paper/tables/table29_ext_state_trends.csv,results/2026-11-07/paper/tables/table29_ext_state_trends.csv,numerical research output,table29 ext state trends
+results/2026-11-07/paper/tables/table29_ext_state_trends.tex,results/2026-11-07/paper/tables/table29_ext_state_trends.tex,numerical research output,table29 ext state trends
+results/2026-11-07/paper/tables/table2_h1.csv,results/2026-11-07/paper/tables/table2_h1.csv,numerical research output,table2 h1
+results/2026-11-07/paper/tables/table2_h1.tex,results/2026-11-07/paper/tables/table2_h1.tex,numerical research output,table2 h1
+results/2026-11-07/paper/tables/table30_ext_bytype.csv,results/2026-11-07/paper/tables/table30_ext_bytype.csv,numerical research output,table30 ext bytype
+results/2026-11-07/paper/tables/table30_ext_bytype.tex,results/2026-11-07/paper/tables/table30_ext_bytype.tex,numerical research output,table30 ext bytype
+results/2026-11-07/paper/tables/table31_ext_impact.csv,results/2026-11-07/paper/tables/table31_ext_impact.csv,numerical research output,table31 ext impact
+results/2026-11-07/paper/tables/table31_ext_impact.tex,results/2026-11-07/paper/tables/table31_ext_impact.tex,numerical research output,table31 ext impact
+results/2026-11-07/paper/tables/table32_ext_bounds_per_sd.csv,results/2026-11-07/paper/tables/table32_ext_bounds_per_sd.csv,numerical research output,table32 ext bounds per sd
+results/2026-11-07/paper/tables/table32_ext_bounds_per_sd.tex,results/2026-11-07/paper/tables/table32_ext_bounds_per_sd.tex,numerical research output,table32 ext bounds per sd
+results/2026-11-07/paper/tables/table33_ext_drivers_ai.csv,results/2026-11-07/paper/tables/table33_ext_drivers_ai.csv,numerical research output,table33 ext drivers ai
+results/2026-11-07/paper/tables/table33_ext_drivers_ai.tex,results/2026-11-07/paper/tables/table33_ext_drivers_ai.tex,numerical research output,table33 ext drivers ai
+results/2026-11-07/paper/tables/table34_ext_national_drivers.csv,results/2026-11-07/paper/tables/table34_ext_national_drivers.csv,numerical research output,table34 ext national drivers
+results/2026-11-07/paper/tables/table34_ext_national_drivers.tex,results/2026-11-07/paper/tables/table34_ext_national_drivers.tex,numerical research output,table34 ext national drivers
+results/2026-11-07/paper/tables/table35_ext_relevance.csv,results/2026-11-07/paper/tables/table35_ext_relevance.csv,numerical research output,table35 ext relevance
+results/2026-11-07/paper/tables/table35_ext_relevance.tex,results/2026-11-07/paper/tables/table35_ext_relevance.tex,numerical research output,table35 ext relevance
+results/2026-11-07/paper/tables/table36_ext_slope_ranks.csv,results/2026-11-07/paper/tables/table36_ext_slope_ranks.csv,numerical research output,table36 ext slope ranks
+results/2026-11-07/paper/tables/table36_ext_slope_ranks.tex,results/2026-11-07/paper/tables/table36_ext_slope_ranks.tex,numerical research output,table36 ext slope ranks
+results/2026-11-07/paper/tables/table37_ext_index_diagnostics.csv,results/2026-11-07/paper/tables/table37_ext_index_diagnostics.csv,numerical research output,table37 ext index diagnostics
+results/2026-11-07/paper/tables/table37_ext_index_diagnostics.tex,results/2026-11-07/paper/tables/table37_ext_index_diagnostics.tex,numerical research output,table37 ext index diagnostics
+results/2026-11-07/paper/tables/table38_ext_2sls.csv,results/2026-11-07/paper/tables/table38_ext_2sls.csv,numerical research output,table38 ext 2sls
+results/2026-11-07/paper/tables/table38_ext_2sls.tex,results/2026-11-07/paper/tables/table38_ext_2sls.tex,numerical research output,table38 ext 2sls
+results/2026-11-07/paper/tables/table39_ext_index_family_summary.csv,results/2026-11-07/paper/tables/table39_ext_index_family_summary.csv,numerical research output,table39 ext index family summary
+results/2026-11-07/paper/tables/table39_ext_index_family_summary.tex,results/2026-11-07/paper/tables/table39_ext_index_family_summary.tex,numerical research output,table39 ext index family summary
+results/2026-11-07/paper/tables/table3a_nonlinearity.csv,results/2026-11-07/paper/tables/table3a_nonlinearity.csv,numerical research output,table3a nonlinearity
+results/2026-11-07/paper/tables/table3a_nonlinearity.tex,results/2026-11-07/paper/tables/table3a_nonlinearity.tex,numerical research output,table3a nonlinearity
+results/2026-11-07/paper/tables/table3b_heterogeneity.csv,results/2026-11-07/paper/tables/table3b_heterogeneity.csv,numerical research output,table3b heterogeneity
+results/2026-11-07/paper/tables/table3b_heterogeneity.tex,results/2026-11-07/paper/tables/table3b_heterogeneity.tex,numerical research output,table3b heterogeneity
+results/2026-11-07/paper/tables/table40_addon_groupings.csv,results/2026-11-07/paper/tables/table40_addon_groupings.csv,numerical research output,table40 addon groupings
+results/2026-11-07/paper/tables/table40_addon_groupings.tex,results/2026-11-07/paper/tables/table40_addon_groupings.tex,numerical research output,table40 addon groupings
+results/2026-11-07/paper/tables/table4_mediation.csv,results/2026-11-07/paper/tables/table4_mediation.csv,numerical research output,table4 mediation
+results/2026-11-07/paper/tables/table4_mediation.tex,results/2026-11-07/paper/tables/table4_mediation.tex,numerical research output,table4 mediation
+results/2026-11-07/paper/tables/table5a_moran.csv,results/2026-11-07/paper/tables/table5a_moran.csv,numerical research output,table5a moran
+results/2026-11-07/paper/tables/table5a_moran.tex,results/2026-11-07/paper/tables/table5a_moran.tex,numerical research output,table5a moran
+results/2026-11-07/paper/tables/table5b_sdm.csv,results/2026-11-07/paper/tables/table5b_sdm.csv,numerical research output,table5b sdm
+results/2026-11-07/paper/tables/table5b_sdm.tex,results/2026-11-07/paper/tables/table5b_sdm.tex,numerical research output,table5b sdm
+results/2026-11-07/paper/tables/table5c_spillover_placebo.csv,results/2026-11-07/paper/tables/table5c_spillover_placebo.csv,numerical research output,table5c spillover placebo
+results/2026-11-07/paper/tables/table5c_spillover_placebo.tex,results/2026-11-07/paper/tables/table5c_spillover_placebo.tex,numerical research output,table5c spillover placebo
+results/2026-11-07/paper/tables/table6_robustness.csv,results/2026-11-07/paper/tables/table6_robustness.csv,numerical research output,table6 robustness
+results/2026-11-07/paper/tables/table6_robustness.tex,results/2026-11-07/paper/tables/table6_robustness.tex,numerical research output,table6 robustness
+results/2026-11-07/paper/tables/table7_fang_replication.csv,results/2026-11-07/paper/tables/table7_fang_replication.csv,numerical research output,table7 fang replication
+results/2026-11-07/paper/tables/table7_fang_replication.tex,results/2026-11-07/paper/tables/table7_fang_replication.tex,numerical research output,table7 fang replication
+results/2026-11-07/paper/tables/table8_fang_bridge.csv,results/2026-11-07/paper/tables/table8_fang_bridge.csv,numerical research output,table8 fang bridge
+results/2026-11-07/paper/tables/table8_fang_bridge.tex,results/2026-11-07/paper/tables/table8_fang_bridge.tex,numerical research output,table8 fang bridge
+results/2026-11-07/paper/tables/table9_fang_moderation.csv,results/2026-11-07/paper/tables/table9_fang_moderation.csv,numerical research output,table9 fang moderation
+results/2026-11-07/paper/tables/table9_fang_moderation.tex,results/2026-11-07/paper/tables/table9_fang_moderation.tex,numerical research output,table9 fang moderation
+results/2026-11-07/paper/validation_counts.csv,results/2026-11-07/paper/validation_counts.csv,numerical research output,validation counts
+results/2026-11-09/explained/number_check.csv,results/2026-11-09/explained/number_check.csv,numerical research output,number check
+results/2026-11-09/explained/number_check_unlogged.csv,results/2026-11-09/explained/number_check_unlogged.csv,numerical research output,number check unlogged
+results/2026-11-09/fang_supp/RECEIPT.md,results/2026-11-09/fang_supp/RECEIPT.md,numerical research output,RECEIPT.md: fang_supp Date: 2026-11-09
+results/2026-11-09/fang_supp/fang_supp_b.csv,results/2026-11-09/fang_supp/fang_supp_b.csv,numerical research output,fang supp b
+results/2026-11-09/georgia/irp_figures.csv,results/2026-11-09/georgia/irp_figures.csv,numerical research output,irp figures
+results/2026-11-09/h1/RECEIPT.md,results/2026-11-09/h1/RECEIPT.md,numerical research output,RECEIPT.md: h1 corrected copies Date: 2026-11-09
+results/2026-11-09/h1/dynamics.csv,results/2026-11-09/h1/dynamics.csv,numerical research output,dynamics
+results/2026-11-09/h1/lm_proper.csv,results/2026-11-09/h1/lm_proper.csv,numerical research output,lm proper
+results/2026-11-25/fang_focus/11_summary.md,results/2026-11-25/fang_focus/11_summary.md,numerical research output,"Prompt 11 summary: Fang-focused retest (run 2026-11-25) Pre-registered in `EXPERIMENTS.md` §15 (commits e406075, eacb4e5) before the models ran. Deviations X6-X9 are in §15.9; X7-X9 came after seeing results and are labelled post hoc. Tables: `tables"
+results/2026-11-25/fang_focus/figures/e_primary_forest.png,results/2026-11-25/fang_focus/figures/e_primary_forest.png,numerical research output,e primary forest
+results/2026-11-25/fang_focus/figures/f1_distributed_lags.png,results/2026-11-25/fang_focus/figures/f1_distributed_lags.png,numerical research output,f1 distributed lags
+results/2026-11-25/fang_focus/figures/g5_p1_ladder.png,results/2026-11-25/fang_focus/figures/g5_p1_ladder.png,numerical research output,g5 p1 ladder
+results/2026-11-25/fang_focus/tables/c_index_loadings.csv,results/2026-11-25/fang_focus/tables/c_index_loadings.csv,numerical research output,c index loadings
+results/2026-11-25/fang_focus/tables/c_rank_gaps_A1_vs_epri.csv,results/2026-11-25/fang_focus/tables/c_rank_gaps_A1_vs_epri.csv,numerical research output,c rank gaps A1 vs epri
+results/2026-11-25/fang_focus/tables/c_validation_spearman.csv,results/2026-11-25/fang_focus/tables/c_validation_spearman.csv,numerical research output,c validation spearman
+results/2026-11-25/fang_focus/tables/f1_distributed_lags.csv,results/2026-11-25/fang_focus/tables/f1_distributed_lags.csv,numerical research output,f1 distributed lags
+results/2026-11-25/fang_focus/tables/f6_division_A7_loadings.csv,results/2026-11-25/fang_focus/tables/f6_division_A7_loadings.csv,numerical research output,f6 division A7 loadings
+results/2026-11-25/fang_focus/tables/f7_adopters.csv,results/2026-11-25/fang_focus/tables/f7_adopters.csv,numerical research output,f7 adopters
+results/2026-11-25/fang_focus/tables/f7_event_study.csv,results/2026-11-25/fang_focus/tables/f7_event_study.csv,numerical research output,f7 event study
+results/2026-11-25/fang_focus/tables/ff_analysis_panel.csv,results/2026-11-25/fang_focus/tables/ff_analysis_panel.csv,numerical research output,ff analysis panel
+results/2026-11-25/fang_focus/tables/ff_results.csv,results/2026-11-25/fang_focus/tables/ff_results.csv,numerical research output,ff results
+results/2026-11-25/fang_focus/tables/ff_results_A7registeredsign.csv,results/2026-11-25/fang_focus/tables/ff_results_A7registeredsign.csv,numerical research output,ff results A7registeredsign
+results/2026-11-25/fang_focus/tables/g1b_leave_one_state_out.csv,results/2026-11-25/fang_focus/tables/g1b_leave_one_state_out.csv,numerical research output,g1b leave one state out
+results/2026-11-25/fang_focus/tables/g3_dml.csv,results/2026-11-25/fang_focus/tables/g3_dml.csv,numerical research output,g3 dml
+results/2026-11-25/fang_focus/tables/g4_oster.csv,results/2026-11-25/fang_focus/tables/g4_oster.csv,numerical research output,g4 oster
+results/2026-11-25/fang_focus/tables/h_georgia_implied_vs_actual.csv,results/2026-11-25/fang_focus/tables/h_georgia_implied_vs_actual.csv,numerical research output,h georgia implied vs actual
+results/2026-11-25/fang_focus/tables/h_georgia_profile.csv,results/2026-11-25/fang_focus/tables/h_georgia_profile.csv,numerical research output,h georgia profile
+results/2026-11-25/fang_focus/tables/step0_checks.csv,results/2026-11-25/fang_focus/tables/step0_checks.csv,numerical research output,step0 checks
+results/2026-11-25/fang_focus/tables/t_bridge.csv,results/2026-11-25/fang_focus/tables/t_bridge.csv,numerical research output,t bridge
+results/2026-11-25/fang_focus/tables/t_families.csv,results/2026-11-25/fang_focus/tables/t_families.csv,numerical research output,t families
+results/2026-11-25/fang_focus/tables/t_primary.csv,results/2026-11-25/fang_focus/tables/t_primary.csv,numerical research output,t primary
+results/2026-11-26/fang_focus/EXPORTS_README.md,results/2026-11-26/fang_focus/EXPORTS_README.md,numerical research output,"Exports for the PDF (prompt 11b, X15) Built by `code/python/11b_exports.py 2026-11-26` from `tables/ff_analysis_panel_11b.csv`, `data/ff11b_iso.csv` and `tables/x12_leave_one_state_out.csv`. Missing values are blank; nothing is imputed."
+results/2026-11-26/fang_focus/figures/x10_primary_A1.png,results/2026-11-26/fang_focus/figures/x10_primary_A1.png,numerical research output,x10 primary A1
+results/2026-11-26/fang_focus/figures/x10_primary_A5.png,results/2026-11-26/fang_focus/figures/x10_primary_A5.png,numerical research output,x10 primary A5
+results/2026-11-26/fang_focus/figures/x12_loo_dotplot.png,results/2026-11-26/fang_focus/figures/x12_loo_dotplot.png,numerical research output,x12 loo dotplot
+results/2026-11-26/fang_focus/figures/x12_loo_dotplot_all11b.png,results/2026-11-26/fang_focus/figures/x12_loo_dotplot_all11b.png,numerical research output,x12 loo dotplot all11b
+results/2026-11-26/fang_focus/figures/x13_rps_lags.png,results/2026-11-26/fang_focus/figures/x13_rps_lags.png,numerical research output,x13 rps lags
+results/2026-11-26/fang_focus/map_data.csv,results/2026-11-26/fang_focus/map_data.csv,numerical research output,map data
+results/2026-11-26/fang_focus/national_trends.csv,results/2026-11-26/fang_focus/national_trends.csv,numerical research output,national trends
+results/2026-11-26/fang_focus/paper_numbers.md,results/2026-11-26/fang_focus/paper_numbers.md,numerical research output,Paper numbers | # | Section | Quantity | Estimate | 95% CI / p | N (areas) | Sample / spec | Source file | Row |
+results/2026-11-26/fang_focus/tables/f7_event_study_11b.csv,results/2026-11-26/fang_focus/tables/f7_event_study_11b.csv,numerical research output,f7 event study 11b
+results/2026-11-26/fang_focus/tables/ff11b_results.csv,results/2026-11-26/fang_focus/tables/ff11b_results.csv,numerical research output,ff11b results
+results/2026-11-26/fang_focus/tables/ff_analysis_panel_11b.csv,results/2026-11-26/fang_focus/tables/ff_analysis_panel_11b.csv,numerical research output,ff analysis panel 11b
+results/2026-11-26/fang_focus/tables/g3_dml_11b.csv,results/2026-11-26/fang_focus/tables/g3_dml_11b.csv,numerical research output,g3 dml 11b
+results/2026-11-26/fang_focus/tables/g4_oster_11b.csv,results/2026-11-26/fang_focus/tables/g4_oster_11b.csv,numerical research output,g4 oster 11b
+results/2026-11-26/fang_focus/tables/h_georgia_11b.csv,results/2026-11-26/fang_focus/tables/h_georgia_11b.csv,numerical research output,h georgia 11b
+results/2026-11-26/fang_focus/tables/x10_A5_lag_coverage.csv,results/2026-11-26/fang_focus/tables/x10_A5_lag_coverage.csv,numerical research output,x10 A5 lag coverage
+results/2026-11-26/fang_focus/tables/x12_leave_one_state_out.csv,results/2026-11-26/fang_focus/tables/x12_leave_one_state_out.csv,numerical research output,x12 leave one state out
+results/2026-11-26/fang_focus/tables/x13_rps_lags_2005_2025.csv,results/2026-11-26/fang_focus/tables/x13_rps_lags_2005_2025.csv,numerical research output,x13 rps lags 2005 2025
+results/2026-12-02/explained/number_check.csv,results/2026-12-02/explained/number_check.csv,numerical research output,number check
+results/2026-12-02/explained/number_check_unlogged.csv,results/2026-12-02/explained/number_check_unlogged.csv,numerical research output,number check unlogged
+results/2026-12-02/final_tests/13_summary.md,results/2026-12-02/final_tests/13_summary.md,numerical research output,"Prompt 13 final tests: summary (2026-12-02) Every row is **post hoc (13)**, pre-registered in `EXPERIMENTS.md` §17 (commit `08f0126`; deviations X13-1 to X13-7 in §17.1 and §17.11; X13-5 to X13-7 are prompt 13b rules written after seeing the results)"
+results/2026-12-02/final_tests/exports/EXPORTS_README.md,results/2026-12-02/final_tests/exports/EXPORTS_README.md,numerical research output,Prompt 13 explorer exports (2026-12-02) Built by `code/python/13_report.py` from the files in `results/2026-12-02/final_tests/`. Every row is post hoc (13).
+results/2026-12-02/final_tests/exports/capacity_and_queue_by_state.csv,results/2026-12-02/final_tests/exports/capacity_and_queue_by_state.csv,numerical research output,capacity and queue by state
+results/2026-12-02/final_tests/exports/ddd_by_fuel.csv,results/2026-12-02/final_tests/exports/ddd_by_fuel.csv,numerical research output,ddd by fuel
+results/2026-12-02/final_tests/exports/final_tests_scorecard.csv,results/2026-12-02/final_tests/exports/final_tests_scorecard.csv,numerical research output,final tests scorecard
+results/2026-12-02/final_tests/exports/market_event_study.csv,results/2026-12-02/final_tests/exports/market_event_study.csv,numerical research output,market event study
+results/2026-12-02/final_tests/f13_global_bh.csv,results/2026-12-02/final_tests/f13_global_bh.csv,numerical research output,f13 global bh
+results/2026-12-02/final_tests/f13_global_bh_counts.csv,results/2026-12-02/final_tests/f13_global_bh_counts.csv,numerical research output,f13 global bh counts
+results/2026-12-02/final_tests/f13a_results.csv,results/2026-12-02/final_tests/f13a_results.csv,numerical research output,f13a results
+results/2026-12-02/final_tests/f13b_results.csv,results/2026-12-02/final_tests/f13b_results.csv,numerical research output,f13b results
+results/2026-12-02/final_tests/f13c_planned_annual.csv,results/2026-12-02/final_tests/f13c_planned_annual.csv,numerical research output,f13c planned annual
+results/2026-12-02/final_tests/f13c_results.csv,results/2026-12-02/final_tests/f13c_results.csv,numerical research output,f13c results
+results/2026-12-02/final_tests/f13c_timing_wind.csv,results/2026-12-02/final_tests/f13c_timing_wind.csv,numerical research output,f13c timing wind
+results/2026-12-02/final_tests/f13d_es_F13-D-postings_battery_postgrowth.rds,results/2026-12-02/final_tests/f13d_es_F13-D-postings_battery_postgrowth.rds,numerical research output,f13d es F13-D-postings battery postgrowth
+results/2026-12-02/final_tests/f13d_es_F13-D-postings_pooled_postgrowth.rds,results/2026-12-02/final_tests/f13d_es_F13-D-postings_pooled_postgrowth.rds,numerical research output,f13d es F13-D-postings pooled postgrowth
+results/2026-12-02/final_tests/f13d_es_F13-D-postings_solar_postgrowth.rds,results/2026-12-02/final_tests/f13d_es_F13-D-postings_solar_postgrowth.rds,numerical research output,f13d es F13-D-postings solar postgrowth
+results/2026-12-02/final_tests/f13d_es_F13-D-postings_wind_postgrowth.rds,results/2026-12-02/final_tests/f13d_es_F13-D-postings_wind_postgrowth.rds,numerical research output,f13d es F13-D-postings wind postgrowth
+results/2026-12-02/final_tests/f13d_es_F13-D_battery_epri.rds,results/2026-12-02/final_tests/f13d_es_F13-D_battery_epri.rds,numerical research output,f13d es F13-D battery epri
+results/2026-12-02/final_tests/f13d_es_F13-D_pooled_epri.rds,results/2026-12-02/final_tests/f13d_es_F13-D_pooled_epri.rds,numerical research output,f13d es F13-D pooled epri
+results/2026-12-02/final_tests/f13d_es_F13-D_solar_epri.rds,results/2026-12-02/final_tests/f13d_es_F13-D_solar_epri.rds,numerical research output,f13d es F13-D solar epri
+results/2026-12-02/final_tests/f13d_es_F13-D_wind_epri.rds,results/2026-12-02/final_tests/f13d_es_F13-D_wind_epri.rds,numerical research output,f13d es F13-D wind epri
+results/2026-12-02/final_tests/f13d_event_study.csv,results/2026-12-02/final_tests/f13d_event_study.csv,numerical research output,f13d event study
+results/2026-12-02/final_tests/f13d_results.csv,results/2026-12-02/final_tests/f13d_results.csv,numerical research output,f13d results
+results/2026-12-02/final_tests/f13e_cs_dynamic_add_battery_per1000.rds,results/2026-12-02/final_tests/f13e_cs_dynamic_add_battery_per1000.rds,numerical research output,f13e cs dynamic add battery per1000
+results/2026-12-02/final_tests/f13e_cs_dynamic_add_gas_per1000.rds,results/2026-12-02/final_tests/f13e_cs_dynamic_add_gas_per1000.rds,numerical research output,f13e cs dynamic add gas per1000
+results/2026-12-02/final_tests/f13e_cs_dynamic_add_solar_per1000.rds,results/2026-12-02/final_tests/f13e_cs_dynamic_add_solar_per1000.rds,numerical research output,f13e cs dynamic add solar per1000
+results/2026-12-02/final_tests/f13e_cs_dynamic_add_wind_per1000.rds,results/2026-12-02/final_tests/f13e_cs_dynamic_add_wind_per1000.rds,numerical research output,f13e cs dynamic add wind per1000
+results/2026-12-02/final_tests/f13e_cs_dynamic_sh_gas.rds,results/2026-12-02/final_tests/f13e_cs_dynamic_sh_gas.rds,numerical research output,f13e cs dynamic sh gas
+results/2026-12-02/final_tests/f13e_cs_dynamic_sh_solar.rds,results/2026-12-02/final_tests/f13e_cs_dynamic_sh_solar.rds,numerical research output,f13e cs dynamic sh solar
+results/2026-12-02/final_tests/f13e_cs_dynamic_sh_wind.rds,results/2026-12-02/final_tests/f13e_cs_dynamic_sh_wind.rds,numerical research output,f13e cs dynamic sh wind
+results/2026-12-02/final_tests/f13e_event_study.csv,results/2026-12-02/final_tests/f13e_event_study.csv,numerical research output,f13e event study
+results/2026-12-02/final_tests/f13e_results.csv,results/2026-12-02/final_tests/f13e_results.csv,numerical research output,f13e results
+results/2026-12-02/final_tests/f13f_F1.csv,results/2026-12-02/final_tests/f13f_F1.csv,numerical research output,f13f F1
+results/2026-12-02/final_tests/f13f_F10.csv,results/2026-12-02/final_tests/f13f_F10.csv,numerical research output,f13f F10
+results/2026-12-02/final_tests/f13f_F2.csv,results/2026-12-02/final_tests/f13f_F2.csv,numerical research output,f13f F2
+results/2026-12-02/final_tests/f13f_F3.csv,results/2026-12-02/final_tests/f13f_F3.csv,numerical research output,f13f F3
+results/2026-12-02/final_tests/f13f_F4.csv,results/2026-12-02/final_tests/f13f_F4.csv,numerical research output,f13f F4
+results/2026-12-02/final_tests/f13f_F56.csv,results/2026-12-02/final_tests/f13f_F56.csv,numerical research output,f13f F56
+results/2026-12-02/final_tests/f13f_F7.csv,results/2026-12-02/final_tests/f13f_F7.csv,numerical research output,f13f F7
+results/2026-12-02/final_tests/f13f_F8.csv,results/2026-12-02/final_tests/f13f_F8.csv,numerical research output,f13f F8
+results/2026-12-02/final_tests/f13f_F9.csv,results/2026-12-02/final_tests/f13f_F9.csv,numerical research output,f13f F9
+results/2026-12-02/final_tests/f13f_F9_state_slopes.csv,results/2026-12-02/final_tests/f13f_F9_state_slopes.csv,numerical research output,f13f F9 state slopes
+results/2026-12-02/final_tests/f13f_base.csv,results/2026-12-02/final_tests/f13f_base.csv,numerical research output,f13f base
+results/2026-12-02/final_tests/f13f_results.csv,results/2026-12-02/final_tests/f13f_results.csv,numerical research output,f13f results
+results/2026-12-02/final_tests/f13g_chow.csv,results/2026-12-02/final_tests/f13g_chow.csv,numerical research output,f13g chow
+results/2026-12-02/final_tests/f13g_event_study.csv,results/2026-12-02/final_tests/f13g_event_study.csv,numerical research output,f13g event study
+results/2026-12-02/final_tests/f13g_leadlag.csv,results/2026-12-02/final_tests/f13g_leadlag.csv,numerical research output,f13g leadlag
+results/2026-12-02/final_tests/f13g_reproduce_audit.csv,results/2026-12-02/final_tests/f13g_reproduce_audit.csv,numerical research output,f13g reproduce audit
+results/2026-12-02/final_tests/f13g_rolling_loadings.csv,results/2026-12-02/final_tests/f13g_rolling_loadings.csv,numerical research output,f13g rolling loadings
+results/2026-12-02/final_tests/f13h_attenuation.csv,results/2026-12-02/final_tests/f13h_attenuation.csv,numerical research output,f13h attenuation
+results/2026-12-02/final_tests/f13h_b0_baseline.csv,results/2026-12-02/final_tests/f13h_b0_baseline.csv,numerical research output,f13h b0 baseline
+results/2026-12-02/final_tests/f13h_gate.csv,results/2026-12-02/final_tests/f13h_gate.csv,numerical research output,f13h gate
+results/2026-12-02/final_tests/f13h_quantile.csv,results/2026-12-02/final_tests/f13h_quantile.csv,numerical research output,f13h quantile
+results/2026-12-02/final_tests/figures/f13_methods_diagram.png,results/2026-12-02/final_tests/figures/f13_methods_diagram.png,numerical research output,f13 methods diagram
+results/2026-12-02/final_tests/figures/f13a_by_fuel.png,results/2026-12-02/final_tests/figures/f13a_by_fuel.png,numerical research output,f13a by fuel
+results/2026-12-02/final_tests/figures/f13b_energy.png,results/2026-12-02/final_tests/figures/f13b_energy.png,numerical research output,f13b energy
+results/2026-12-02/final_tests/figures/f13c_leading.png,results/2026-12-02/final_tests/figures/f13c_leading.png,numerical research output,f13c leading
+results/2026-12-02/final_tests/figures/f13d_ddd_by_fuel.png,results/2026-12-02/final_tests/figures/f13d_ddd_by_fuel.png,numerical research output,f13d ddd by fuel
+results/2026-12-02/final_tests/figures/f13e_event_studies.png,results/2026-12-02/final_tests/figures/f13e_event_studies.png,numerical research output,f13e event studies
+results/2026-12-02/final_tests/figures/f13f_robustness.png,results/2026-12-02/final_tests/figures/f13f_robustness.png,numerical research output,f13f robustness
+results/2026-12-02/final_tests/figures/f13g_market_events.png,results/2026-12-02/final_tests/figures/f13g_market_events.png,numerical research output,f13g market events
+results/2026-12-02/final_tests/figures/f13h_attenuation_quantile.png,results/2026-12-02/final_tests/figures/f13h_attenuation_quantile.png,numerical research output,f13h attenuation quantile
+results/2026-12-02/final_tests/part1_epu_aggregation.csv,results/2026-12-02/final_tests/part1_epu_aggregation.csv,numerical research output,part1 epu aggregation
+results/2026-12-02/final_tests/part1_epu_common_share.csv,results/2026-12-02/final_tests/part1_epu_common_share.csv,numerical research output,part1 epu common share
+results/2026-12-02/final_tests/verify.csv,results/2026-12-02/final_tests/verify.csv,numerical research output,verify
+results/2026-12-02/final_tests/verify_qcew_cells.csv,results/2026-12-02/final_tests/verify_qcew_cells.csv,numerical research output,verify qcew cells
+results/2026-12-02/finalize/12_summary.md,results/2026-12-02/finalize/12_summary.md,numerical research output,"Prompt 12 summary: finalize (response to the replication review), 2026-12-02 Prompt: `prompts/12_finalize.md` (every ""Victor"" read as Shunji). Review: `docs/reviews/Empirical_Replication_Review.pdf` (local only; PDFs are gitignored). Registration: `E"
+results/2026-12-02/finalize/paper_numbers.md,results/2026-12-02/finalize/paper_numbers.md,numerical research output,Paper numbers | # | Section | Quantity | Estimate | 95% CI / p | N (areas) | Sample / spec | Source file | Row |
+results/2026-12-02/finalize/part2_fang_col6_epu.csv,results/2026-12-02/finalize/part2_fang_col6_epu.csv,numerical research output,part2 fang col6 epu
+results/2026-12-02/finalize/part2_lagged_controls.csv,results/2026-12-02/finalize/part2_lagged_controls.csv,numerical research output,part2 lagged controls
+results/2026-12-02/finalize/part3_fang_subgroups.csv,results/2026-12-02/finalize/part3_fang_subgroups.csv,numerical research output,part3 fang subgroups
+results/2026-12-02/finalize/part3_reporting.csv,results/2026-12-02/finalize/part3_reporting.csv,numerical research output,part3 reporting
+results/2026-12-02/paper/validation_counts.csv,results/2026-12-02/paper/validation_counts.csv,numerical research output,validation counts
+results/README.md,results/README.md,numerical research output,"Results and numerical evidence Reader-facing navigation is by [experiment](../experiments/README.md). Numerical output directories retain their original run dates and identifiers because they are cited inside immutable result rows, reports and the ma"

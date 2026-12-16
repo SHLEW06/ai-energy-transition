@@ -1,0 +1,10 @@
+{
+  "head": "7776475a499c33135ca010415012e58e87d649a9",
+  "tags": {
+    "v1.0-final": "f2069bde44916ca5311d81262e727a8640bf1a24",
+    "v1.1-final": "dda632f31cfa7dde045707dd0b137b7dfabf81f1"
+  },
+  "tracked_files": 992,
+  "local_files": 4622,
+  "dependency_edges": 1780
+}

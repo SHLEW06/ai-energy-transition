@@ -1,6 +1,6 @@
 # Receipt: F13-E treatment dates (first large AI campus by state)
 
-**Written 2026-12-02, before any F13-E model ran.** Built by `econ499r_starter/scripts/build_f13_epoch_treatment.py data/raw data` → `data/f13_epoch_treatment.csv`, `data/f13_epoch_campuses.csv`.
+**Written 2026-12-02, before any F13-E model ran.** Built by `code/data_preparation/build_f13_epoch_treatment.py data/raw data` → `data/f13_epoch_treatment.csv`, `data/f13_epoch_campuses.csv`.
 
 - **Source:** Epoch AI, "AI data centers" (CC BY 4.0), files `data/raw/epoch/data_centers.csv` (SHA-256 `cc66e9295c6ec2bada6a1928fda19da59a600b0ce14b8df40caaab7a9efbafed`) and `data/raw/epoch/data_center_timelines.csv` (SHA-256 `b0b74fdf6b4d24737565c4c7aa339f808bd044eb5584346f72c4a9378f723a46`), downloaded 2026-11-04 (`data/receipts/epoch.md`). Epoch covers the largest AI campuses only (about 45% of global AI compute by its own estimate), so many large conventional and colocation campuses are absent.
 - **Rule:** a state's treatment year is the calendar year of the earliest timeline date at which any Epoch campus in that state reports facility power ≥ 100 MW. States with no such date (through Epoch's dated projections) are never treated.

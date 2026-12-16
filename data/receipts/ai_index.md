@@ -2,7 +2,7 @@
 
 **Source:** Stanford HAI, *AI Index Report*, 2019 and 2021-2026 editions. Underlying data: Burning Glass, then Emsi Burning Glass, then Lightcast.
 **Used for:** Fang test only, as Fang's AI measure. It doesn't enter the master panel.
-**How:** `econ499r_starter/scripts/download_fang_sources.py`, 2026-11-04. Sheets exported as xlsx; figure CSVs from each edition's public-data folder.
+**How:** `code/data_preparation/download_fang_sources.py`, 2026-11-04. Sheets exported as xlsx; figure CSVs from each edition's public-data folder.
 
 ## What was kept
 `data/ai_job_postings_state.csv`: 408 rows, 51 areas x 2018-2025.
@@ -50,7 +50,7 @@
 
 **Rows:** sheets have 51 to 57 areas per year; PDFs 51. Output 51 per year.
 
-## Checks (`logs/2026-11-04/ai_postings_checks.csv`)
+## Checks (`archive/development_logs/logs/2026-11-04/ai_postings_checks.csv`)
 - **51 rows per year:** pass.
 - **States sum to the national total:** no edition prints a national count. For 2022-2025, the total implied by published shares is within 0.05% of the sum. For 2018-2021 this can't be tested.
 - **PDF vs public CSV:** exact on all 51 states for 2022, 2023, 2024 and 2025. The 2021 map is exact against its sheet. Published shares match within rounding.
@@ -72,9 +72,9 @@ Shares are each state's share of the 51-state total, so levels don't matter. Onl
 
 **Reading it:** the state pattern is very similar across editions, but high correlations are driven by the ordering of large and small states, so they don't clear within-state noise. For 2019 the median state's share still differs by 14.8% (SD of the log ratio 0.162), part of which is Jan-Sep against the full year. For 2020, with both full years, the median gap is 0.7%, so a one-year revision within Burning Glass is small.
 
-**Four states, every year from 2018 (`logs/2026-11-04/ai_postings_select_states.csv`):** the 2023-2026 editions print a share history for CA, NY, TX and WA. It's the same in all four editions, within rounding. For 2022-2025 it matches this table. For 2018-2021 it's Lightcast's restated history, which differs from the Burning Glass tables used here: CA 2018 is 22.5% against 26.0%; WA 2021 is 3.9% against 4.8%. So **WA's fall from 4.8% to 3.9% in this table at 2021-2022 doesn't exist in Lightcast's own series (3.94 to 3.93).** It's a method change.
+**Four states, every year from 2018 (`archive/development_logs/logs/2026-11-04/ai_postings_select_states.csv`):** the 2023-2026 editions print a share history for CA, NY, TX and WA. It's the same in all four editions, within rounding. For 2022-2025 it matches this table. For 2018-2021 it's Lightcast's restated history, which differs from the Burning Glass tables used here: CA 2018 is 22.5% against 26.0%; WA 2021 is 3.9% against 4.8%. So **WA's fall from 4.8% to 3.9% in this table at 2021-2022 doesn't exist in Lightcast's own series (3.94 to 3.93).** It's a method change.
 
-## How much state shares move each year (`logs/2026-11-04/ai_postings_share_changes.csv`)
+## How much state shares move each year (`archive/development_logs/logs/2026-11-04/ai_postings_share_changes.csv`)
 SD across states of the year-to-year change in ln(state share).
 
 | Step | Editions | National change | SD, postings | SD, data-center jobs |

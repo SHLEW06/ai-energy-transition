@@ -1,6 +1,6 @@
 # Receipt: SEDS renewables on the old (fossil-fuel-equivalence) basis
 
-**Status: done, 2026-11-07. Used for the Fang test (prompt 08, section 1; `EXPERIMENTS.md` section 9b, F23-F27) and prompt 09.** Output: `data/seds_old_basis.csv` (51 states x 2015-2024, 510 rows, no blanks in the rebuilt series). Script: `python3 -I econ499r_starter/scripts/build_finalize_tables.py data/raw data logs/2026-11-07`. Downloads: `python3 -I econ499r_starter/scripts/download_finalize_sources.py data/raw logs/2026-11-07/finalize_downloads.csv` (retrieved 2026-11-07).
+**Status: done, 2026-11-07. Used for the Fang test (prompt 08, section 1; `replication/specifications/original_experiment_register.md` section 9b, F23-F27) and prompt 09.** Output: `data/seds_old_basis.csv` (51 states x 2015-2024, 510 rows, no blanks in the rebuilt series). Script: `python3 -I code/data_preparation/build_finalize_tables.py data/raw data logs/2026-11-07`. Downloads: `python3 -I code/data_preparation/download_finalize_sources.py data/raw archive/development_logs/logs/2026-11-07/finalize_downloads.csv` (retrieved 2026-11-07).
 
 ## Why
 In October 2023 EIA changed how SEDS counts electricity from wind, solar, hydro and geothermal: from fossil fuel equivalency (the national fossil-fueled plant heat rate) to captured energy (3,412 Btu/kWh). Notice: https://www.eia.gov/state/seds/seds-change/index.php (saved as `data/raw/eia/seds/seds_change_notice.html`). Fang's data end in 2021 and were published before the change.
@@ -34,7 +34,7 @@ old = BMTCB + k_t x (WYTCB + HYTCB + GEEGB + SOEGB + SOCCB + SOICB + PVres) + (G
 
 Prompt 08 says to convert wind, solar, hydro and geothermal. This rule applies that to their electricity only, which is what EIA did. The all-components version is kept as `re_bbtu_rebuilt_allconv`, a check.
 
-## Checks (`logs/2026-11-07/finalize_tables_build.log`, `seds_rebuild_check.csv`, `seds_rebuild_national.csv`)
+## Checks (`archive/development_logs/logs/2026-11-07/finalize_tables_build.log`, `seds_rebuild_check.csv`, `seds_rebuild_national.csv`)
 - **Against the archive, 2015-2021, 357 state-years:** with the archive's own biomass, the rebuild matches to a median 0.00% (90th percentile 0.01%, max 0.19%). The method reproduces EIA's old accounting. With current biomass (EIA has revised wood, waste and biofuels since 2023), the median gap is 0.57%, the 90th percentile 4.83% and the max 23.1%, all from biomass revisions. The single-k version (k = 2.6) has a median gap of 1.62%.
 - **National:** the 51-state sum is within 0.03-0.51% of EIA's national fossil-fuel-equivalent renewables (REFFBUS) in every year 2015-2024.
 - **Current basis identity:** WY + HY + SO + GE + BM = RETCB within 2 billion Btu.

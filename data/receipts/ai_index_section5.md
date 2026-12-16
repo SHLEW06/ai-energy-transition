@@ -1,6 +1,6 @@
 # Receipt: section 5 AI index ("infrastructure + talent") and add-on sources
 
-**Status: done, 2026-11-07.** Script: `python3 -I econ499r_starter/scripts/build_ai_index.py data/raw data logs/2026-11-07` (log `logs/2026-11-07/ai_index_build.log`). Outputs: `data/ai_index_components.csv`, `data/ai_index_state.csv`, `data/ai_index_crossstate.csv`. Registered in `EXPERIMENTS.md` section 14.6 (B3, add-on A1-A5).
+**Status: done, 2026-11-07.** Script: `python3 -I code/data_preparation/build_ai_index.py data/raw data logs/2026-11-07` (log `archive/development_logs/logs/2026-11-07/ai_index_build.log`). Outputs: `data/ai_index_components.csv`, `data/ai_index_state.csv`, `data/ai_index_crossstate.csv`. Registered in `replication/specifications/original_experiment_register.md` section 14.6 (B3, add-on A1-A5).
 
 ## Downloaded by script (retrieved 2026-11-07)
 | File (`data/raw/`) | URL | Bytes | sha256 |
@@ -18,7 +18,7 @@ The AIPD file comes from the USPTO Open Data Portal: the product URL returns a s
 
 ## Components (natural logs; state-years with a missing input are missing, not imputed)
 - **Infrastructure** (QCEW NAICS 518210, private, state rows, non-disclosed cells missing; jobs match the panel's `dc_jobs` exactly): jobs per 1,000 workers; establishments per million residents; total 518210 wages per worker in the state.
-- **Talent:** AI postings per 1,000 workers (Stanford AI Index, by edition, `ai_index.md`). OEWS computer and information research scientists per 1,000 workers: SOC 15-1111 (2015-2018), 15-1221 (2019-2024), same title. `**` and `#` are missing. Mapping and drops: `logs/2026-11-07/ai_index_oews_mapping.csv`. Software developers and data scientists were dropped because no consistent 2018-2023 series exists (2018 vs 2019-2020 vs 2021+ codes differ in scope), and the rule is no splicing.
+- **Talent:** AI postings per 1,000 workers (Stanford AI Index, by edition, `ai_index.md`). OEWS computer and information research scientists per 1,000 workers: SOC 15-1111 (2015-2018), 15-1221 (2019-2024), same title. `**` and `#` are missing. Mapping and drops: `archive/development_logs/logs/2026-11-07/ai_index_oews_mapping.csv`. Software developers and data scientists were dropped because no consistent 2018-2023 series exists (2018 vs 2019-2020 vs 2021+ codes differ in scope), and the rule is no splicing.
 - **Innovation: dropped.** USPTO AIPD 2023 (`uspto_aipd/`) is downloaded but **unused**: inventor locations (PatentsView) couldn't be obtained (the old S3 links answer Access Denied, and the new USPTO portal pages are JavaScript-only). Quid investment covers one year only (below).
 
 ## Coverage (states with each component; the index needs all five)
@@ -64,7 +64,7 @@ OEWS suppresses research scientists in 11-17 states a year, so the main index co
 | Epoch current IT MW                       |         22 |                  0.062 |                  -0.023 |                  -0.01  |
 | Quid 2025 private AI investment           |         32 |                  0.232 |                   0.485 |                   0.555 |
 
-## Add-on groupings (cut points fixed in EXPERIMENTS.md before results)
+## Add-on groupings (cut points fixed in replication/specifications/original_experiment_register.md before results)
 2025 investment: >= $1B (11 states), $100M-$1B (17), < $100M (18), missing (4). Tertiles of 2025 investment per TWh of 2015 retail sales (cuts about $2.45M and $9.08M per TWh). Tertiles of 2015 518210 jobs per TWh (cuts 39.9 and 87.0).
 
 ## Not obtained
