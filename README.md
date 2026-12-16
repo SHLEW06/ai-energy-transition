@@ -1,11 +1,40 @@
-# Artificial Intelligence and Renewable Energy in U.S. States, 2015–2025
+# Artificial Intelligence and the Energy Transition
+### Evidence from Stock Markets and U.S. States
 
-**ECON 499R · Emory University · Fall 2026**
-Shunji Lewandowski (modeling) and Alexander Hendricks (data and finance) · Advisor: Prof. Fohlin
+**Shunji Lewandowski**  
+Department of Economics, Emory University  
+Working Paper · December 2026
 
-> **Every result here is an association.** Nothing in this repository shows that AI causes a change in energy use or renewable energy. Where the text says "effect", read "estimated association".
+## Overview
 
-**Status: final (release [`v1.1-final`](https://github.com/SHLEW06/econ499r-ai-renewables/releases/tag/v1.1-final), 2026-12-03).** `v1.0-final` (2026-12-02) answers an external replication review (prompt 12; [`12_summary.md`](results/2026-12-02/finalize/12_summary.md)). `v1.1-final` adds the post hoc tests that answer the Dec 2 audit (prompt 13; [`13_summary.md`](results/2026-12-02/final_tests/13_summary.md)). Those tests change no conclusion. Every number below is copied from a committed result file. Most are indexed in [`paper_numbers.md`](results/2026-12-02/finalize/paper_numbers.md) (584 rows, each with its source file and row), and the README cites them as "row *n*".
+This repository contains the replication materials, data, source code, empirical specifications, statistical results, and supplementary documentation for the working paper *Artificial Intelligence and the Energy Transition: Evidence from Stock Markets and U.S. States*.
+
+The study examines the relationship between artificial intelligence development and the U.S. energy transition through two complementary approaches:
+
+- Financial market event studies across 21 sector indexes.
+- State-level panel econometric analysis, replication of previously published findings, and extensive robustness testing.
+
+The research emphasizes reproducibility, methodological transparency, and the limitations of empirical identification.
+
+> **Interpretation:** All empirical estimates represent associations rather than established causal effects. A statistically insignificant estimate does not establish the absence of an effect.
+
+## Research Background
+
+This research originated as an undergraduate economics research project at Emory University during Fall 2026.
+
+- **Faculty Advisor:** Professor Caroline Fohlin
+- **Original Project Contributors:** Shunji Lewandowski (modeling) and Alexander Hendricks (data and finance)
+- **Course:** ECON 499R
+
+## Replication Package and Release Status
+
+**Latest replication release:** [`v1.1-final`](https://github.com/SHLEW06/econ499r-ai-renewables/releases/tag/v1.1-final) (December 3, 2026)  
+**Manuscript status:** Working paper; revisions ongoing.
+
+- `v1.0-final` (December 2, 2026): Addresses the external replication review documented in [`12_summary.md`](results/2026-12-02/finalize/12_summary.md).
+- `v1.1-final` (December 3, 2026): Incorporates additional post hoc robustness tests documented in [`13_summary.md`](results/2026-12-02/final_tests/13_summary.md). These tests do not change the primary conclusions.
+
+Every numerical result reported below is traceable to a committed results file. The [`paper_numbers.md`](results/2026-12-02/finalize/paper_numbers.md) index contains 584 entries documenting numerical results and their corresponding source files and rows.
 
 ---
 
