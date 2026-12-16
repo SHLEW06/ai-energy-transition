@@ -1,11 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite this research repository and identify the release or commit used."
-title: "Artificial Intelligence and Renewable Energy in U.S. States, 2015–2025"
+title: "Artificial Intelligence and the Energy Transition: Evidence from Stock Markets and U.S. States"
 authors:
   - family-names: Lewandowski
     given-names: Shunji
-  - family-names: Hendricks
-    given-names: Alexander
 type: dataset
 repository-code: "https://github.com/SHLEW06/econ499r-ai-renewables"
 url: "https://github.com/SHLEW06/econ499r-ai-renewables"

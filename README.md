@@ -1,8 +1,12 @@
-# Artificial Intelligence and Renewable Energy in U.S. States, 2015–2025
+# Artificial Intelligence and the Energy Transition
 
-Shunji Lewandowski (modeling) and Alexander Hendricks (data and finance). ECON 499R, Emory University, Fall 2026; advisor: Prof. Fohlin. Student research project. The final working paper and supplement have not been designated for this package; see [manuscript status](paper/README.md). Existing research reports accompany the preserved [v1.1-final release](https://github.com/SHLEW06/econ499r-ai-renewables/releases/tag/v1.1-final).
+*Evidence from Stock Markets and U.S. States*
 
-This project examines whether AI-related activity is associated with renewable energy use and generation across U.S. states. It replicates Fang, Lee and Li (2025), tests Zhang et al. (2026), and evaluates alternative measures, timing, spatial dependence and post hoc robustness checks.
+**Shunji Lewandowski** · Economics student, Emory University · Working paper, December 2026; revisions ongoing.
+
+The research originated in ECON 499R, Fall 2026, with faculty advisor Professor Caroline Fohlin. Original project contributors: Shunji Lewandowski (modeling) and Alexander Hendricks (data and finance). The final working paper and supplement have not been uploaded to this package; see [manuscript status](paper/README.md). Existing research reports accompany the preserved [v1.1-final release](https://github.com/SHLEW06/econ499r-ai-renewables/releases/tag/v1.1-final).
+
+This project combines financial market event studies across 21 sector indexes with state-level panel analysis of whether AI-related activity is associated with renewable energy use and generation across U.S. states. It replicates Fang, Lee and Li (2025), tests Zhang et al. (2026), and evaluates alternative measures, timing, spatial dependence and post hoc robustness checks.
 
 The archived-data Fang coefficient is +0.0348, compared with the published +0.0531. The same specification on current SEDS gives −0.0188; the adjusted state-and-year-effects specification gives −0.0479. No AI measure establishes a robust renewable transition specific to the AI period after timing and multiple-testing checks. These are associations: weak proxies, short post-boom coverage and failed diagnostics limit interpretation. Null, contradictory and failed specifications remain available. See the [complete numerical source index](results/2026-12-02/finalize/paper_numbers.md) and [research companion](replication/research_companion.md).
 
